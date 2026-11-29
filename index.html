@@ -424,7 +424,7 @@ details[open] > summary .chev { transform: rotate(180deg); }
 /* Plata: gastos anotados, lo que queda y el monto por día */
 .addgasto { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 16px; background: var(--sea); color: var(--bg); font-weight: 700; font-size: 1.05rem; touch-action: manipulation; }
 .addgasto:active { transform: scale(0.98); }
-.hoyplata, .pp > div, .cambios { background: var(--surface); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; }
+.hoyplata, .pp > div, .cambios { background: var(--surface); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; }
 .hoyplata .big-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .hoyplata .big-line b { font-family: var(--f-display); font-size: 2.2rem; line-height: 1; }
 .hoyplata .s, .pp .s, .cambios .s { font-size: 0.88rem; color: var(--muted); }
@@ -468,6 +468,27 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .g-monto { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .g-monto small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 .cform { display: grid; gap: 8px; }
+.hoyplata .addgasto { margin-top: 6px; }
+.billetera { display: inline-flex; align-items: center; gap: 5px; font-size: 0.88rem; font-weight: 700; }
+/* Botón flotante: aparece cuando el «Anotar gasto» de arriba ya no se ve */
+.fab {
+  position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 14px);
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--sea); color: var(--bg);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.28); touch-action: manipulation;
+}
+.fab .ic { width: 28px; height: 28px; }
+#v-plata > .group { margin-bottom: 72px; } /* que el botón flotante no tape lo último */
+.fab:active { transform: scale(0.94); }
+/* Tipo de cambio: el del mercado, el de sus cambios y cuál usa la app */
+.tc { display: grid; gap: 10px; }
+.tc-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+.tc-fila .t { font-weight: 700; }
+.tc-fila .s { font-size: 0.82rem; color: var(--muted); }
+.tc-fila b { font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tc-fila.usa { background: var(--sea-soft); }
+.tc-fila.usa b { color: var(--sea); }
+.tc-fila .usa-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sea); }
+.tc > .s, .conv .s { font-size: 0.88rem; color: var(--muted); }
 
 /* Documentos */
 [hidden] { display: none !important; }
@@ -554,7 +575,7 @@ button.badge { min-height: 32px; }
 @media print {
   :root { --bg: #FFFFFF; --surface: #F3F6F5; }
   body { font-size: 13px; padding-bottom: 0; }
-  .nav, .switch, .conv, .copy, .no-print, .chev, .viewer, .lock, .doc-slot, .linkish, .daypick, .bar, .sheet, .addpan, .idea, .addgasto { display: none !important; }
+  .nav, .switch, .conv, .copy, .no-print, .chev, .viewer, .lock, .doc-slot, .linkish, .daypick, .bar, .sheet, .addpan, .idea, .addgasto, .fab { display: none !important; }
   .panel, .city { display: flex !important; }
   .city { display: grid !important; }
   .panel { break-before: page; padding-top: 0; }
@@ -761,19 +782,23 @@ button.badge { min-height: 32px; }
   </section>
 
   <section class="panel" id="v-plata" aria-labelledby="h-plata">
-    <header class="ph"><h1 id="h-plata">Plata</h1><p>Cada uno lleva AUD 2,000 en efectivo · <span id="tc-txt">1 AUD ≈ ฿23.3</span></p><p class="share no-print" data-share hidden></p></header>
-    <button type="button" class="addgasto no-print" data-gasto-nuevo><svg class="ic"><use href="#i-plus"/></svg>Anotar gasto</button>
+    <header class="ph"><h1 id="h-plata">Plata</h1><p>Los gastos de los dos · AUD 2,000 cada uno, en efectivo</p><p class="share no-print" data-share hidden></p></header>
     <div class="sec" id="plata-hoy"></div>
     <div class="sec" id="plata-quedan"></div>
     <div class="sec" id="plata-cats"></div>
     <div class="sec" id="plata-gastos"></div>
+    <div class="sec">
+    <h2>Cambio de moneda</h2>
     <div class="conv">
+      <div class="tc" id="tc-box"></div>
       <div class="conv-row">
         <label for="thb">Baht ฿<input id="thb" type="number" inputmode="decimal" value="1000" min="0"></label>
         <span class="eq"><svg class="ic"><use href="#i-right"/></svg></span>
         <label for="aud">AUD<input id="aud" type="number" inputmode="decimal" min="0"></label>
       </div>
       <div class="quick" id="quick"></div>
+      <div id="cambios-box"></div>
+    </div>
     </div>
     <div class="group">
       <details>
@@ -781,6 +806,7 @@ button.badge { min-height: 32px; }
         <div class="more" id="paid"></div>
       </details>
     </div>
+    <button type="button" class="fab no-print" data-gasto-nuevo aria-label="Anotar gasto" hidden><svg class="ic"><use href="#i-plus"/></svg></button>
   </section>
 </main>
 
@@ -1560,6 +1586,7 @@ document.addEventListener("submit", e => {
 });
 
 /* ---------- Plata ---------- */
+let convSync = () => {};
 function renderPlata() {
   $("#paid").innerHTML = `<dl class="kv">
     <div><dt>Vuelos largos · pagados</dt><dd>AUD 3,368.92</dd></div>
@@ -1571,6 +1598,7 @@ function renderPlata() {
   const toAud = () => { const v = parseFloat(thb.value); aud.value = isFinite(v) ? (v / tasa()).toFixed(2) : ""; };
   const toThb = () => { const v = parseFloat(aud.value); thb.value = isFinite(v) ? Math.round(v * tasa()) : ""; };
   thb.addEventListener("input", toAud); aud.addEventListener("input", toThb); toAud();
+  convSync = toAud;
   $("#quick").addEventListener("click", e => { const b = e.target.closest("[data-thb]"); if (!b) return; thb.value = b.dataset.thb; toAud(); });
   renderGastos();
 }
@@ -1579,11 +1607,37 @@ function renderPlata() {
 const DIA_INI = "2026-12-02", DIA_FIN = "2026-12-26"; // días en Tailandia: lo que cuenta para el monto por día
 const QUIEN = { f: "Fran", r: "Romina", "2": "Los dos" };
 const vivos = o => Object.entries(o).filter(([, x]) => !x.del).map(([id, x]) => ({ id, ...x }));
-// Tipo de cambio: el real de sus cambios de plata si anotaron alguno; si no, el estimado
-function tasa() {
+// Tipo de cambio: el real de sus cambios de plata si anotaron alguno; si no, el del mercado de hoy; sin internet, el estimado
+function tasaReal() {
   const cs = vivos(CAMBIOS), a = cs.reduce((t, c) => t + c.aud, 0), b = cs.reduce((t, c) => t + c.thb, 0);
-  return a > 0 && b > 0 ? b / a : TC;
+  return a > 0 && b > 0 ? b / a : null;
 }
+const tasa = () => tasaReal() || (MERCADO && MERCADO.r) || TC;
+// El del mercado se trae con internet (como mucho cada 6 h) y queda guardado en el teléfono para cuando no hay.
+// No se comparte: los dos teléfonos traen el mismo dato.
+let MERCADO = loadJSON("tl26-tasa", null);
+const FUENTES = [
+  ["https://api.frankfurter.dev/v1/latest?base=AUD&symbols=THB", d => [d.rates.THB, d.date], "Banco Central Europeo"],
+  ["https://open.er-api.com/v6/latest/AUD", d => [d.rates.THB, new Date(d.time_last_update_unix * 1000).toISOString().slice(0, 10)], "ExchangeRate-API"],
+];
+async function traerTasa() {
+  if (!navigator.onLine || (MERCADO && Date.now() - MERCADO.t < 6 * 3600e3)) return;
+  for (const [url, leer, fuente] of FUENTES) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) continue;
+      const [v, f] = leer(await r.json());
+      if (!(typeof v === "number" && v > 10 && v < 40)) continue;
+      MERCADO = { r: v, f: /^\d{4}-\d\d-\d\d$/.test(f) ? f : todayIso, fuente, t: Date.now() };
+      saveJSON("tl26-tasa", MERCADO);
+      const a = document.activeElement;
+      if (a && ["INPUT", "SELECT"].includes(a.tagName)) shareLater = true; else { renderGastos(); renderHoy(); }
+      return;
+    } catch (e) {}
+  }
+}
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const fechaCorta = f => `${parse(f).getDate()} ${MESES[parse(f).getMonth()]}`;
 const enThb = g => g.mon === "aud" ? g.m * tasa() : g.m;
 const parte = (g, q) => g.q === "2" ? 0.5 : g.q === q ? 1 : 0; // lo que le toca a Fran ("f") o a Romina ("r")
 const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : CAT[k].a; // AUD por persona
@@ -1610,34 +1664,42 @@ function plataHoyRow() {
 const nivel = r => r > 1 ? "over" : r > 0.85 ? "near" : "";
 function renderGastos() {
   const t = tasa(), gs = vivos(GASTOS), cambios = vivos(CAMBIOS), enViaje = todayIso >= DIA_INI && todayIso <= DIA_FIN;
-  $("#tc-txt").textContent = cambios.length ? `1 AUD = ฿${t.toFixed(2)} (de sus cambios)` : `1 AUD ≈ ฿${t} (estimado)`;
+  const real = tasaReal(), m = MERCADO;
+  const fila = (txt, v, sub, usa) => `<div class="tc-fila${usa ? " usa" : ""}"><span><span class="t">${txt}</span>${usa ? ` <span class="usa-tag">en uso</span>` : ""}<br><span class="s">${sub}</span></span><b>฿${v.toFixed(2)}</b></div>`;
+  $("#tc-box").innerHTML = `<p class="s">Cuántos baht por 1 AUD</p>`
+    + (real ? fila("Sus cambios", real, cambios.length === 1 ? "1 cambio anotado" : `${cambios.length} cambios anotados`, true) : "")
+    + (m ? fila("Mercado", m.r, `${m.fuente} · ${fechaCorta(m.f)}`, !real) : fila("Estimado", TC, "Se actualiza solo cuando haya internet", !real))
+    + `<p class="s">AUD 2,000 ≈ ฿${fmt(2000 * t)}.${m ? " Las casas de cambio pagan algo menos que el mercado: si les ofrecen mucho menos, comparen con otra." : ""}</p>`;
+  convSync();
   $("#quick").innerHTML = [100, 300, 500, 1000, 2000, 5000].map(v =>
     `<button type="button" data-thb="${v}"><span class="muted">฿${fmt(v)}</span><b>A$${(v / t).toFixed(v < 1000 ? 2 : 0)}</b></button>`).join("");
 
   // Hoy
   const h = cuantoHoy(), r = h.porDia ? h.gastadoHoy / h.porDia : 0;
-  const msg = !enViaje ? `Lo que pueden gastar al día entre los dos (฿${fmt(h.porDia / 2)} cada uno) en comida, fiesta, tours, masajes, taxis y compras, sin contar los traslados. Cada día se recalcula con lo que gastaron.`
+  const msg = !enViaje ? `฿${fmt(h.porDia / 2)} cada uno para comida, fiesta, tours, masajes, taxis y compras. Los traslados van aparte. Cada día se recalcula con lo que gastaron.`
     : r > 1 ? `Se pasaron ฿${fmt(h.gastadoHoy - h.porDia)} hoy: desde mañana el monto por día baja un poco.`
     : `Les quedan ฿${fmt(h.porDia - h.gastadoHoy)} para hoy · ฿${fmt(h.porDia / 2)} por persona al día · ${h.dias === 1 ? "último día" : `faltan ${h.dias} días`}`;
   $("#plata-hoy").innerHTML = `<div class="hoyplata ${enViaje ? nivel(r) : ""}">
     <p class="s">${enViaje ? `Hoy, ${dayLabel(h.hoy)} · entre los dos` : "Desde el mié 2 · entre los dos"}</p>
     <div class="big-line"><b class="num">฿${fmt(enViaje ? h.gastadoHoy : h.porDia)}</b><span class="muted">${enViaje ? `de ฿${fmt(h.porDia)}` : "al día"}</span></div>
     ${enViaje ? `<div class="bar" aria-hidden="true"><span style="width:${Math.min(100, r * 100)}%"></span></div>` : ""}
-    <p class="s">${msg}</p></div>`;
+    <p class="s">${msg}</p>
+    <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button></div>`;
 
   // Lo que le queda a cada uno de sus AUD 2,000, y el efectivo en baht que debería tener
   const persona = q => {
     const gastado = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0) / t, queda = 2000 - gastado;
     const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
     const pagadoThb = gs.filter(g => g.mon !== "aud").reduce((s, g) => s + g.m * parte(g, q), 0);
+    // La barra es lo gastado, igual que en Hoy y en las categorías
     return `<div class="${nivel(gastado / 2000)}"><span class="t">${QUIEN[q]}</span><b class="num${queda < 0 ? " b-bad" : ""}">AUD ${fmt(queda)}</b>
       <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, gastado / 20)}%"></span></div>
-      <span class="s">${queda < 0 ? "se pasó de" : "le quedan de"} sus AUD 2,000 · ≈ ฿${fmt(queda * t)}</span>
-      ${cambiado ? `<span class="s">Efectivo en baht: ฿${fmt(cambiado - pagadoThb)}</span>` : ""}</div>`;
+      <span class="s">${queda < 0 ? `se pasó por AUD ${fmt(-queda)}` : `gastó AUD ${fmt(gastado)} de 2,000`}</span>
+      ${cambiado ? `<span class="billetera">${ic("cash", "ic sm")}฿${fmt(cambiado - pagadoThb)} en la billetera</span>` : ""}</div>`;
   };
-  $("#plata-quedan").innerHTML = `<h2>Lo que le queda a cada uno</h2><div class="pp">${persona("f")}${persona("r")}</div>
-    <details class="cambios"><summary class="linkish" style="text-decoration:none;font-weight:700;color:var(--sea)">${ic("cash", "ic sm")} Cambié plata${cambios.length ? ` · ${cambios.length} ${cambios.length === 1 ? "cambio" : "cambios"}` : ""}</summary>
-      <form class="cform" id="cform" autocomplete="off"><p class="s">Anoten cada vez que cambien AUD por baht: así la app usa su tipo de cambio real y les dice cuánto efectivo deberían tener.</p>
+  $("#plata-quedan").innerHTML = `<h2>Lo que le queda a cada uno</h2><div class="pp">${persona("f")}${persona("r")}</div>`;
+  $("#cambios-box").innerHTML = `<details class="cambios"><summary class="linkish" style="text-decoration:none;font-weight:700;color:var(--sea)">${ic("cash", "ic sm")} Anotar cambio de plata${cambios.length ? ` (${cambios.length})` : ""}</summary>
+      <form class="cform" id="cform" autocomplete="off"><p class="s">Cada vez que cambien AUD por baht: la app usa su tipo de cambio real y les dice cuánto efectivo debería tener cada uno.</p>
         <div class="fila"><input id="c-aud" type="text" inputmode="decimal" placeholder="AUD" aria-label="AUD entregados"><input id="c-thb" type="text" inputmode="decimal" placeholder="฿ recibidos" aria-label="Baht recibidos"></div>
         <div class="seg"><button type="button" data-cquien="f" aria-pressed="true">Fran</button><button type="button" data-cquien="r" aria-pressed="false">Romina</button></div>
         <button type="submit" class="g-save sm">Guardar cambio</button>
@@ -1667,7 +1729,11 @@ function renderGastos() {
           <span class="g-monto">${g.mon === "aud" ? `AUD ${fmt(g.m)}<small>฿${fmt(enThb(g))}</small>` : `฿${fmt(g.m)}<small>AUD ${(g.m / t).toFixed(2)}</small>`}</span></button>`;
       }).join("")}</div></details>`;
   }).join("")}</div>` : `<div class="note">${ic("cash")}<span>Todavía no hay gastos. Cada vez que paguen algo, toquen «Anotar gasto»: son 5 segundos y los dos lo ven.</span></div>`);
+  fabSync();
 }
+
+const fabSync = () => { const b = document.querySelector("#plata-hoy .addgasto"), f = document.querySelector("#v-plata .fab"); if (b && f) f.hidden = b.getBoundingClientRect().bottom > 0; };
+window.addEventListener("scroll", fabSync, { passive: true });
 
 /* ---------- Hoja para anotar o editar un gasto ---------- */
 const FECHAS = (() => { const out = []; for (let d = parse("2026-11-29"); iso(d) <= "2026-12-27"; d.setDate(d.getDate() + 1)) out.push(iso(d)); return out; })();
@@ -1740,7 +1806,7 @@ document.addEventListener("submit", e => {
   CAMBIOS[id] = { f: FECHAS.includes(todayIso) ? todayIso : DIA_INI, aud, thb, q }; stamp("cambios", id);
   document.activeElement && document.activeElement.blur();
   refreshPlata();
-  const d = document.querySelector("#plata-quedan .cambios"); if (d) d.open = true;
+  const d = document.querySelector("#cambios-box .cambios"); if (d) d.open = true;
 });
 
 /* ---------- Documentos ---------- */
@@ -2044,7 +2110,7 @@ document.addEventListener("click", e => {
     if (!confirm("¿Borrar este cambio de plata?")) return;
     const id = cd.dataset.cambioDel; CAMBIOS[id] = { ...CAMBIOS[id], del: true }; stamp("cambios", id);
     refreshPlata();
-    const d = document.querySelector("#plata-quedan .cambios"); if (d) d.open = true;
+    const d = document.querySelector("#cambios-box .cambios"); if (d) d.open = true;
     return;
   }
   const ad = e.target.closest("[data-addday]");
@@ -2091,6 +2157,9 @@ renderLugares();
 renderPlata();
 renderDocs();
 shareInit();
+traerTasa();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") traerTasa(); });
+window.addEventListener("online", traerTasa);
 const GEN = window.__GEN__ || new Date().toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
 $("#gen").textContent = GEN;
 $("#version").textContent = `Versión del ${GEN}.`;
@@ -2131,7 +2200,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261129-043802";
+  const ESTA = "20261129-044723";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
