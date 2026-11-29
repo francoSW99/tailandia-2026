@@ -421,13 +421,61 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .fund li .v { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 .fund li .v small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 
+/* Plata: gastos anotados, lo que queda y el monto por día */
+.addgasto { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 16px; background: var(--sea); color: var(--bg); font-weight: 700; font-size: 1.05rem; touch-action: manipulation; }
+.addgasto:active { transform: scale(0.98); }
+.hoyplata, .pp > div, .cambios { background: var(--surface); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; }
+.hoyplata .big-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.hoyplata .big-line b { font-family: var(--f-display); font-size: 2.2rem; line-height: 1; }
+.hoyplata .s, .pp .s, .cambios .s { font-size: 0.88rem; color: var(--muted); }
+.hoyplata .bar span, .pp .bar span { background: var(--ok); }
+.near .bar span, .cat.near .bar span { background: var(--warn); }
+.over .bar span, .cat.over .bar span { background: var(--bad); }
+.hoyplata.over .big-line b, .b-bad { color: var(--bad); }
+.pp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pp .t { font-weight: 700; }
+.pp b.num { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.1; }
+.cat .grow { gap: 4px; }
+.cat .bar span { background: var(--c); }
+.presu { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.presu span, .cform .fila { display: flex; gap: 8px; }
+.gform select, .gform .nota { width: 100%; }
+.presu input, .cform input { width: 0; } /* crecen con flex: sin esto su ancho natural ensancha la página */
+.cambios, .cform { grid-template-columns: minmax(0, 1fr); }
+.presu input, .cform input, .gform select, .gform .nota { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.g-save { flex: 1; min-height: 52px; border-radius: 14px; background: var(--sea); color: var(--bg); font-weight: 700; font-size: 1.05rem; }
+.g-save.sm { flex: none; min-height: 44px; padding: 0 14px; font-size: 0.92rem; }
+.g-del { min-height: 52px; padding: 0 16px; border-radius: 14px; background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+.gform { overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.gform fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; min-width: 0; }
+.gform legend, .gform label { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.gform legend { padding: 0; margin-bottom: 6px; }
+.gform label { display: grid; gap: 4px; min-width: 0; }
+.monto { display: flex; gap: 10px; align-items: center; }
+.monto input { flex: 1; min-width: 0; min-height: 60px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: var(--f-display); font-size: 2rem; font-weight: 700; }
+.seg.mon { width: 124px; flex: none; }
+.seg.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-eq { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; margin-top: -8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 0.9rem; color: var(--ink); touch-action: manipulation; }
+.chips button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.chips.falta button { border-color: var(--bad); }
+.g-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; }
+.g-acts { display: flex; gap: 10px; }
+.gastado { font-size: 0.82rem; font-weight: 700; color: var(--warn); }
+.gdia > summary .t { text-transform: capitalize; }
+.grow-g { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.g-monto { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.g-monto small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.cform { display: grid; gap: 8px; }
+
 /* Documentos */
 [hidden] { display: none !important; }
-.lock { background: var(--surface); border-radius: var(--r); padding: 18px; display: grid; gap: 8px; justify-items: start; }
+.lock { background: var(--surface); border-radius: var(--r); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: start; }
 .lock .t { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; }
 .lock-row { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
 .lock input {
-  flex: 1; min-width: 0; font: inherit; font-size: 1.25rem; letter-spacing: 0.12em;
+  flex: 1; width: 0; min-width: 0; font: inherit; font-size: 1.25rem; letter-spacing: 0.12em;
   padding: 10px 14px; border-radius: 12px; border: 0; background: var(--surface-2); color: var(--ink);
 }
 .lock .err { color: var(--bad); font-weight: 700; }
@@ -506,7 +554,7 @@ button.badge { min-height: 32px; }
 @media print {
   :root { --bg: #FFFFFF; --surface: #F3F6F5; }
   body { font-size: 13px; padding-bottom: 0; }
-  .nav, .switch, .conv, .copy, .no-print, .chev, .viewer, .lock, .doc-slot, .linkish, .daypick, .bar, .sheet, .addpan, .idea { display: none !important; }
+  .nav, .switch, .conv, .copy, .no-print, .chev, .viewer, .lock, .doc-slot, .linkish, .daypick, .bar, .sheet, .addpan, .idea, .addgasto { display: none !important; }
   .panel, .city { display: flex !important; }
   .city { display: grid !important; }
   .panel { break-before: page; padding-top: 0; }
@@ -713,7 +761,12 @@ button.badge { min-height: 32px; }
   </section>
 
   <section class="panel" id="v-plata" aria-labelledby="h-plata">
-    <header class="ph"><h1 id="h-plata">Plata</h1><p>1 AUD ≈ ฿23.3 · cada uno lleva AUD 2,000</p></header>
+    <header class="ph"><h1 id="h-plata">Plata</h1><p>Cada uno lleva AUD 2,000 en efectivo · <span id="tc-txt">1 AUD ≈ ฿23.3</span></p><p class="share no-print" data-share hidden></p></header>
+    <button type="button" class="addgasto no-print" data-gasto-nuevo><svg class="ic"><use href="#i-plus"/></svg>Anotar gasto</button>
+    <div class="sec" id="plata-hoy"></div>
+    <div class="sec" id="plata-quedan"></div>
+    <div class="sec" id="plata-cats"></div>
+    <div class="sec" id="plata-gastos"></div>
     <div class="conv">
       <div class="conv-row">
         <label for="thb">Baht ฿<input id="thb" type="number" inputmode="decimal" value="1000" min="0"></label>
@@ -722,7 +775,6 @@ button.badge { min-height: 32px; }
       </div>
       <div class="quick" id="quick"></div>
     </div>
-    <div class="fund" id="fund"></div>
     <div class="group">
       <details>
         <summary class="row"><span class="icon-dot"><svg class="ic"><use href="#i-cash"/></svg></span><span class="grow"><span class="t">El viaje completo</span><span class="s">~AUD 8,958 los dos</span></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
@@ -758,6 +810,23 @@ button.badge { min-height: 32px; }
     <header><div class="grow"><h2 id="sh-title"></h2><p>Tóquenlos para sumarlos. Quedan tentativos: se mueven cuando quieran.</p><p class="share no-print" data-share hidden></p></div><button type="button" class="shdone" data-shclose>Listo</button></header>
     <form class="idea" id="sh-form" autocomplete="off"><input type="text" maxlength="80" placeholder="Escriban una idea nueva" enterkeyhint="done" aria-label="Idea nueva"><button type="submit"><svg class="ic sm" aria-hidden="true"><use href="#i-plus"/></svg>Agregar</button></form>
     <div class="sheet-body" id="sh-body"></div>
+  </div>
+</div>
+
+<div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gs-title" hidden>
+  <div class="sheet-bg" data-gclose></div>
+  <div class="sheet-card">
+    <header><div class="grow"><h2 id="gs-title">Anotar gasto</h2><p class="share no-print" data-share hidden></p></div><button type="button" class="shdone" data-gclose>Cerrar</button></header>
+    <form class="gform" id="gform" autocomplete="off" novalidate>
+      <div class="monto"><input id="g-monto" type="text" inputmode="decimal" placeholder="0" aria-label="Monto" enterkeyhint="done">
+        <div class="seg mon" role="group" aria-label="Moneda"><button type="button" data-mon="thb">฿</button><button type="button" data-mon="aud">AUD</button></div></div>
+      <p class="g-eq" id="g-eq"></p>
+      <fieldset><legend>En qué</legend><div class="chips" id="g-cats"></div></fieldset>
+      <fieldset><legend>Quién paga</legend><div class="seg tri" id="g-quien"><button type="button" data-quien="f">Fran</button><button type="button" data-quien="r">Romina</button><button type="button" data-quien="2">Los dos</button></div></fieldset>
+      <div class="g-row"><label>Día<select id="g-dia"></select></label><label>Panorama (opcional)<select id="g-pan"></select></label></div>
+      <label>Nota (opcional)<input class="nota" id="g-nota" type="text" maxlength="80" placeholder="Ej. cena en el mercado"></label>
+      <div class="g-acts"><button type="button" class="g-del" id="g-del" hidden>Borrar</button><button type="submit" class="g-save">Guardar</button></div>
+    </form>
   </div>
 </div>
 
@@ -1061,14 +1130,18 @@ const CITIES = [
     evitar: "La estafa «hoy está cerrado» con tuk-tuk a joyerías. Los cierres se revisan solo en royalgrandpalace.th." },
 ];
 
-const FUND = [
-  ["Traslados internos", 530, "--c-phuket", "Cotizado, sin comprar"],
-  ["Comida y bebida", 610, "--c-krabi", "~AUD 26.50 al día"],
-  ["Tours y 7 masajes", 360, "--c-pattaya", "Estimación"],
-  ["Tomorrowland", 200, "--c-bkk", "Comida, bebida y taxi"],
-  ["Taxis y metro", 160, "--c-cnx", "Estimación"],
-  ["Libre", 140, "--c-viaje", "Compras, regalos e imprevistos"],
+// Presupuesto de cada uno (AUD) por categoría: el plan inicial de Presupuesto.md, repartido como anotan los gastos.
+// Es variable: se cambia en la app (PRESU) y se comparte. «fijo» = no cuenta para el monto por día.
+const CATS = [
+  { k: "comida", n: "Comida", i: "food", c: "--c-krabi", a: 460, s: "12 días con desayuno en el hotel" },
+  { k: "fiesta", n: "Fiesta y tragos", i: "glass", c: "--c-bkk", a: 320, s: "Incluye Tomorrowland" },
+  { k: "tours", n: "Tours y entradas", i: "ticket", c: "--c-pattaya", a: 240, s: "Los panoramas que se paguen" },
+  { k: "masajes", n: "Masajes", i: "spa", c: "--c-cnx", a: 120, s: "~7 masajes" },
+  { k: "transporte", n: "Taxis y transporte", i: "taxi", c: "--sea", a: 190, s: "Grab, Bolt, longtail, metro" },
+  { k: "traslados", n: "Traslados entre ciudades", i: "plane", c: "--c-phuket", a: 530, s: "Vuelos internos y autos · cotizado", fijo: true },
+  { k: "otros", n: "Compras y otros", i: "bag", c: "--c-viaje", a: 140, s: "Regalos e imprevistos" },
 ];
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
 
 // Pendientes que no son reservas: [qué, detalle, cuándo, link, texto del link]
 const TODOS = [
@@ -1115,6 +1188,12 @@ let IDEAS = {};
 try { IDEAS = JSON.parse(localStorage.getItem("tl26-ideas")) || {}; } catch (e) {}
 if (Array.isArray(IDEAS)) IDEAS = Object.fromEntries(IDEAS.map(({ id, ...x }) => [id, { ...x, c: 0 }]));
 const saveIdeas = () => { try { localStorage.setItem("tl26-ideas", JSON.stringify(IDEAS)); } catch (e) {} };
+// Gastos anotados { id: { f: día, m: monto, mon: "thb"|"aud", c: categoría, q: "f"|"r"|"2", p?: panorama, n?: nota, ts, del? } },
+// presupuesto por categoría { k: { a: AUD por persona, ts } } y cambios de plata { id: { f, aud, thb, q, ts, del? } }
+const loadJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let GASTOS = loadJSON("tl26-gastos", {}), PRESU = loadJSON("tl26-presu", {}), CAMBIOS = loadJSON("tl26-cambios", {});
+const saveGastos = () => { saveJSON("tl26-gastos", GASTOS); saveJSON("tl26-presu", PRESU); saveJSON("tl26-cambios", CAMBIOS); };
 let PAN = [];
 const ideasOf = k => Object.entries(IDEAS).filter(([, x]) => !x.del && x.k === k).sort((a, b) => (a[1].c || 0) - (b[1].c || 0))
   .map(([id, x]) => ({ id, k, t: x.t, g: "Ideas de ustedes", mia: true }));
@@ -1167,7 +1246,7 @@ function panRow(x, mode = "full") {
   const extra = full ? `${x.mas ? `<span class="s">${x.mas}</span>` : ""}${x.ojo ? `<span class="s ojo">${ic("alert", "ic sm")}<span>${x.ojo}</span></span>` : ""}${x.url ? `<a class="reflink" href="${x.url}" target="_blank" rel="noopener">${x.res ? "Reservar" : "Ver"}${ic("out", "ic sm")}</a>` : ""}` : "";
   return `<div class="row pan-item${done ? " done" : ""}" data-pid="${x.id}">
     <button type="button" class="tick" data-tick="${x.id}" aria-pressed="${done}" aria-label="Hecho: ${esc(x.t)}"><i>${ic("check", "ic sm")}</i></button>
-    <span class="grow"><span class="t">${tOf(x)}</span>${x.s ? `<span class="s">${x.s}</span>` : ""}${extra}<span class="medios">${linksOf(x)}${pick}</span></span>${thumbOf(x)}</div>`;
+    <span class="grow"><span class="t">${tOf(x)}</span>${x.s ? `<span class="s">${x.s}</span>` : ""}${extra}<span class="medios">${linksOf(x)}${pick}${gastadoEn(x.id)}</span></span>${thumbOf(x)}</div>`;
 }
 function setDay(id, f) {
   const p = PLAN[id] || (PLAN[id] = {});
@@ -1316,7 +1395,7 @@ function renderHoy() {
     main.innerHTML = `<div class="hero">${img(foto, dayTitle(d))}<div class="cap"><p>${DOW_L[dt.getDay()]} ${dt.getDate()} dic · ${d.l || CITY[d.c].n}</p><h2>${dayTitle(d)}</h2></div></div>
       ${pins.length ? `<div class="group pan" style="--c:${cv(k || d.c)}">${pins.map(x => panRow(x, "day")).join("")}</div>` : ""}
       ${sheetCities(d.f).length ? `<button type="button" class="addpan" data-addday="${d.f}" style="--c:${cv(k || d.c)}">${ic("plus", "ic sm")}Agregar panorama a hoy</button>` : ""}
-      <div class="group">${nextRow}${listRow}<button type="button" class="row" data-goday="${d.f}" style="width:100%;text-align:left"><span class="icon-dot" style="--c:${cv(d.c)}">${ic("cal")}</span><span class="grow"><span class="t">Ver el día</span><span class="s">${d.items.length ? "Horarios de vuelos, traslados y hotel" : "Día libre"}</span></span>${ic("right", "ic chev")}</button>${hotelRow}${pendRow}</div>`;
+      <div class="group">${nextRow}${listRow}${plataHoyRow()}<button type="button" class="row" data-goday="${d.f}" style="width:100%;text-align:left"><span class="icon-dot" style="--c:${cv(d.c)}">${ic("cal")}</span><span class="grow"><span class="t">Ver el día</span><span class="s">${d.items.length ? "Horarios de vuelos, traslados y hotel" : "Día libre"}</span></span>${ic("right", "ic chev")}</button>${hotelRow}${pendRow}</div>`;
     todo.innerHTML = "";
   } else {
     $("#hoy-sub").textContent = "Viaje terminado";
@@ -1482,10 +1561,6 @@ document.addEventListener("submit", e => {
 
 /* ---------- Plata ---------- */
 function renderPlata() {
-  $("#fund").innerHTML = `<div class="fund-top"><b class="num">AUD 2,000</b><span class="muted">por persona · ~฿${fmt(2000 * TC)}</span></div>
-    <div class="stack" role="img" aria-label="Reparto del fondo">${FUND.map(f => `<span style="flex:${f[1]};--c:var(${f[2]})"></span>`).join("")}</div>
-    <ul>${FUND.map(f => `<li style="--c:var(${f[2]})"><i></i><span><span class="t">${f[0]}</span><br><span class="s">${f[3]}</span></span><span class="v">${fmt(f[1])}<small>฿${fmt(f[1] * TC)}</small></span></li>`).join("")}</ul>
-    <div class="note warn">${ic("alert")}<span>Los panoramas suman más que AUD 360: se van eligiendo allá, según cuánto quede.</span></div>`;
   $("#paid").innerHTML = `<dl class="kv">
     <div><dt>Vuelos largos · pagados</dt><dd>AUD 3,368.92</dd></div>
     <div><dt>Pearl y Lanna · pagados</dt><dd>AUD 463.72</dd></div>
@@ -1493,13 +1568,180 @@ function renderPlata() {
     <div><dt>Fondo en destino · 2 × AUD 2,000</dt><dd>AUD 4,000</dd></div>
     <div><dt>Total</dt><dd><b>~AUD 8,958</b></dd></div></dl>`;
   const thb = $("#thb"), aud = $("#aud");
-  const toAud = () => { const v = parseFloat(thb.value); aud.value = isFinite(v) ? (v / TC).toFixed(2) : ""; };
-  const toThb = () => { const v = parseFloat(aud.value); thb.value = isFinite(v) ? Math.round(v * TC) : ""; };
+  const toAud = () => { const v = parseFloat(thb.value); aud.value = isFinite(v) ? (v / tasa()).toFixed(2) : ""; };
+  const toThb = () => { const v = parseFloat(aud.value); thb.value = isFinite(v) ? Math.round(v * tasa()) : ""; };
   thb.addEventListener("input", toAud); aud.addEventListener("input", toThb); toAud();
-  $("#quick").innerHTML = [100, 300, 500, 1000, 2000, 5000].map(v =>
-    `<button type="button" data-thb="${v}"><span class="muted">฿${fmt(v)}</span><b>A$${(v / TC).toFixed(v < 1000 ? 2 : 0)}</b></button>`).join("");
   $("#quick").addEventListener("click", e => { const b = e.target.closest("[data-thb]"); if (!b) return; thb.value = b.dataset.thb; toAud(); });
+  renderGastos();
 }
+
+/* ---------- Gastos: cuánto llevan, cuánto queda y cuánto pueden gastar hoy ---------- */
+const DIA_INI = "2026-12-02", DIA_FIN = "2026-12-26"; // días en Tailandia: lo que cuenta para el monto por día
+const QUIEN = { f: "Fran", r: "Romina", "2": "Los dos" };
+const vivos = o => Object.entries(o).filter(([, x]) => !x.del).map(([id, x]) => ({ id, ...x }));
+// Tipo de cambio: el real de sus cambios de plata si anotaron alguno; si no, el estimado
+function tasa() {
+  const cs = vivos(CAMBIOS), a = cs.reduce((t, c) => t + c.aud, 0), b = cs.reduce((t, c) => t + c.thb, 0);
+  return a > 0 && b > 0 ? b / a : TC;
+}
+const enThb = g => g.mon === "aud" ? g.m * tasa() : g.m;
+const parte = (g, q) => g.q === "2" ? 0.5 : g.q === q ? 1 : 0; // lo que le toca a Fran ("f") o a Romina ("r")
+const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : CAT[k].a; // AUD por persona
+const diasEntre = (a, b) => Math.round((parse(b) - parse(a)) / 86400000) + 1;
+// Monto por día entre los dos: lo que queda de las categorías del día a día, repartido en los días que faltan.
+// Se calcula con lo gastado antes de hoy, así no baja mientras gastan hoy.
+function cuantoHoy() {
+  const hoy = todayIso < DIA_INI ? DIA_INI : todayIso > DIA_FIN ? DIA_FIN : todayIso;
+  const flex = CATS.filter(c => !c.fijo).map(c => c.k), gs = vivos(GASTOS).filter(g => flex.includes(g.c));
+  const presu = flex.reduce((t, k) => t + presuDe(k) * 2 * tasa(), 0);
+  const antes = gs.filter(g => g.f < hoy).reduce((t, g) => t + enThb(g), 0);
+  const hoyG = gs.filter(g => g.f === hoy).reduce((t, g) => t + enThb(g), 0);
+  const dias = diasEntre(hoy, DIA_FIN);
+  return { hoy, dias, porDia: Math.max(0, (presu - antes) / dias), gastadoHoy: hoyG };
+}
+function gastadoEn(pid) {
+  const t = vivos(GASTOS).filter(g => g.p === pid).reduce((s, g) => s + enThb(g), 0);
+  return t ? `<span class="gastado">฿${fmt(t)} gastado</span>` : "";
+}
+function plataHoyRow() {
+  const h = cuantoHoy(), over = h.gastadoHoy > h.porDia;
+  return `<button type="button" class="row" data-goview="plata" style="width:100%;text-align:left"><span class="icon-dot" style="--c:var(${over ? "--bad" : "--ok"})">${ic("cash")}</span><span class="grow"><span class="s">Plata de hoy, entre los dos</span><span class="t">฿${fmt(h.gastadoHoy)} de ฿${fmt(h.porDia)}${over ? " · se pasaron" : ""}</span></span>${ic("right", "ic chev")}</button>`;
+}
+const nivel = r => r > 1 ? "over" : r > 0.85 ? "near" : "";
+function renderGastos() {
+  const t = tasa(), gs = vivos(GASTOS), cambios = vivos(CAMBIOS), enViaje = todayIso >= DIA_INI && todayIso <= DIA_FIN;
+  $("#tc-txt").textContent = cambios.length ? `1 AUD = ฿${t.toFixed(2)} (de sus cambios)` : `1 AUD ≈ ฿${t} (estimado)`;
+  $("#quick").innerHTML = [100, 300, 500, 1000, 2000, 5000].map(v =>
+    `<button type="button" data-thb="${v}"><span class="muted">฿${fmt(v)}</span><b>A$${(v / t).toFixed(v < 1000 ? 2 : 0)}</b></button>`).join("");
+
+  // Hoy
+  const h = cuantoHoy(), r = h.porDia ? h.gastadoHoy / h.porDia : 0;
+  const msg = !enViaje ? `Lo que pueden gastar al día entre los dos (฿${fmt(h.porDia / 2)} cada uno) en comida, fiesta, tours, masajes, taxis y compras, sin contar los traslados. Cada día se recalcula con lo que gastaron.`
+    : r > 1 ? `Se pasaron ฿${fmt(h.gastadoHoy - h.porDia)} hoy: desde mañana el monto por día baja un poco.`
+    : `Les quedan ฿${fmt(h.porDia - h.gastadoHoy)} para hoy · ฿${fmt(h.porDia / 2)} por persona al día · ${h.dias === 1 ? "último día" : `faltan ${h.dias} días`}`;
+  $("#plata-hoy").innerHTML = `<div class="hoyplata ${enViaje ? nivel(r) : ""}">
+    <p class="s">${enViaje ? `Hoy, ${dayLabel(h.hoy)} · entre los dos` : "Desde el mié 2 · entre los dos"}</p>
+    <div class="big-line"><b class="num">฿${fmt(enViaje ? h.gastadoHoy : h.porDia)}</b><span class="muted">${enViaje ? `de ฿${fmt(h.porDia)}` : "al día"}</span></div>
+    ${enViaje ? `<div class="bar" aria-hidden="true"><span style="width:${Math.min(100, r * 100)}%"></span></div>` : ""}
+    <p class="s">${msg}</p></div>`;
+
+  // Lo que le queda a cada uno de sus AUD 2,000, y el efectivo en baht que debería tener
+  const persona = q => {
+    const gastado = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0) / t, queda = 2000 - gastado;
+    const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
+    const pagadoThb = gs.filter(g => g.mon !== "aud").reduce((s, g) => s + g.m * parte(g, q), 0);
+    return `<div class="${nivel(gastado / 2000)}"><span class="t">${QUIEN[q]}</span><b class="num${queda < 0 ? " b-bad" : ""}">AUD ${fmt(queda)}</b>
+      <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, gastado / 20)}%"></span></div>
+      <span class="s">${queda < 0 ? "se pasó de" : "le quedan de"} sus AUD 2,000 · ≈ ฿${fmt(queda * t)}</span>
+      ${cambiado ? `<span class="s">Efectivo en baht: ฿${fmt(cambiado - pagadoThb)}</span>` : ""}</div>`;
+  };
+  $("#plata-quedan").innerHTML = `<h2>Lo que le queda a cada uno</h2><div class="pp">${persona("f")}${persona("r")}</div>
+    <details class="cambios"><summary class="linkish" style="text-decoration:none;font-weight:700;color:var(--sea)">${ic("cash", "ic sm")} Cambié plata${cambios.length ? ` · ${cambios.length} ${cambios.length === 1 ? "cambio" : "cambios"}` : ""}</summary>
+      <form class="cform" id="cform" autocomplete="off"><p class="s">Anoten cada vez que cambien AUD por baht: así la app usa su tipo de cambio real y les dice cuánto efectivo deberían tener.</p>
+        <div class="fila"><input id="c-aud" type="text" inputmode="decimal" placeholder="AUD" aria-label="AUD entregados"><input id="c-thb" type="text" inputmode="decimal" placeholder="฿ recibidos" aria-label="Baht recibidos"></div>
+        <div class="seg"><button type="button" data-cquien="f" aria-pressed="true">Fran</button><button type="button" data-cquien="r" aria-pressed="false">Romina</button></div>
+        <button type="submit" class="g-save sm">Guardar cambio</button>
+        ${cambios.sort((a, b) => a.f < b.f ? 1 : -1).map(c => `<div class="row" style="padding:6px 0;min-height:0"><span class="grow"><span class="t">AUD ${fmt(c.aud)} → ฿${fmt(c.thb)}</span><span class="s">${QUIEN[c.q]} · ${dayLabel(c.f)} · ฿${(c.thb / c.aud).toFixed(2)} por AUD</span></span><button type="button" class="vbtn sm" data-cambio-del="${c.id}" aria-label="Borrar este cambio">${ic("close", "ic sm")}</button></div>`).join("")}
+      </form></details>`;
+
+  // Por categoría (los dos)
+  const suma = CATS.reduce((s, c) => s + presuDe(c.k), 0);
+  $("#plata-cats").innerHTML = `<h2>Por categoría <span class="muted" style="font-weight:400;font-size:0.9rem">· los dos</span></h2><div class="group">${CATS.map(c => {
+    const g = gs.filter(x => x.c === c.k).reduce((s, x) => s + enThb(x), 0), p = presuDe(c.k) * 2 * t, rr = p ? g / p : g ? 2 : 0;
+    return `<details class="cat ${nivel(rr)}" style="--c:var(${c.c})"><summary class="row"><span class="icon-dot">${ic(c.i)}</span><span class="grow"><span class="t">${c.n}</span>
+      <span class="bar" aria-hidden="true"><span style="width:${Math.min(100, rr * 100)}%"></span></span>
+      <span class="s">฿${fmt(g)} de ฿${fmt(p)}${rr > 1 ? ` · <b class="b-bad">se pasaron ฿${fmt(g - p)}</b>` : ` · quedan ฿${fmt(p - g)}`}</span></span>${ic("down", "ic chev")}</summary>
+      <div class="more"><label class="presu">Presupuesto de cada uno (AUD)<span><input type="text" inputmode="decimal" value="${presuDe(c.k)}" data-presu="${c.k}" aria-label="Presupuesto de ${c.n} por persona en AUD"><button type="button" class="g-save sm" data-presu-ok="${c.k}">Guardar</button></span></label>
+      <p class="s">Plan inicial: AUD ${c.a} · ${c.s}. Si el costo real es otro, cámbienlo: el monto por día se ajusta solo.</p></div></details>`;
+  }).join("")}</div>${Math.round(suma) !== 2000 ? `<div class="note warn">${ic("alert")}<span>Los presupuestos suman AUD ${fmt(suma)} por persona: ${suma > 2000 ? `${fmt(suma - 2000)} más` : `${fmt(2000 - suma)} menos`} que los AUD 2,000 que llevan.</span></div>` : ""}`;
+
+  // Lista de gastos por día, lo más nuevo arriba
+  const dias = [...new Set(gs.map(g => g.f))].sort().reverse();
+  $("#plata-gastos").innerHTML = `<h2>Gastos anotados</h2>` + (dias.length ? `<div class="group">${dias.map((f, i) => {
+    const del = gs.filter(g => g.f === f).sort((a, b) => b.ts - a.ts), tot = del.reduce((s, g) => s + enThb(g), 0);
+    return `<details class="gdia"${i === 0 ? " open" : ""}><summary class="row"><span class="grow"><span class="t">${DOW_L[parse(f).getDay()]} ${parse(f).getDate()}</span><span class="s">${del.length === 1 ? "1 gasto" : `${del.length} gastos`}</span></span><span class="g-monto">฿${fmt(tot)}<small>AUD ${fmt(tot / t)}</small></span>${ic("down", "ic chev")}</summary>
+      <div class="group">${del.map(g => {
+        const pan = g.p && panOf(g.p);
+        return `<button type="button" class="row" data-gasto-edit="${g.id}" style="width:100%;text-align:left;--c:var(${CAT[g.c].c})"><span class="icon-dot">${ic(CAT[g.c].i)}</span>
+          <span class="grow-g"><span class="t">${CAT[g.c].n}</span><span class="s">${[QUIEN[g.q], pan ? tOf(pan) : "", g.n ? esc(g.n) : ""].filter(Boolean).join(" · ")}</span></span>
+          <span class="g-monto">${g.mon === "aud" ? `AUD ${fmt(g.m)}<small>฿${fmt(enThb(g))}</small>` : `฿${fmt(g.m)}<small>AUD ${(g.m / t).toFixed(2)}</small>`}</span></button>`;
+      }).join("")}</div></details>`;
+  }).join("")}</div>` : `<div class="note">${ic("cash")}<span>Todavía no hay gastos. Cada vez que paguen algo, toquen «Anotar gasto»: son 5 segundos y los dos lo ven.</span></div>`);
+}
+
+/* ---------- Hoja para anotar o editar un gasto ---------- */
+const FECHAS = (() => { const out = []; for (let d = parse("2026-11-29"); iso(d) <= "2026-12-27"; d.setDate(d.getDate() + 1)) out.push(iso(d)); return out; })();
+const G = { id: null, mon: "thb", cat: null, quien: "2" };
+function fillPan(sel) {
+  const f = $("#g-dia").value, pins = pinsOf(f), ks = sheetCities(f), otros = PAN.filter(x => ks.includes(x.k) && !pins.includes(x));
+  const opt = x => `<option value="${x.id}"${x.id === sel ? " selected" : ""}>${tOf(x)}</option>`;
+  $("#g-pan").innerHTML = `<option value="">Ninguno</option>${pins.length ? `<optgroup label="Ese día">${pins.map(opt).join("")}</optgroup>` : ""}${otros.length ? `<optgroup label="${ks.map(k => CITY[k].n).join(" y ")}">${otros.map(opt).join("")}</optgroup>` : ""}`;
+}
+const montoDe = v => parseFloat(String(v).replace(/[^\d.,]/g, "").replace(",", "."));
+function gPaint() {
+  document.querySelectorAll("#gsheet [data-mon]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mon === G.mon)));
+  document.querySelectorAll("#gsheet [data-quien]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.quien === G.quien)));
+  document.querySelectorAll("#g-cats [data-gcat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.gcat === G.cat)));
+  const m = montoDe($("#g-monto").value);
+  $("#g-eq").textContent = m > 0 ? (G.mon === "thb" ? `≈ AUD ${(m / tasa()).toFixed(2)}` : `≈ ฿${fmt(m * tasa())}`) + (G.quien === "2" ? " · mitad cada uno" : "") : "";
+}
+function openGasto(id) {
+  const g = id ? GASTOS[id] : null;
+  let last = null; try { last = localStorage.getItem("tl26-quien"); } catch (e) {}
+  Object.assign(G, { id: id || null, mon: g ? g.mon : "thb", cat: g ? g.c : null, quien: g ? g.q : (QUIEN[last] ? last : "2") });
+  const dia = g ? g.f : FECHAS.includes(todayIso) ? todayIso : DIA_INI;
+  $("#gs-title").textContent = g ? "Editar gasto" : "Anotar gasto";
+  $("#g-monto").value = g ? String(g.m) : "";
+  $("#g-nota").value = g && g.n || "";
+  $("#g-cats").innerHTML = CATS.map(c => `<button type="button" data-gcat="${c.k}" style="--c:var(${c.c})">${ic(c.i, "ic sm")}${c.n}</button>`).join("");
+  $("#g-cats").classList.remove("falta");
+  $("#g-dia").innerHTML = FECHAS.map(f => `<option value="${f}"${f === dia ? " selected" : ""}>${dayLabel(f)}${f < "2026-12-01" ? " nov" : ""}</option>`).join("");
+  fillPan(g && g.p);
+  $("#g-del").hidden = !g;
+  gPaint();
+  $("#gsheet").hidden = false;
+  $("#gform").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  if (!g) $("#g-monto").focus();
+}
+function closeGasto() {
+  if ($("#gsheet").hidden) return;
+  $("#gsheet").hidden = true;
+  document.body.style.overflow = "";
+}
+// Después de un cambio en la plata: Plata, Inicio y los «gastado» de los panoramas
+function refreshPlata() { renderGastos(); renderHoy(); renderLugares(); refreshPlan(); }
+$("#gform").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = montoDe($("#g-monto").value);
+  if (!(m > 0)) { $("#g-monto").focus(); return; }
+  if (!G.cat) { $("#g-cats").classList.add("falta"); return; }
+  const id = G.id || "g-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const p = $("#g-pan").value, n = $("#g-nota").value.trim();
+  GASTOS[id] = { f: $("#g-dia").value, m: Math.round(m * 100) / 100, mon: G.mon, c: G.cat, q: G.quien, ...(p ? { p } : {}), ...(n ? { n } : {}) };
+  stamp("gastos", id);
+  try { localStorage.setItem("tl26-quien", G.quien); } catch (e) {}
+  closeGasto(); refreshPlata();
+});
+$("#g-del").addEventListener("click", () => {
+  if (!G.id || !confirm("¿Borrar este gasto?")) return;
+  GASTOS[G.id] = { ...GASTOS[G.id], del: true }; stamp("gastos", G.id);
+  closeGasto(); refreshPlata();
+});
+$("#g-monto").addEventListener("input", gPaint);
+$("#g-dia").addEventListener("change", () => fillPan($("#g-pan").value));
+document.addEventListener("submit", e => {
+  if (e.target.id !== "cform") return;
+  e.preventDefault();
+  const aud = montoDe($("#c-aud").value), thb = montoDe($("#c-thb").value);
+  if (!(aud > 0) || !(thb > 0)) { (aud > 0 ? $("#c-thb") : $("#c-aud")).focus(); return; }
+  const q = (document.querySelector('#cform [data-cquien][aria-pressed="true"]') || {}).dataset.cquien || "f";
+  const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  CAMBIOS[id] = { f: FECHAS.includes(todayIso) ? todayIso : DIA_INI, aud, thb, q }; stamp("cambios", id);
+  document.activeElement && document.activeElement.blur();
+  refreshPlata();
+  const d = document.querySelector("#plata-quedan .cambios"); if (d) d.open = true;
+});
 
 /* ---------- Documentos ---------- */
 const DOCS_MODE = "app"; // "app" en la web pública; "link" en Claude y en el PDF
@@ -1601,7 +1843,7 @@ async function shareDoc() {
 }
 $("#vw-close").addEventListener("click", closeDoc);
 $("#vw-share").addEventListener("click", shareDoc);
-document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#viewer").hidden) closeDoc(); else closeSheet(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#viewer").hidden) closeDoc(); else { closeSheet(); closeGasto(); } } });
 document.addEventListener("change", e => {
   const sel = e.target.closest("select[data-plan]"); if (!sel) return;
   const id = sel.dataset.plan, x = panOf(id);
@@ -1624,13 +1866,14 @@ let PEND = {};
 try { PEND = JSON.parse(localStorage.getItem("tl26-pend")) || {}; } catch (e) {}
 const savePend = () => { try { localStorage.setItem("tl26-pend", JSON.stringify(PEND)); } catch (e) {} };
 let shareState = "ok", shareBusy = false, shareAgain = false, shareRetry = null, shareEs = null, sharePullT = null, shareLater = false;
-const storeOf = kind => kind === "plan" ? PLAN : IDEAS;
+const KINDS = ["plan", "ideas", "gastos", "presu", "cambios"];
+const storeOf = kind => ({ plan: PLAN, ideas: IDEAS, gastos: GASTOS, presu: PRESU, cambios: CAMBIOS })[kind];
 
 // Un cambio hecho en este teléfono: se guarda aquí y se envía
 function stamp(kind, id) {
   storeOf(kind)[id].ts = Date.now();
   PEND[kind + "/" + id] = 1;
-  savePlan(); saveIdeas(); savePend();
+  savePlan(); saveIdeas(); saveGastos(); savePend();
   shareShow(); shareSync();
 }
 function shareShow() {
@@ -1645,26 +1888,36 @@ function shareShow() {
 // Lo que llega de la base es de afuera: se revisa campo por campo antes de usarlo
 const okId = id => /^[a-z0-9-]{1,40}$/i.test(id);
 const okDay = d => typeof d === "string" && /^2026-12-\d\d$/.test(d);
-function clean(kind, r) {
+const okFecha = d => typeof d === "string" && /^2026-1[12]-\d\d$/.test(d);
+const okNum = (n, max) => typeof n === "number" && n > 0 && n < max;
+const borrado = r => r.del === true ? { del: true } : {};
+function clean(kind, r, id) {
   if (!r || typeof r !== "object" || typeof r.ts !== "number") return null;
   if (kind === "plan") return { ts: r.ts, ...(okDay(r.d) ? { d: r.d } : {}), ...(r.ok === true ? { ok: true } : {}) };
+  if (kind === "gastos") {
+    if (!okFecha(r.f) || !okNum(r.m, 1e7) || !CAT[r.c] || !QUIEN[r.q]) return null;
+    return { f: r.f, m: r.m, mon: r.mon === "aud" ? "aud" : "thb", c: r.c, q: r.q, ...(typeof r.p === "string" && okId(r.p) ? { p: r.p } : {}),
+      ...(typeof r.n === "string" && r.n ? { n: r.n.slice(0, 80) } : {}), ts: r.ts, ...borrado(r) };
+  }
+  if (kind === "presu") return CAT[id] && typeof r.a === "number" && r.a >= 0 && r.a < 1e5 ? { a: r.a, ts: r.ts } : null;
+  if (kind === "cambios") return okFecha(r.f) && okNum(r.aud, 1e6) && okNum(r.thb, 1e8) && (r.q === "f" || r.q === "r") ? { f: r.f, aud: r.aud, thb: r.thb, q: r.q, ts: r.ts, ...borrado(r) } : null;
   if (!CITIES.some(c => c.k === r.k) || typeof r.t !== "string") return null;
   return { k: r.k, t: r.t.slice(0, 80), c: typeof r.c === "number" ? r.c : 0, ts: r.ts, ...(r.del === true ? { del: true } : {}) };
 }
 function shareMerge(remote) {
   if (!remote || typeof remote !== "object") return;
   let changed = false;
-  for (const kind of ["plan", "ideas"]) {
+  for (const kind of KINDS) {
     const loc = storeOf(kind), rem = remote[kind];
     if (!rem || typeof rem !== "object") continue;
     for (const [id, r] of Object.entries(rem)) {
-      const x = okId(id) && clean(kind, r);
+      const x = okId(id) && clean(kind, r, id);
       if (!x || x.ts <= ((loc[id] || {}).ts || 0)) continue;
       loc[id] = x; delete PEND[kind + "/" + id]; changed = true;
     }
   }
   if (!changed) return;
-  savePlan(); saveIdeas(); savePend();
+  savePlan(); saveIdeas(); saveGastos(); savePend();
   buildPan(); shareRender();
 }
 // Llegó algo del otro teléfono: se vuelve a dibujar, salvo mientras se escribe o se elige un día (se hace al soltar)
@@ -1672,7 +1925,7 @@ function shareRender() {
   const a = document.activeElement;
   if (a && ["INPUT", "SELECT"].includes(a.tagName)) { shareLater = true; return; }
   shareLater = false;
-  renderLugares(); refreshPlan();
+  renderLugares(); refreshPlan(); renderGastos();
   if (SHEET_DAY) renderSheet();
 }
 document.addEventListener("focusout", () => setTimeout(() => { if (shareLater) shareRender(); }, 0));
@@ -1721,7 +1974,7 @@ function shareInit() {
   try { first = !localStorage.getItem("tl26-shared"); localStorage.setItem("tl26-shared", "1"); } catch (e) {}
   if (first) {
     for (const kind of ["plan", "ideas"]) Object.entries(storeOf(kind)).forEach(([id, x]) => { x.ts = x.ts || 1; PEND[kind + "/" + id] = 1; });
-    savePlan(); saveIdeas(); savePend();
+    savePlan(); saveIdeas(); saveGastos(); savePend();
   }
   const wake = () => { if (document.visibilityState === "visible") { shareListen(); shareSync(); } };
   document.addEventListener("visibilitychange", wake);
@@ -1761,6 +2014,39 @@ document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
   if (o) { e.preventDefault(); e.stopPropagation(); openDoc(o.dataset.open); return; }
   if (e.target.closest("[data-shclose]")) { e.preventDefault(); closeSheet(); return; }
+  if (e.target.closest("[data-gclose]")) { e.preventDefault(); closeGasto(); return; }
+  if (e.target.closest("[data-gasto-nuevo]")) { e.preventDefault(); openGasto(); return; }
+  const ge = e.target.closest("[data-gasto-edit]");
+  if (ge) { e.preventDefault(); openGasto(ge.dataset.gastoEdit); return; }
+  const gb = e.target.closest("#gsheet [data-mon], #gsheet [data-quien], #gsheet [data-gcat]");
+  if (gb) {
+    e.preventDefault();
+    if (gb.dataset.mon) G.mon = gb.dataset.mon;
+    if (gb.dataset.quien) G.quien = gb.dataset.quien;
+    if (gb.dataset.gcat) { G.cat = gb.dataset.gcat; $("#g-cats").classList.remove("falta"); }
+    gPaint(); return;
+  }
+  const cq = e.target.closest("[data-cquien]");
+  if (cq) { e.preventDefault(); document.querySelectorAll("#cform [data-cquien]").forEach(b => b.setAttribute("aria-pressed", String(b === cq))); return; }
+  const po = e.target.closest("[data-presu-ok]");
+  if (po) {
+    e.preventDefault();
+    const k = po.dataset.presuOk, v = montoDe(document.querySelector(`[data-presu="${k}"]`).value);
+    if (!(v >= 0)) return;
+    PRESU[k] = { a: Math.round(v) }; stamp("presu", k);
+    refreshPlata();
+    const d = [...document.querySelectorAll("#plata-cats details")].find(x => x.querySelector(`[data-presu="${k}"]`)); if (d) d.open = true;
+    return;
+  }
+  const cd = e.target.closest("[data-cambio-del]");
+  if (cd) {
+    e.preventDefault();
+    if (!confirm("¿Borrar este cambio de plata?")) return;
+    const id = cd.dataset.cambioDel; CAMBIOS[id] = { ...CAMBIOS[id], del: true }; stamp("cambios", id);
+    refreshPlata();
+    const d = document.querySelector("#plata-quedan .cambios"); if (d) d.open = true;
+    return;
+  }
   const ad = e.target.closest("[data-addday]");
   if (ad) { e.preventDefault(); openSheet(ad.dataset.addday); return; }
   const pk = e.target.closest("[data-pick]");
@@ -1845,7 +2131,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261129-041405";
+  const ESTA = "20261129-043802";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
@@ -1858,7 +2144,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg) await reg.update().catch(() => {});
       let intentada = null; try { intentada = sessionStorage.getItem("tl26-recarga"); } catch (e) {}
-      const ocupado = !document.getElementById("viewer").hidden || !document.getElementById("sheet").hidden || ["INPUT", "TEXTAREA"].includes((document.activeElement || {}).tagName);
+      const ocupado = !document.getElementById("viewer").hidden || !document.getElementById("sheet").hidden || !document.getElementById("gsheet").hidden || ["INPUT", "TEXTAREA"].includes((document.activeElement || {}).tagName);
       if (ocupado || intentada === v) { aviso.hidden = false; return; }
       try { sessionStorage.setItem("tl26-recarga", v); } catch (e) {}
       location.reload();
