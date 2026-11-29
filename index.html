@@ -346,11 +346,15 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .sheet[hidden] { display: none; }
 .sheet-bg { position: absolute; inset: 0; background: rgb(0 0 0 / 0.42); }
 .sheet-card {
-  position: relative; width: 100%; max-width: 640px; margin: 0 auto; max-height: 88vh; max-height: 88dvh;
+  position: relative; width: 100%; max-width: 640px; margin: 0 auto; max-height: 88%;
   display: flex; flex-direction: column; background: var(--bg); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 30px rgb(0 0 0 / 0.2);
   animation: sheet-up 260ms var(--ease);
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
+/* Con el teclado abierto la hoja usa todo lo que queda a la vista (la altura la pone vvFit) */
+.sheet.kb .sheet-card { max-height: calc(100% - 6px); animation: none; }
+.sheet.kb header { padding-top: 10px; padding-bottom: 6px; }
+.sheet.kb [data-share] { display: none; }
 .sheet header { display: flex; align-items: center; gap: 10px; padding: 16px 16px 10px; }
 .sheet header .grow { flex: 1; min-width: 0; }
 .sheet h2 { font-size: 1.15rem; font-weight: 700; }
@@ -446,21 +450,46 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .g-save { flex: 1; min-height: 52px; border-radius: 14px; background: var(--sea); color: var(--bg); font-weight: 700; font-size: 1.05rem; }
 .g-save.sm { flex: none; min-height: 44px; padding: 0 14px; font-size: 0.92rem; }
 .g-del { min-height: 52px; padding: 0 16px; border-radius: 14px; background: var(--bad-soft); color: var(--bad); font-weight: 700; }
-.gform { overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
-.gform fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; min-width: 0; }
-.gform legend, .gform label { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-.gform legend { padding: 0; margin-bottom: 6px; }
-.gform label { display: grid; gap: 4px; min-width: 0; }
+/* Hoja del gasto: arriba el título, al medio los pasos (lo único que se desliza) y abajo «Guardar», siempre a la vista */
+.gform { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; padding: 2px 16px 16px; }
+.gstep { background: var(--surface); border-radius: var(--r); padding: 12px 14px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; scroll-margin: 8px; }
+.gstep h3 { display: flex; align-items: center; gap: 10px; font-size: 1.02rem; font-weight: 700; }
+.gstep h3 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sea-soft); color: var(--sea); font-size: 0.85rem; }
+.gstep.ok h3 .n { background: var(--ok); color: var(--bg); }
+.gstep .n .ic { width: 15px; height: 15px; stroke-width: 3; }
+.gstep.falta { box-shadow: 0 0 0 2px var(--bad); }
+.gstep.falta h3 { color: var(--bad); }
+.gstep .s { font-size: 0.88rem; color: var(--muted); }
+.gstep select, .gmas select, .gmas .nota { background: var(--bg); }
+.gform label { display: grid; gap: 6px; min-width: 0; font-weight: 700; font-size: 0.95rem; }
+.gform label .s { font-weight: 400; }
 .monto { display: flex; gap: 10px; align-items: center; }
-.monto input { flex: 1; min-width: 0; min-height: 60px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: var(--f-display); font-size: 2rem; font-weight: 700; }
-.seg.mon { width: 124px; flex: none; }
+.monto input { flex: 1; width: 0; min-width: 0; min-height: 58px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--f-display); font-size: 2rem; font-weight: 700; }
+.monto input:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+.seg.mon { width: 132px; flex: none; }
 .seg.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.g-eq { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; margin-top: -8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 0.9rem; color: var(--ink); touch-action: manipulation; }
-.chips button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
-.chips.falta button { border-color: var(--bad); }
-.g-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; }
+/* En la hoja, lo elegido va pintado: no queda duda de qué está marcado */
+.gform .seg button, .cform .seg button { min-height: 44px; }
+.gform .seg button[aria-pressed="true"], .cform .seg button[aria-pressed="true"] { background: var(--sea); color: var(--bg); box-shadow: none; }
+.g-eq { font-size: 0.92rem; color: var(--muted); min-height: 1.25em; }
+.gcats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gcats button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); text-align: left; font-weight: 700; font-size: 0.9rem; line-height: 1.15; color: var(--ink); touch-action: manipulation; }
+.gcats button .ic { flex: none; color: var(--c); }
+.gcats button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.gcats button[aria-pressed="true"] .ic { color: var(--bg); }
+.gmas { background: var(--surface); border-radius: var(--r); }
+.gmas > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; font-weight: 700; color: var(--sea); list-style: none; cursor: pointer; }
+.gmas > summary::-webkit-details-marker { display: none; }
+.gmas > summary .grow { flex: 1; }
+.gmas > summary .s { font-weight: 400; color: var(--muted); }
+.gmas[open] > summary .chev { transform: rotate(180deg); }
+.gmas > div { display: grid; gap: 14px; padding: 0 14px 14px; }
+.gfoot { flex: none; display: grid; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--bg); }
+.sheet.kb .gfoot { padding-bottom: 8px; }
+.g-resumen { font-weight: 700; font-size: 0.95rem; }
+.g-resumen.falta { font-weight: 400; color: var(--muted); }
+.g-save.incompleto { opacity: 0.5; }
 .g-acts { display: flex; gap: 10px; }
 .gastado { font-size: 0.82rem; font-weight: 700; color: var(--warn); }
 .gdia > summary .t { text-transform: capitalize; }
@@ -842,16 +871,24 @@ button.badge { min-height: 32px; }
 <div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-labelledby="gs-title" hidden>
   <div class="sheet-bg" data-gclose></div>
   <div class="sheet-card">
-    <header><div class="grow"><h2 id="gs-title">Anotar gasto</h2><p class="share no-print" data-share hidden></p></div><button type="button" class="shdone" data-gclose>Cerrar</button></header>
+    <header><div class="grow"><h2 id="gs-title">Anotar gasto</h2><p class="share no-print" data-share hidden></p></div><button type="button" class="vbtn" data-gclose aria-label="Cerrar sin guardar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></header>
     <form class="gform" id="gform" autocomplete="off" novalidate>
-      <div class="monto"><input id="g-monto" type="text" inputmode="decimal" placeholder="0" aria-label="Monto" enterkeyhint="done">
-        <div class="seg mon" role="group" aria-label="Moneda"><button type="button" data-mon="thb">฿</button><button type="button" data-mon="aud">AUD</button></div></div>
-      <p class="g-eq" id="g-eq"></p>
-      <fieldset><legend>En qué</legend><div class="chips" id="g-cats"></div></fieldset>
-      <fieldset><legend>Quién paga</legend><div class="seg tri" id="g-quien"><button type="button" data-quien="f">Fran</button><button type="button" data-quien="r">Romina</button><button type="button" data-quien="2">Los dos</button></div></fieldset>
-      <div class="g-row"><label>Día<select id="g-dia"></select></label><label>Panorama (opcional)<select id="g-pan"></select></label></div>
-      <label>Nota (opcional)<input class="nota" id="g-nota" type="text" maxlength="80" placeholder="Ej. cena en el mercado"></label>
-      <div class="g-acts"><button type="button" class="g-del" id="g-del" hidden>Borrar</button><button type="submit" class="g-save">Guardar</button></div>
+      <div class="gbody" id="gbody">
+        <section class="gstep" id="g-paso-monto"><h3><span class="n">1</span>¿Cuánto pagaron?</h3>
+          <div class="monto"><input id="g-monto" type="text" inputmode="decimal" placeholder="0" aria-label="Monto" enterkeyhint="done">
+            <div class="seg mon" role="group" aria-label="Moneda"><button type="button" data-mon="thb">฿ baht</button><button type="button" data-mon="aud">AUD</button></div></div>
+          <p class="g-eq" id="g-eq"></p></section>
+        <section class="gstep" id="g-paso-cat"><h3><span class="n">2</span>¿En qué?</h3><div class="gcats" id="g-cats" role="group" aria-label="En qué"></div></section>
+        <section class="gstep ok"><h3><span class="n">3</span>¿Quién pagó?</h3>
+          <div class="seg tri" id="g-quien" role="group" aria-label="Quién pagó"><button type="button" data-quien="f">Fran</button><button type="button" data-quien="r">Romina</button><button type="button" data-quien="2">Los dos</button></div>
+          <p class="s" id="g-quien-s"></p></section>
+        <section class="gstep ok"><h3><span class="n">4</span>¿Qué día?</h3><select id="g-dia" aria-label="Día del gasto"></select></section>
+        <details class="gmas" id="g-mas"><summary><span class="grow">Más detalles <span class="s">· opcional</span></span><svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div><label>¿Fue en un panorama?<span class="s">Así ven cuánto les costó cada uno.</span><select id="g-pan"></select></label>
+          <label>Nota<input class="nota" id="g-nota" type="text" maxlength="80" placeholder="Ej. cena en el mercado" enterkeyhint="done"></label></div></details>
+      </div>
+      <footer class="gfoot"><p class="g-resumen" id="g-resumen" aria-live="polite"></p>
+        <div class="g-acts"><button type="button" class="g-del" id="g-del" hidden>Borrar</button><button type="submit" class="g-save" id="g-save">Guardar gasto</button></div></footer>
     </form>
   </div>
 </div>
@@ -1545,18 +1582,42 @@ function renderSheet() {
     return `<div class="sh-sec" style="--c:${cv(k)}">${ks.length > 1 ? `<h3 class="sh-city">${CITY[k].n}</h3>` : ""}${groups.map(gr => `${gr.g ? `<h4 class="pan-h">${groupTitle(gr.g)}</h4>` : ""}<div class="group">${gr.items.map(pickRow).join("")}</div>`).join("")}</div>`;
   }).join("");
 }
+// Con una hoja abierta la página de atrás queda quieta (en iPhone no basta con overflow: hidden)
+let LOCK_Y = null;
+function lockScroll() {
+  if (LOCK_Y !== null) return;
+  LOCK_Y = window.scrollY;
+  Object.assign(document.body.style, { position: "fixed", top: `-${LOCK_Y}px`, left: "0", right: "0", overflow: "hidden" });
+}
+function unlockScroll() {
+  if (LOCK_Y === null || !$("#sheet").hidden || !$("#gsheet").hidden || !$("#viewer").hidden) return;
+  Object.assign(document.body.style, { position: "", top: "", left: "", right: "", overflow: "" });
+  window.scrollTo(0, LOCK_Y);
+  LOCK_Y = null;
+}
+// Con el teclado abierto, la hoja ocupa solo lo que se ve: «Guardar» y lo que escriben quedan arriba del teclado
+function vvFit() {
+  const v = window.visualViewport;
+  document.querySelectorAll(".sheet").forEach(s => {
+    if (s.hidden || !v) { s.style.top = s.style.height = s.style.bottom = ""; s.classList.remove("kb"); return; }
+    Object.assign(s.style, { top: `${v.offsetTop}px`, height: `${v.height}px`, bottom: "auto" });
+    s.classList.toggle("kb", v.height < window.innerHeight * 0.8);
+  });
+}
+if (window.visualViewport) { visualViewport.addEventListener("resize", vvFit); visualViewport.addEventListener("scroll", vvFit); }
 function openSheet(f) {
   SHEET_DAY = f;
   renderSheet();
   $("#sheet").hidden = false;
   $("#sh-body").scrollTop = 0;
-  document.body.style.overflow = "hidden";
+  lockScroll(); vvFit();
 }
 function closeSheet() {
   if ($("#sheet").hidden) return;
   $("#sheet").hidden = true;
   $("#sh-form input").value = "";
-  document.body.style.overflow = "";
+  document.activeElement && document.activeElement.blur();
+  unlockScroll(); vvFit();
   SHEET_DAY = null;
 }
 // Después de cambiar el día de un panorama: Días e Inicio se vuelven a dibujar y los selectores de Panoramas se ponen al día
@@ -1744,12 +1805,26 @@ function fillPan(sel) {
   $("#g-pan").innerHTML = `<option value="">Ninguno</option>${pins.length ? `<optgroup label="Ese día">${pins.map(opt).join("")}</optgroup>` : ""}${otros.length ? `<optgroup label="${ks.map(k => CITY[k].n).join(" y ")}">${otros.map(opt).join("")}</optgroup>` : ""}`;
 }
 const montoDe = v => parseFloat(String(v).replace(/[^\d.,]/g, "").replace(",", "."));
+const diaLargo = f => `${dayLabel(f)} ${MESES[parse(f).getMonth()]}${f === todayIso ? " · hoy" : ""}`;
+// Cada paso listo se marca con un ✓ y abajo se lee en una frase lo que se va a guardar
 function gPaint() {
   document.querySelectorAll("#gsheet [data-mon]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mon === G.mon)));
   document.querySelectorAll("#gsheet [data-quien]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.quien === G.quien)));
   document.querySelectorAll("#g-cats [data-gcat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.gcat === G.cat)));
-  const m = montoDe($("#g-monto").value);
-  $("#g-eq").textContent = m > 0 ? (G.mon === "thb" ? `≈ AUD ${(m / tasa()).toFixed(2)}` : `≈ ฿${fmt(m * tasa())}`) + (G.quien === "2" ? " · mitad cada uno" : "") : "";
+  const m = montoDe($("#g-monto").value), okM = m > 0, okC = !!G.cat;
+  const plata = okM ? (G.mon === "thb" ? `฿${fmt(m)}` : `AUD ${fmt(m)}`) : "";
+  $("#g-eq").textContent = okM ? (G.mon === "thb" ? `≈ AUD ${(m / tasa()).toFixed(2)}` : `≈ ฿${fmt(m * tasa())}`) : "Escriban el monto y elijan la moneda.";
+  $("#g-quien-s").textContent = G.quien === "2" ? `Mitad y mitad${okM ? `: ${G.mon === "thb" ? `฿${fmt(m / 2)}` : `AUD ${fmt(m / 2)}`} cada uno` : ""}.` : `Sale de los AUD 2,000 de ${QUIEN[G.quien]}.`;
+  [["#g-paso-monto", okM], ["#g-paso-cat", okC]].forEach(([sel, ok]) => {
+    const st = $(sel); st.classList.toggle("ok", ok); if (ok) st.classList.remove("falta");
+    st.querySelector(".n").innerHTML = ok ? ic("check") : sel === "#g-paso-monto" ? "1" : "2";
+  });
+  const r = $("#g-resumen");
+  r.classList.toggle("falta", !(okM && okC));
+  r.textContent = okM && okC
+    ? `${CAT[G.cat].n}: ${plata}, ${G.quien === "2" ? "entre los dos" : `lo pagó ${QUIEN[G.quien]}`}, ${diaLargo($("#g-dia").value).replace(" · hoy", " (hoy)")}`
+    : `Falta: ${[!okM && "cuánto (paso 1)", !okC && "en qué (paso 2)"].filter(Boolean).join(" y ")}`;
+  $("#g-save").classList.toggle("incompleto", !(okM && okC));
 }
 function openGasto(id) {
   const g = id ? GASTOS[id] : null;
@@ -1757,31 +1832,38 @@ function openGasto(id) {
   Object.assign(G, { id: id || null, mon: g ? g.mon : "thb", cat: g ? g.c : null, quien: g ? g.q : (QUIEN[last] ? last : "2") });
   const dia = g ? g.f : FECHAS.includes(todayIso) ? todayIso : DIA_INI;
   $("#gs-title").textContent = g ? "Editar gasto" : "Anotar gasto";
+  $("#g-save").textContent = g ? "Guardar cambios" : "Guardar gasto";
+  $("#g-mas").open = !!(g && (g.p || g.n));
+  document.querySelectorAll("#gsheet .gstep.falta").forEach(x => x.classList.remove("falta"));
   $("#g-monto").value = g ? String(g.m) : "";
   $("#g-nota").value = g && g.n || "";
-  $("#g-cats").innerHTML = CATS.map(c => `<button type="button" data-gcat="${c.k}" style="--c:var(${c.c})">${ic(c.i, "ic sm")}${c.n}</button>`).join("");
-  $("#g-cats").classList.remove("falta");
-  $("#g-dia").innerHTML = FECHAS.map(f => `<option value="${f}"${f === dia ? " selected" : ""}>${dayLabel(f)}${f < "2026-12-01" ? " nov" : ""}</option>`).join("");
+  $("#g-cats").innerHTML = CATS.map(c => `<button type="button" data-gcat="${c.k}" style="--c:var(${c.c})">${ic(c.i)}${c.n}</button>`).join("");
+  $("#g-dia").innerHTML = FECHAS.map(f => `<option value="${f}"${f === dia ? " selected" : ""}>${diaLargo(f)}</option>`).join("");
   fillPan(g && g.p);
   $("#g-del").hidden = !g;
   gPaint();
   $("#gsheet").hidden = false;
-  $("#gform").scrollTop = 0;
-  document.body.style.overflow = "hidden";
-  if (!g) $("#g-monto").focus();
+  $("#gbody").scrollTop = 0;
+  lockScroll(); vvFit();
 }
 function closeGasto() {
   if ($("#gsheet").hidden) return;
+  document.activeElement && document.activeElement.blur();
   $("#gsheet").hidden = true;
-  document.body.style.overflow = "";
+  unlockScroll(); vvFit();
+}
+// Marca el paso que falta y lo deja a la vista
+function gFalta(sel) {
+  const st = $(sel); st.classList.add("falta");
+  st.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 // Después de un cambio en la plata: Plata, Inicio y los «gastado» de los panoramas
 function refreshPlata() { renderGastos(); renderHoy(); renderLugares(); refreshPlan(); }
 $("#gform").addEventListener("submit", e => {
   e.preventDefault();
   const m = montoDe($("#g-monto").value);
-  if (!(m > 0)) { $("#g-monto").focus(); return; }
-  if (!G.cat) { $("#g-cats").classList.add("falta"); return; }
+  if (!(m > 0)) { gFalta("#g-paso-monto"); $("#g-monto").focus(); return; }
+  if (!G.cat) { gFalta("#g-paso-cat"); return; }
   const id = G.id || "g-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const p = $("#g-pan").value, n = $("#g-nota").value.trim();
   GASTOS[id] = { f: $("#g-dia").value, m: Math.round(m * 100) / 100, mon: G.mon, c: G.cat, q: G.quien, ...(p ? { p } : {}), ...(n ? { n } : {}) };
@@ -1795,7 +1877,9 @@ $("#g-del").addEventListener("click", () => {
   closeGasto(); refreshPlata();
 });
 $("#g-monto").addEventListener("input", gPaint);
-$("#g-dia").addEventListener("change", () => fillPan($("#g-pan").value));
+// «Listo» en el teclado del monto cierra el teclado (no intenta guardar a medias)
+$("#g-monto").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+$("#g-dia").addEventListener("change", () => { fillPan($("#g-pan").value); gPaint(); });
 document.addEventListener("submit", e => {
   if (e.target.id !== "cform") return;
   e.preventDefault();
@@ -1883,7 +1967,7 @@ async function openDoc(id) {
   v.dataset.id = id;
   body.innerHTML = `<p class="muted">Abriendo…</p>`;
   v.hidden = false;
-  document.body.style.overflow = "hidden";
+  lockScroll();
   const urls = [];
   for (const p of d.pages) urls.push(URL.createObjectURL(new Blob([await decrypt(await bin(p))], { type: d.pm })));
   viewerUrls = urls;
@@ -1891,7 +1975,7 @@ async function openDoc(id) {
 }
 function closeDoc() {
   $("#viewer").hidden = true;
-  document.body.style.overflow = "";
+  unlockScroll();
   viewerUrls.forEach(u => URL.revokeObjectURL(u));
   viewerUrls = [];
 }
@@ -2087,9 +2171,10 @@ document.addEventListener("click", e => {
   const gb = e.target.closest("#gsheet [data-mon], #gsheet [data-quien], #gsheet [data-gcat]");
   if (gb) {
     e.preventDefault();
+    if (document.activeElement && document.activeElement.id === "g-monto") document.activeElement.blur();
     if (gb.dataset.mon) G.mon = gb.dataset.mon;
     if (gb.dataset.quien) G.quien = gb.dataset.quien;
-    if (gb.dataset.gcat) { G.cat = gb.dataset.gcat; $("#g-cats").classList.remove("falta"); }
+    if (gb.dataset.gcat) G.cat = gb.dataset.gcat;
     gPaint(); return;
   }
   const cq = e.target.closest("[data-cquien]");
@@ -2200,7 +2285,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261129-044723";
+  const ESTA = "20261129-055216";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
