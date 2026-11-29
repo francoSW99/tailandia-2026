@@ -370,6 +370,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .pk { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 11px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: var(--surface-2); color: color-mix(in srgb, var(--c) 72%, var(--ink)); }
 .pick[aria-pressed="true"] .pk { background: var(--c); color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .sheet-card { animation: none; } }
+.share { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; }
+.share::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.share.wait::before { background: var(--warn); }
+.share[hidden] { display: none; }
 .strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
 .strip figure { flex: 0 0 78%; scroll-snap-align: start; display: grid; gap: 4px; }
@@ -578,7 +582,7 @@ button.badge { min-height: 32px; }
   </section>
 
   <section class="panel" id="v-dias" aria-labelledby="h-dias">
-    <header class="ph"><h1 id="h-dias">Días</h1><p>Lo fijo de cada día. Los panoramas se suman tentativos y se mueven cuando quieran.</p></header>
+    <header class="ph"><h1 id="h-dias">Días</h1><p>Lo fijo de cada día. Los panoramas se suman tentativos y se mueven cuando quieran.</p><p class="share no-print" data-share hidden></p></header>
     <div class="cal">
       <div class="cal-grid" id="cal"></div>
       <div class="legend" id="legend"></div>
@@ -602,7 +606,7 @@ button.badge { min-height: 32px; }
   </section>
 
   <section class="panel" id="v-lugares" aria-labelledby="h-lug">
-    <header class="ph"><h1 id="h-lug">Panoramas</h1><p>La lista de ustedes por ciudad. Sin horario: si quieren, elijan día, y márquenlos al hacerlos.</p></header>
+    <header class="ph"><h1 id="h-lug">Panoramas</h1><p>La lista de ustedes por ciudad. Sin horario: si quieren, elijan día, y márquenlos al hacerlos.</p><p class="share no-print" data-share hidden></p></header>
     <div class="switch no-print" id="switch" role="group" aria-label="Ciudad"></div>
     <div id="cities"></div>
     <div class="sec">
@@ -737,7 +741,7 @@ button.badge { min-height: 32px; }
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
   <div class="sheet-bg" data-shclose></div>
   <div class="sheet-card">
-    <header><div class="grow"><h2 id="sh-title"></h2><p>Tóquenlos para sumarlos. Quedan tentativos: se mueven cuando quieran.</p></div><button type="button" class="shdone" data-shclose>Listo</button></header>
+    <header><div class="grow"><h2 id="sh-title"></h2><p>Tóquenlos para sumarlos. Quedan tentativos: se mueven cuando quieran.</p><p class="share no-print" data-share hidden></p></div><button type="button" class="shdone" data-shclose>Listo</button></header>
     <form class="idea" id="sh-form" autocomplete="off"><input type="text" maxlength="80" placeholder="Escriban una idea nueva" enterkeyhint="done" aria-label="Idea nueva"><button type="submit"><svg class="ic sm" aria-hidden="true"><use href="#i-plus"/></svg>Agregar</button></form>
     <div class="sheet-body" id="sh-body"></div>
   </div>
@@ -1089,12 +1093,15 @@ function refLink(title) {
 let PLAN = {};
 try { PLAN = JSON.parse(localStorage.getItem("tl26-plan")) || {}; } catch (e) {}
 const savePlan = () => { try { localStorage.setItem("tl26-plan", JSON.stringify(PLAN)); } catch (e) {} };
-// Ideas que se les ocurren allá: se suman al final de la lista de su ciudad
-let IDEAS = [];
-try { IDEAS = JSON.parse(localStorage.getItem("tl26-ideas")) || []; } catch (e) {}
+// Ideas que se les ocurren allá: se suman al final de la lista de su ciudad. { id: { k, t, c: creada, ts, del? } }
+let IDEAS = {};
+try { IDEAS = JSON.parse(localStorage.getItem("tl26-ideas")) || {}; } catch (e) {}
+if (Array.isArray(IDEAS)) IDEAS = Object.fromEntries(IDEAS.map(({ id, ...x }) => [id, { ...x, c: 0 }]));
 const saveIdeas = () => { try { localStorage.setItem("tl26-ideas", JSON.stringify(IDEAS)); } catch (e) {} };
 let PAN = [];
-const buildPan = () => { PAN = CITIES.flatMap(c => c.p.map(x => ({ ...x, k: c.k })).concat(IDEAS.filter(x => x.k === c.k).map(x => ({ ...x, g: "Ideas de ustedes", mia: true })))); };
+const ideasOf = k => Object.entries(IDEAS).filter(([, x]) => !x.del && x.k === k).sort((a, b) => (a[1].c || 0) - (b[1].c || 0))
+  .map(([id, x]) => ({ id, k, t: x.t, g: "Ideas de ustedes", mia: true }));
+const buildPan = () => { PAN = CITIES.flatMap(c => c.p.map(x => ({ ...x, k: c.k })).concat(ideasOf(c.k))); };
 buildPan();
 const tOf = x => x.mia ? esc(x.t) : x.t;
 const panOf = id => PAN.find(x => x.id === id);
@@ -1120,10 +1127,9 @@ function panRow(x, mode = "full") {
     <span class="grow"><span class="t">${tOf(x)}</span>${x.s ? `<span class="s">${x.s}</span>` : ""}${extra}</span>${right}</div>`;
 }
 function setDay(id, f) {
-  const p = { ...(PLAN[id] || {}) };
+  const p = PLAN[id] || (PLAN[id] = {});
   if (f) p.d = f; else delete p.d;
-  if (Object.keys(p).length) PLAN[id] = p; else delete PLAN[id];
-  savePlan();
+  stamp("plan", id);
 }
 // Días de la hoja «Agregar»: las ciudades donde están ese día (el día de un traslado son dos)
 const sheetCities = f => CITIES.filter(c => cityDays(c.k).includes(f)).map(c => c.k);
@@ -1421,8 +1427,8 @@ document.addEventListener("submit", e => {
   const inp = form.querySelector("input"), t = inp.value.trim().replace(/\s+/g, " ");
   if (!t) return;
   const inSheet = form.id === "sh-form", k = inSheet ? ideaCity(SHEET_DAY) : form.dataset.city;
-  const id = "u-" + Date.now().toString(36);
-  IDEAS.push({ id, k, t }); saveIdeas();
+  const id = "u-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  IDEAS[id] = { k, t, c: Date.now() }; stamp("ideas", id);
   if (inSheet) setDay(id, SHEET_DAY);
   buildPan();
   inp.value = ""; inp.blur();
@@ -1557,13 +1563,130 @@ document.addEventListener("change", e => {
   const id = sel.dataset.plan, x = panOf(id);
   if (sel.value === "__del") {
     if (!confirm(`¿Borrar «${x.t}»?`)) { sel.value = dayOf(x); return; }
-    IDEAS = IDEAS.filter(i => i.id !== id); saveIdeas();
-    delete PLAN[id]; savePlan();
+    IDEAS[id] = { ...IDEAS[id], del: true }; stamp("ideas", id);
     buildPan(); renderLugares(); refreshPlan(); return;
   }
   setDay(id, sel.value);
   refreshPlan();
 });
+
+/* ---------- Plan compartido entre los dos teléfonos ---------- */
+// Tachados, días elegidos e ideas se guardan también en una base compartida (Firebase Realtime Database)
+// y se juntan panorama por panorama: gana el cambio más nuevo (ts). Sin señal quedan en este teléfono
+// (tl26-pend) y se envían al volver. Solo la app web comparte; Claude y el PDF usan lo de este teléfono.
+const SHARE = window.__SHARE__ || {"url": "https://franai.tail901ac8.ts.net", "key": "b38dab962a1d19c0acf3"};
+const SHARE_URL = SHARE ? `${SHARE.url.replace(/\/$/, "")}/t26/${SHARE.key}.json` : "";
+let PEND = {};
+try { PEND = JSON.parse(localStorage.getItem("tl26-pend")) || {}; } catch (e) {}
+const savePend = () => { try { localStorage.setItem("tl26-pend", JSON.stringify(PEND)); } catch (e) {} };
+let shareState = "ok", shareBusy = false, shareAgain = false, shareRetry = null, shareEs = null, sharePullT = null, shareLater = false;
+const storeOf = kind => kind === "plan" ? PLAN : IDEAS;
+
+// Un cambio hecho en este teléfono: se guarda aquí y se envía
+function stamp(kind, id) {
+  storeOf(kind)[id].ts = Date.now();
+  PEND[kind + "/" + id] = 1;
+  savePlan(); saveIdeas(); savePend();
+  shareShow(); shareSync();
+}
+function shareShow() {
+  if (!SHARE) return;
+  const n = Object.keys(PEND).length, cambios = n === 1 ? "1 cambio" : `${n} cambios`;
+  const [cls, txt] = !navigator.onLine || shareState === "off"
+    ? ["wait", n ? `Sin señal: ${cambios} por enviar` : "Sin señal: lo que cambien se envía al volver"]
+    : shareState === "error" ? ["wait", n ? `${cambios} por enviar: reintentando` : "Sin conexión con el otro teléfono: reintentando"]
+    : n ? ["wait", "Enviando…"] : ["ok", "Compartido entre los dos · al día"];
+  document.querySelectorAll("[data-share]").forEach(e => { e.hidden = false; e.className = `share no-print ${cls}`; e.textContent = txt; });
+}
+// Lo que llega de la base es de afuera: se revisa campo por campo antes de usarlo
+const okId = id => /^[a-z0-9-]{1,40}$/i.test(id);
+const okDay = d => typeof d === "string" && /^2026-12-\d\d$/.test(d);
+function clean(kind, r) {
+  if (!r || typeof r !== "object" || typeof r.ts !== "number") return null;
+  if (kind === "plan") return { ts: r.ts, ...(okDay(r.d) ? { d: r.d } : {}), ...(r.ok === true ? { ok: true } : {}) };
+  if (!CITIES.some(c => c.k === r.k) || typeof r.t !== "string") return null;
+  return { k: r.k, t: r.t.slice(0, 80), c: typeof r.c === "number" ? r.c : 0, ts: r.ts, ...(r.del === true ? { del: true } : {}) };
+}
+function shareMerge(remote) {
+  if (!remote || typeof remote !== "object") return;
+  let changed = false;
+  for (const kind of ["plan", "ideas"]) {
+    const loc = storeOf(kind), rem = remote[kind];
+    if (!rem || typeof rem !== "object") continue;
+    for (const [id, r] of Object.entries(rem)) {
+      const x = okId(id) && clean(kind, r);
+      if (!x || x.ts <= ((loc[id] || {}).ts || 0)) continue;
+      loc[id] = x; delete PEND[kind + "/" + id]; changed = true;
+    }
+  }
+  if (!changed) return;
+  savePlan(); saveIdeas(); savePend();
+  buildPan(); shareRender();
+}
+// Llegó algo del otro teléfono: se vuelve a dibujar, salvo mientras se escribe o se elige un día (se hace al soltar)
+function shareRender() {
+  const a = document.activeElement;
+  if (a && ["INPUT", "SELECT"].includes(a.tagName)) { shareLater = true; return; }
+  shareLater = false;
+  renderLugares(); refreshPlan();
+  if (SHEET_DAY) renderSheet();
+}
+document.addEventListener("focusout", () => setTimeout(() => { if (shareLater) shareRender(); }, 0));
+// Primero trae lo de la base y junta (para no pisar un cambio más nuevo del otro), después envía lo pendiente
+async function shareSync() {
+  if (!SHARE) return;
+  if (shareBusy) { shareAgain = true; return; }
+  if (!navigator.onLine) { shareState = "off"; shareShow(); return; }
+  shareBusy = true;
+  clearTimeout(shareRetry);
+  try {
+    const got = await fetch(SHARE_URL, { cache: "no-store" });
+    if (!got.ok) throw new Error(got.status);
+    shareMerge(await got.json());
+    const sent = {};
+    Object.keys(PEND).forEach(k => { const [kind, id] = k.split("/"), x = storeOf(kind)[id]; if (x) sent[k] = { ...x }; else delete PEND[k]; });
+    if (Object.keys(sent).length) {
+      const r = await fetch(SHARE_URL, { method: "PATCH", body: JSON.stringify(sent) });
+      if (!r.ok) throw new Error(r.status);
+      // Lo que se volvió a cambiar mientras se enviaba sigue pendiente
+      Object.entries(sent).forEach(([k, x]) => { const [kind, id] = k.split("/"); if ((storeOf(kind)[id] || {}).ts === x.ts) delete PEND[k]; });
+      savePend();
+    }
+    shareState = "ok";
+  } catch (e) {
+    shareState = navigator.onLine ? "error" : "off";
+    shareRetry = setTimeout(shareSync, 15000);
+  }
+  shareBusy = false;
+  shareShow();
+  if (shareAgain) { shareAgain = false; shareSync(); }
+}
+// Aviso en vivo: cuando el otro cambia algo, la base lo avisa y este teléfono lo trae
+function shareListen() {
+  if (!SHARE || !window.EventSource || (shareEs && shareEs.readyState !== 2)) return;
+  shareEs = new EventSource(SHARE_URL);
+  const pull = () => { clearTimeout(sharePullT); sharePullT = setTimeout(shareSync, 250); };
+  shareEs.addEventListener("put", e => { try { const m = JSON.parse(e.data); if (m.path === "/") shareMerge(m.data); else pull(); } catch (err) {} });
+  shareEs.addEventListener("patch", pull);
+  shareEs.addEventListener("cancel", () => shareEs.close());
+}
+function shareInit() {
+  if (!SHARE) return;
+  // La primera vez, lo que ya estaba marcado en este teléfono se suma a lo compartido
+  let first = true;
+  try { first = !localStorage.getItem("tl26-shared"); localStorage.setItem("tl26-shared", "1"); } catch (e) {}
+  if (first) {
+    for (const kind of ["plan", "ideas"]) Object.entries(storeOf(kind)).forEach(([id, x]) => { x.ts = x.ts || 1; PEND[kind + "/" + id] = 1; });
+    savePlan(); saveIdeas(); savePend();
+  }
+  const wake = () => { if (document.visibilityState === "visible") { shareListen(); shareSync(); } };
+  document.addEventListener("visibilitychange", wake);
+  window.addEventListener("pageshow", wake);
+  window.addEventListener("online", wake);
+  window.addEventListener("offline", () => { shareState = "off"; shareShow(); });
+  setInterval(wake, 60000);
+  shareShow(); shareListen(); shareSync();
+}
 
 /* ---------- navegación sin saltos ---------- */
 const VIEWS = ["hoy", "dias", "reservas", "docs", "lugares", "plata"];
@@ -1607,10 +1730,9 @@ document.addEventListener("click", e => {
   const tk = e.target.closest("[data-tick]");
   if (tk) {
     e.preventDefault();
-    const id = tk.dataset.tick, p = { ...(PLAN[id] || {}) };
+    const id = tk.dataset.tick, p = PLAN[id] || (PLAN[id] = {});
     if (isDone(id)) delete p.ok; else p.ok = true;
-    if (Object.keys(p).length) PLAN[id] = p; else delete PLAN[id];
-    savePlan(); syncPlan(id); return;
+    stamp("plan", id); syncPlan(id); return;
   }
   const gc = e.target.closest("[data-gocity]");
   if (gc) { e.preventDefault(); goCity(gc.dataset.gocity); return; }
@@ -1638,6 +1760,7 @@ renderReservas();
 renderLugares();
 renderPlata();
 renderDocs();
+shareInit();
 const GEN = window.__GEN__ || new Date().toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
 $("#gen").textContent = GEN;
 $("#version").textContent = `Versión del ${GEN}.`;
@@ -1678,7 +1801,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261129-032712";
+  const ESTA = "20261129-035425";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
