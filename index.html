@@ -270,6 +270,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .counts i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .det { padding: 2px 14px 16px 64px; display: grid; gap: 10px; }
 .kv { display: grid; gap: 8px; }
+.entrada { padding: 14px; display: grid; gap: 12px; margin-bottom: 10px; }
+.entrada p { margin: 0; }
+.entrada .pasos { list-style: decimal; padding-left: 1.4em; display: grid; gap: 6px; }
 .kv div { display: grid; gap: 1px; }
 .kv dt { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .kv dd { margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
@@ -800,7 +803,8 @@ button.badge { min-height: 32px; }
         <summary class="row"><span class="icon-dot"><svg class="ic"><use href="#i-file"/></svg></span><span class="grow"><span class="t">Papeles y salud</span></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
         <div class="more">
           <ul>
-            <li><b>Tarjeta de llegada (TDAC):</b> online, en los 3 días antes de llegar, en tdac.immigration.go.th. Está en Inicio, en pendientes.</li>
+            <li><b>Visa:</b> con pasaporte chileno no necesitan; entran hasta por 90 días.</li>
+            <li><b>Tarjeta de llegada (TDAC):</b> gratis, en tdac.immigration.go.th, hasta antes de aterrizar el mié 2. El paso a paso y los datos para llenarla están en Inicio, «Para entrar a Tailandia».</li>
             <li><b>Fiebre amarilla:</b> el PDF la pide a los argentinos, pero Tailandia la exige según desde dónde llegan, no por nacionalidad. Volando desde Australia no les aplica; solo si estuvieron en Sudamérica o África justo antes.</li>
           </ul>
         </div>
@@ -922,6 +926,7 @@ const DAYS = [
     ["Mañana", "walk", "Libre en Perth", "Dejar la maleta en el hostal"],
     ["13:00", "pin", "En el T1 Internacional", "El check-in cierra a las 15:00"],
     ["16:00", "plane", "Vuelo a Phuket", "Llega 21:25", "Perth → Phuket"],
+    ["21:30", "file", "Migración", "Pasaporte y QR de la TDAC (captura en Fotos)"],
     ["22:30", "taxi", "Taxi o Grab al hotel", "30–45 min · a esa hora no hay bus"],
     ["23:30", "bed", "Check-in", "Cena tardía: Khao Tom Rim Thang, abre hasta la 01:00", "Pearl Hotel Phuket"]] },
   { f: "2026-12-03", c: "phuket", items: [] },
@@ -1213,7 +1218,6 @@ const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
 const TODOS = [
   ["Seguro de viaje", "Para los dos · si van a bucear, que cubra buceo recreativo", "Antes del 1 dic"],
   ["Lista de panoramas de Bangkok", "Como la de las otras ciudades, para cambiar las ideas de la app", "Antes del 18 dic"],
-  ["Tarjeta de llegada (TDAC)", "Se llena en línea los 3 días antes de llegar", "29 nov – 2 dic", "https://tdac.immigration.go.th", "tdac.immigration.go.th"],
   ["Instalar la app en los dos iPhone", "Y abrir Docs con la clave una vez", "Antes del 1 dic"],
   ["Entrada de Romina", "Mandármela para sumarla a Docs", "Antes del 1 dic"],
   ["Baht en efectivo", "Retirar al llegar: auto, depósito del hotel y tasas de parque", "2 dic"],
@@ -1422,6 +1426,38 @@ function renderDias() {
 }
 
 /* ---------- Inicio ---------- */
+// Para entrar a Tailandia con pasaporte chileno. Se ve en Inicio hasta el día que llegan (mié 2).
+// «Lista» de cada uno se guarda en PLAN como un panorama más, así se ve en los dos teléfonos.
+const TDAC = [["tdac-fran", "Fran"], ["tdac-romina", "Romina"]];
+function entradaCard() {
+  const datos = [
+    ["Llegada", "02/12/2026 · vuelo JQ69 · subieron en Australia (Perth)"],
+    ["Salida", "26/12/2026 · vuelo JQ66"],
+    ["Motivo", "Holiday · en avión"],
+    ["País donde viven", "Australia"],
+    ["Alojamiento", "Hotel · provincia Phuket · distrito Mueang Phuket · subdistrito Talat Yai · código postal 83000"],
+    ["Dirección", "Pearl Hotel Phuket, 42 Montri Road", true],
+    ["Países de las últimas 2 semanas", "Australia"],
+    ["Número de visa", "En blanco: no necesitan visa"],
+  ];
+  const kv = datos.map(([k, v, copy]) => `<div><dt>${k}</dt><dd><span>${v}</span>${copy ? copyBtn(v, k.toLowerCase()) : ""}</dd></div>`).join("");
+  const ticks = TDAC.map(([id, n]) => `<div class="row pan-item${isDone(id) ? " done" : ""}" style="--c:var(--sea)">
+      <button type="button" class="tick" data-tick="${id}" aria-pressed="${isDone(id)}" aria-label="TDAC lista: ${n}"><i>${ic("check", "ic sm")}</i></button>
+      <span class="grow"><span class="t">${n}: TDAC enviada</span><span class="s">${isDone(id) ? "Lista · captura del QR en Fotos" : "Marcar cuando llegue el correo con el QR"}</span></span></div>`).join("");
+  return `<h2>Para entrar a Tailandia</h2><div class="group entrada">
+    <div class="note">${ic("check")}<span>Con pasaporte chileno <b>no necesitan visa</b>: entran hasta por 90 días (acuerdo entre Chile y Tailandia). El viaje es de 24.</span></div>
+    <p><b>El único trámite: la tarjeta de llegada (TDAC).</b> Gratis, desde el teléfono, una por persona. Se puede llenar desde ya hasta antes de aterrizar el mié 2 a las 21:25.</p>
+    <ol class="pasos">
+      <li>Abrir <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener">tdac.immigration.go.th</a> y tocar «Arrival Card».</li>
+      <li>Llenar con el pasaporte y los datos de abajo.</li>
+      <li>Al enviarla llega un correo con un PDF y un código QR: hacer captura y guardarla en Fotos.</li>
+      <li>En migración en Phuket: mostrar el pasaporte y el QR.</li>
+    </ol>
+    <div class="note warn">${ic("alert")}<span>Solo la página que termina en <b>.go.th</b>. Las que cobran por la TDAC son intermediarios.</span></div>
+    <dl class="kv">${kv}</dl>
+    <p class="s"><b>Llevar a mano en migración:</b> pasaporte que venza después del 2 jun 2027, el QR, el pasaje de vuelta (JQ66, en Docs) y el efectivo: pueden pedir ver ฿20,000 por persona y sus AUD 2,000 alcanzan.</p>
+  </div><div class="group pan">${ticks}</div>`;
+}
 function renderHoy() {
   const main = $("#hoy-main"), todo = $("#hoy-todo");
   const today = parse(todayIso);
@@ -1439,7 +1475,7 @@ function renderHoy() {
         <span class="icon-dot" style="--c:var(--saffron-ink)">${ic("star")}</span><span class="grow"><span class="t">Panoramas</span><span class="s">${PAN.length} en ${nCities} ciudades · sin horario</span></span>${ic("right", "ic chev")}</button>
         <button type="button" class="row" data-goday="2026-12-01" style="width:100%;text-align:left">
         <span class="icon-dot" style="--c:var(--sea)">${ic("cal")}</span><span class="grow"><span class="t">Días</span><span class="s">Vuelos, traslados y hoteles de cada día</span></span>${ic("right", "ic chev")}</button></div>`;
-    todo.innerHTML = `<h2>Antes de salir</h2><div class="group">${TODOS.map(([w, det, when, url, host]) => `<div class="row">
+    todo.innerHTML = entradaCard() + `<h2>Antes de salir</h2><div class="group">${TODOS.map(([w, det, when, url, host]) => `<div class="row">
         <span class="grow"><span class="t">${w}</span><span class="s">${det}</span></span>
         <span class="badge warn">${when}</span>
         ${url ? `<a class="copy" href="${url}" target="_blank" rel="noopener" aria-label="Abrir ${host}">${ic("out", "ic sm")}</a>` : ""}</div>`).join("")}</div>`;
@@ -1462,7 +1498,7 @@ function renderHoy() {
       ${pins.length ? `<div class="group pan" style="--c:${cv(k || d.c)}">${pins.map(x => panRow(x, "day")).join("")}</div>` : ""}
       ${sheetCities(d.f).length ? `<button type="button" class="addpan" data-addday="${d.f}" style="--c:${cv(k || d.c)}">${ic("plus", "ic sm")}Agregar panorama a hoy</button>` : ""}
       <div class="group">${nextRow}${listRow}${plataHoyRow()}<button type="button" class="row" data-goday="${d.f}" style="width:100%;text-align:left"><span class="icon-dot" style="--c:${cv(d.c)}">${ic("cal")}</span><span class="grow"><span class="t">Ver el día</span><span class="s">${d.items.length ? "Horarios de vuelos, traslados y hotel" : "Día libre"}</span></span>${ic("right", "ic chev")}</button>${hotelRow}${pendRow}</div>`;
-    todo.innerHTML = "";
+    todo.innerHTML = todayIso <= "2026-12-02" ? entradaCard() : "";
   } else {
     $("#hoy-sub").textContent = "Viaje terminado";
     main.innerHTML = `<div class="count"><span class="big">${ic("check")}</span><span class="t">Bienvenidos a casa</span></div>`;
@@ -2216,7 +2252,7 @@ document.addEventListener("click", e => {
     e.preventDefault();
     const id = tk.dataset.tick, p = PLAN[id] || (PLAN[id] = {});
     if (isDone(id)) delete p.ok; else p.ok = true;
-    stamp("plan", id); syncPlan(id); return;
+    stamp("plan", id); if (panOf(id)) syncPlan(id); else renderHoy(); return;
   }
   const gc = e.target.closest("[data-gocity]");
   if (gc) { e.preventDefault(); goCity(gc.dataset.gocity); return; }
@@ -2288,7 +2324,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261130-015450";
+  const ESTA = "20261130-205749";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
