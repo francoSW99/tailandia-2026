@@ -1456,7 +1456,8 @@ function entradaCard() {
     <div class="note warn">${ic("alert")}<span>Solo la página que termina en <b>.go.th</b>. Las que cobran por la TDAC son intermediarios.</span></div>
     <dl class="kv">${kv}</dl>
     <p class="s"><b>Llevar a mano en migración:</b> pasaporte que venza después del 2 jun 2027, el QR, el pasaje de vuelta (JQ66, en Docs) y el efectivo: pueden pedir ver ฿20,000 por persona y sus AUD 2,000 alcanzan.</p>
-  </div><div class="group pan">${ticks}</div>`;
+  </div><div class="group pan">${ticks}<button type="button" class="row" data-goview="docs" style="width:100%;text-align:left">
+      <span class="icon-dot" style="--c:var(--sea)">${ic("file")}</span><span class="grow"><span class="t">Las dos TDAC, en Docs</span><span class="s">Con el QR, para mostrar en migración</span></span>${ic("right", "ic chev")}</button></div>`;
 }
 function renderHoy() {
   const main = $("#hoy-main"), todo = $("#hoy-todo");
@@ -2324,7 +2325,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261130-210157";
+  const ESTA = "20261130-212342";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
