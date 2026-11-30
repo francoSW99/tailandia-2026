@@ -1445,7 +1445,7 @@ function entradaCard() {
       <button type="button" class="tick" data-tick="${id}" aria-pressed="${isDone(id)}" aria-label="TDAC lista: ${n}"><i>${ic("check", "ic sm")}</i></button>
       <span class="grow"><span class="t">${n}: TDAC enviada</span><span class="s">${isDone(id) ? "Lista · captura del QR en Fotos" : "Marcar cuando llegue el correo con el QR"}</span></span></div>`).join("");
   return `<h2>Para entrar a Tailandia</h2><div class="group entrada">
-    <div class="note">${ic("check")}<span>Con pasaporte chileno <b>no necesitan visa</b>: entran hasta por 90 días (acuerdo entre Chile y Tailandia). El viaje es de 24.</span></div>
+    <div class="note">${ic("check")}<span>Con pasaporte chileno <b>no necesitan visa</b>: entran hasta por 90 días (acuerdo entre Chile y Tailandia). El viaje es de 24. Tampoco la e-Visa (thaievisa.go.th): esa es para quienes sí necesitan visa.</span></div>
     <p><b>El único trámite: la tarjeta de llegada (TDAC).</b> Gratis, desde el teléfono, una por persona. Se puede llenar desde ya hasta antes de aterrizar el mié 2 a las 21:25.</p>
     <ol class="pasos">
       <li>Abrir <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener">tdac.immigration.go.th</a> y tocar «Arrival Card».</li>
@@ -2324,7 +2324,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261130-205749";
+  const ESTA = "20261130-210157";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
