@@ -899,7 +899,7 @@ button.badge { min-height: 32px; }
             <div class="seg mon" role="group" aria-label="Moneda"><button type="button" data-mon="thb">฿ baht</button><button type="button" data-mon="aud">AUD</button></div></div>
           <p class="g-eq" id="g-eq"></p></section>
         <section class="gstep" id="g-paso-cat"><h3><span class="n">2</span>¿En qué?</h3><div class="gcats" id="g-cats" role="group" aria-label="En qué"></div></section>
-        <section class="gstep ok"><h3><span class="n">3</span>¿De quién es el gasto?</h3>
+        <section class="gstep ok" id="g-paso-quien"><h3><span class="n">3</span>¿De quién es el gasto?</h3>
           <div class="seg tri" id="g-quien" role="group" aria-label="De quién es el gasto"><button type="button" data-quien="f">Solo Fran</button><button type="button" data-quien="r">Solo Romina</button><button type="button" data-quien="2">De los dos</button></div>
           <div class="g-pg" id="g-pg" hidden><p class="t">¿Quién pagó?</p><div class="seg tri" role="group" aria-label="Quién pagó"><button type="button" data-pg="f">Fran</button><button type="button" data-pg="r">Romina</button><button type="button" data-pg="x">Mitad cada uno</button></div></div>
           <p class="s" id="g-quien-s"></p></section>
@@ -1783,13 +1783,13 @@ const fechaCorta = f => `${parse(f).getDate()} ${MESES[parse(f).getMonth()]}`;
 const enThb = g => g.mon === "aud" ? g.m * tasa() : g.m;
 const parte = (g, q) => g.q === "2" ? 0.5 : g.q === q ? 1 : 0; // lo que le toca a Fran ("f") o a Romina ("r")
 // Lo que salió del bolsillo de cada uno: un gasto de los dos lo paga entero quien pagó (pg); sin pg, cada uno pagó su mitad
-const bolsillo = (g, q) => g.q !== "2" ? (g.q === q ? 1 : 0) : g.pg ? (g.pg === q ? 1 : 0) : 0.5;
+const bolsillo = (g, q) => g.q !== "2" ? (g.q === q ? 1 : 0) : OTRO[g.pg] ? (g.pg === q ? 1 : 0) : 0.5;
 const OTRO = { f: "r", r: "f" };
 const reales = () => vivos(GASTOS).filter(g => g.t !== "pago"); // los pagos entre ellos no son gastos
 const pagos = () => vivos(GASTOS).filter(g => g.t === "pago");
 // Cuentas entre los dos, en baht: más de 0 = Romina le debe a Fran; menos de 0 = Fran le debe a Romina
 function deuda() {
-  const d = reales().filter(g => g.q === "2" && g.pg).reduce((t, g) => t + (g.pg === "f" ? 1 : -1) * enThb(g) / 2, 0);
+  const d = reales().filter(g => g.q === "2" && OTRO[g.pg]).reduce((t, g) => t + (g.pg === "f" ? 1 : -1) * enThb(g) / 2, 0);
   return pagos().reduce((t, x) => t + (x.q === "f" ? 1 : -1) * enThb(x), d);
 }
 const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : CAT[k].a; // AUD por persona
@@ -1865,8 +1865,10 @@ function renderGastos() {
   // Cuentas entre los dos: quién le debe a quién por los gastos compartidos que pagó uno solo
   const d = deuda(), debe = d > 0 ? "r" : "f", cuanto = Math.abs(d);
   const ultPagos = pg.sort((x, y) => y.ts - x.ts).slice(0, 5);
+  const sinPg = gs.filter(g => g.q === "2" && !g.pg);
   $("#plata-cuentas").innerHTML = `<h2>Cuentas entre los dos</h2><div class="cuentas">
-    ${cuanto < 1 ? `<p class="deuda">Están a mano.</p><p class="s">Cuando uno pague algo de los dos, aquí aparece cuánto le debe el otro.</p>`
+    ${sinPg.length ? `<div class="note warn">${ic("alert")}<span>${sinPg.length === 1 ? "1 gasto de los dos no dice" : `${sinPg.length} gastos de los dos no dicen`} quién pagó, así que no cuenta en la deuda: ${sinPg.map(g => `<button type="button" class="linkish" data-gasto-edit="${g.id}">${CAT[g.c].n} ฿${fmt(enThb(g))}${g.n ? ` (${esc(g.n)})` : ""}</button>`).join(", ")}. Tóquenlo y elijan quién pagó.</span></div>` : ""}
+    ${cuanto < 1 ? `<p class="deuda">${sinPg.length ? "Por ahora, a mano." : "Están a mano."}</p><p class="s">Cuando uno pague algo de los dos, aquí aparece cuánto le debe el otro.</p>`
       : `<p class="deuda">${QUIEN[debe]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[debe]]}</p>
       <form class="fila" id="pform" data-paga="${debe}" autocomplete="off"><input id="p-monto" type="text" inputmode="decimal" value="${Math.round(cuanto)}" aria-label="Monto que le pagó, en baht"><button type="submit" class="g-save sm">${QUIEN[debe]} le pagó</button></form>
       <p class="s">Cuando le pague (todo o una parte), anótenlo aquí y la deuda baja.</p>`}
@@ -1894,7 +1896,7 @@ function renderGastos() {
   // Lista de gastos por día, lo más nuevo arriba. Filtro por persona (se elige en cada teléfono)
   const F = FILTRO, ver = F === "2" ? gs.filter(g => g.q === "2") : F === "f" || F === "r" ? gs.filter(g => parte(g, F) > 0) : gs;
   const cuota = g => F === "f" || F === "r" ? enThb(g) * parte(g, F) : enThb(g);
-  const deQuien = g => g.q === "2" ? `De los dos · ${g.pg ? `pagó ${QUIEN[g.pg]}` : "mitad cada uno"}` : `Solo ${QUIEN[g.q]}`;
+  const deQuien = g => g.q === "2" ? `De los dos · ${OTRO[g.pg] ? `pagó ${QUIEN[g.pg]}` : g.pg === "x" ? "mitad cada uno" : "<b class=\"b-bad\">falta quién pagó</b>"}` : `Solo ${QUIEN[g.q]}`;
   const dias = [...new Set(ver.map(g => g.f))].sort().reverse();
   const filtro = `<div class="seg cuatro gfiltro no-print" role="group" aria-label="Ver gastos de">${[["", "Todos"], ["f", "Fran"], ["r", "Romina"], ["2", "De los dos"]].map(([k, n]) => `<button type="button" data-gfiltro="${k}" aria-pressed="${F === k}">${n}</button>`).join("")}</div>`;
   $("#plata-gastos").innerHTML = `<h2>Gastos anotados</h2>${gs.length ? filtro : ""}` + (dias.length ? `<div class="group">${dias.map((f, i) => {
@@ -1931,30 +1933,31 @@ function gPaint() {
   document.querySelectorAll("#gsheet [data-pg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pg === G.pg)));
   $("#g-pg").hidden = G.quien !== "2";
   document.querySelectorAll("#g-cats [data-gcat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.gcat === G.cat)));
-  const m = montoDe($("#g-monto").value), okM = m > 0, okC = !!G.cat;
+  const m = montoDe($("#g-monto").value), okM = m > 0, okC = !!G.cat, okP = G.quien !== "2" || !!G.pg;
   const plata = okM ? (G.mon === "thb" ? `฿${fmt(m)}` : `AUD ${fmt(m)}`) : "";
   $("#g-eq").textContent = okM ? (G.mon === "thb" ? `≈ AUD ${(m / tasa()).toFixed(2)}` : `≈ ฿${fmt(m * tasa())}`) : "Escriban el monto y elijan la moneda.";
   const mitad = okM ? (G.mon === "thb" ? `฿${fmt(m / 2)}` : `AUD ${fmt(m / 2)}`) : "la mitad";
   $("#g-quien-s").textContent = G.quien !== "2" ? `Solo de ${QUIEN[G.quien]}: sale de su plata y no se comparte.`
+    : !G.pg ? "Elijan quién pagó: así la app sabe quién le debe a quién."
     : G.pg === "x" ? `Cada uno pagó su mitad${okM ? `: ${mitad} cada uno` : ""}. Nadie le debe al otro.`
     : `Pagó ${QUIEN[G.pg]}: ${QUIEN[OTRO[G.pg]]} le debe ${mitad}. Queda en «Cuentas entre los dos».`;
-  [["#g-paso-monto", okM], ["#g-paso-cat", okC]].forEach(([sel, ok]) => {
+  [["#g-paso-monto", okM], ["#g-paso-cat", okC], ["#g-paso-quien", okP]].forEach(([sel, ok]) => {
     const st = $(sel); st.classList.toggle("ok", ok); if (ok) st.classList.remove("falta");
-    st.querySelector(".n").innerHTML = ok ? ic("check") : sel === "#g-paso-monto" ? "1" : "2";
+    st.querySelector(".n").innerHTML = ok ? ic("check") : ({ "#g-paso-monto": "1", "#g-paso-cat": "2", "#g-paso-quien": "3" })[sel];
   });
   const r = $("#g-resumen");
-  r.classList.toggle("falta", !(okM && okC));
-  r.textContent = okM && okC
+  r.classList.toggle("falta", !(okM && okC && okP));
+  r.textContent = okM && okC && okP
     ? `${CAT[G.cat].n}: ${plata}, ${G.quien !== "2" ? `solo de ${QUIEN[G.quien]}` : G.pg === "x" ? "de los dos, mitad cada uno" : `de los dos, pagó ${QUIEN[G.pg]}`}, ${diaLargo($("#g-dia").value).replace(" · hoy", " (hoy)")}`
-    : `Falta: ${[!okM && "cuánto (paso 1)", !okC && "en qué (paso 2)"].filter(Boolean).join(" y ")}`;
-  $("#g-save").classList.toggle("incompleto", !(okM && okC));
+    : `Falta: ${[!okM && "cuánto (paso 1)", !okC && "en qué (paso 2)", !okP && "quién pagó (paso 3)"].filter(Boolean).join(" y ")}`;
+  $("#g-save").classList.toggle("incompleto", !(okM && okC && okP));
 }
 function openGasto(id) {
   const g = id ? GASTOS[id] : null;
   let last = null; try { last = localStorage.getItem("tl26-quien"); } catch (e) {}
   let lastPg = null; try { lastPg = localStorage.getItem("tl26-pg"); } catch (e) {}
   Object.assign(G, { id: id || null, mon: g ? g.mon : "thb", cat: g ? g.c : null, quien: g ? g.q : (QUIEN[last] ? last : "2"),
-    pg: g ? (g.pg || "x") : ["f", "r", "x"].includes(lastPg) ? lastPg : "x" });
+    pg: g ? (g.pg || null) : null });
   const dia = g ? g.f : FECHAS.includes(todayIso) ? todayIso : DIA_INI;
   $("#gs-title").textContent = g ? "Editar gasto" : "Anotar gasto";
   $("#g-save").textContent = g ? "Guardar cambios" : "Guardar gasto";
@@ -1989,9 +1992,10 @@ $("#gform").addEventListener("submit", e => {
   const m = montoDe($("#g-monto").value);
   if (!(m > 0)) { gFalta("#g-paso-monto"); $("#g-monto").focus(); return; }
   if (!G.cat) { gFalta("#g-paso-cat"); return; }
+  if (G.quien === "2" && !G.pg) { gFalta("#g-paso-quien"); return; }
   const id = G.id || "g-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const p = $("#g-pan").value, n = $("#g-nota").value.trim();
-  GASTOS[id] = { f: $("#g-dia").value, m: Math.round(m * 100) / 100, mon: G.mon, c: G.cat, q: G.quien, ...(G.quien === "2" && G.pg !== "x" ? { pg: G.pg } : {}), ...(p ? { p } : {}), ...(n ? { n } : {}) };
+  GASTOS[id] = { f: $("#g-dia").value, m: Math.round(m * 100) / 100, mon: G.mon, c: G.cat, q: G.quien, ...(G.quien === "2" && G.pg ? { pg: G.pg } : {}), ...(p ? { p } : {}), ...(n ? { n } : {}) };
   stamp("gastos", id);
   try { localStorage.setItem("tl26-quien", G.quien); if (G.quien === "2") localStorage.setItem("tl26-pg", G.pg); } catch (e) {}
   closeGasto(); refreshPlata();
@@ -2187,7 +2191,7 @@ function clean(kind, r, id) {
   }
   if (kind === "gastos") {
     if (!okFecha(r.f) || !okNum(r.m, 1e7) || !CAT[r.c] || !QUIEN[r.q]) return null;
-    return { f: r.f, m: r.m, mon: r.mon === "aud" ? "aud" : "thb", c: r.c, q: r.q, ...(r.q === "2" && OTRO[r.pg] ? { pg: r.pg } : {}), ...(typeof r.p === "string" && okId(r.p) ? { p: r.p } : {}),
+    return { f: r.f, m: r.m, mon: r.mon === "aud" ? "aud" : "thb", c: r.c, q: r.q, ...(r.q === "2" && (OTRO[r.pg] || r.pg === "x") ? { pg: r.pg } : {}), ...(typeof r.p === "string" && okId(r.p) ? { p: r.p } : {}),
       ...(typeof r.n === "string" && r.n ? { n: r.n.slice(0, 80) } : {}), ts: r.ts, ...borrado(r) };
   }
   if (kind === "presu") return CAT[id] && typeof r.a === "number" && r.a >= 0 && r.a < 1e5 ? { a: r.a, ts: r.ts } : null;
@@ -2435,7 +2439,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-035543";
+  const ESTA = "20261203-035935";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
