@@ -1109,7 +1109,7 @@ const CITIES = [
       { g: "Patong · todo en una tarde y noche", id: "pk-kyma", t: "KYMA Beach Bar", s: "Bar en la arena, para el atardecer · a pasos de Bangla Road" },
       { g: "Patong · todo en una tarde y noche", id: "pk-noche", t: "Vida nocturna en Bangla Road", s: "Su idea para la primera noche (mié 2)" },
       { g: "Patong · todo en una tarde y noche", id: "pk-lyns", t: "Lyn's Spa & Massage", s: "Junto a Bangla Road · abre hasta las 04:00" },
-      { g: "Beach clubs y lujo", id: "pk-yona", t: "YONA Beach Club", s: "Beach club flotante · bote desde el muelle de Patong · pase de día con reserva" },
+      { g: "Beach clubs y lujo", id: "pk-yona", t: "YONA Beach Club", s: "Beach club flotante en la bahía de Patong · lancha desde el muelle de Patong (16 nov–abr) cada 10–20 min · pase de tarde 14:00–21:30 (mayores de 20), último embarque ~17:00", mas: "Precio según dónde se compre: ~US$45–62 por persona el pase de tarde, y muchos traen ~฿2,000 de crédito en comida y tragos. Comparen en su web y en Klook/Expedia antes de pagar. Vie 4: después del Hanuman Luge, atardecer allá y de vuelta a Bangla Road.", url: "https://www.headout.com/tour/30816/thailand/phuket/yona-beach-club-phuket-day-pass/", res: true },
       { g: "Beach clubs y lujo", id: "pk-cdm", t: "Café del Mar", s: "Beach club en Kamala, para el atardecer" },
       { g: "Beach clubs y lujo", id: "pk-aman", t: "Amanpuri", s: "Resort de lujo en Pansea Beach · almuerzo o trago, con reserva" },
       { g: "Aventura y naturaleza", id: "pk-luge", t: "Hanuman Luge («Mario Kart Phuket»)", s: "Carritos cuesta abajo en Hanuman World, Kathu · ฿790 / 890 / 990 por 1, 2 o 3 vueltas · pista corta 650 m y larga 1,200 m", mas: "Queda en el camino entre Phuket Town y Patong: va el vie 4, antes de la playa. Soporte de celular en el casco +฿250 (también hay GoPro). Si piden más que eso, es un intermediario." },
@@ -2435,7 +2435,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-010206";
+  const ESTA = "20261203-011159";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
