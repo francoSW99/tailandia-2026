@@ -948,7 +948,7 @@ const DAYS = [
     ["23:30", "bed", "Check-in", "Cena tardía: Khao Tom Rim Thang, abre hasta la 01:00", "Pearl Hotel Phuket"]] },
   { f: "2026-12-03", c: "phuket", t: "Templos, playa, karts y atardecer en KYMA", items: [
     ["08:00", "food", "Desayuno", "Kota Khao Mun Kai (Montri Rd, al lado del hotel) o en el hotel"],
-    ["08:30", "taxi", "Bolt a Wat Chalong", "~15–20 min · ~฿150–200 · anótenlo en Plata como «De los dos»"],
+    ["08:30", "taxi", "Bolt a Wat Chalong", "En Bolt busquen <b>Wat Chalong</b> (o «Chaithararam Temple»). Dirección: <b>70 Moo 6, Chao Fa Tawan Tok Rd, Chalong, Mueang Phuket, Phuket 83000</b> · ~15–20 min · ~฿150–200 · anótenlo en Plata como «De los dos»"],
     ["08:50", "temple", "Wat Chalong", "Gratis · 45–60 min · suban al chedi grande (reliquia del Buda) · descalzos en las salas"],
     ["09:50", "taxi", "Bolt al Big Buddha", "~15 min de subida · ~฿150–200 · pídanle al chofer que los espere y los baje a Kata Noi: acuerden el precio antes"],
     ["10:10", "temple", "Big Buddha", "Gratis (donación) · 1 h · sin sombra: agua y gorro"],
@@ -2435,7 +2435,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-025058";
+  const ESTA = "20261203-035543";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
