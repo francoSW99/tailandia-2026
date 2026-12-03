@@ -473,6 +473,25 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .pagos summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 700; font-size: 0.92rem; color: var(--sea); cursor: pointer; list-style: none; }
 .pagos summary::-webkit-details-marker, .plegable summary::-webkit-details-marker { display: none; }
 .pagos[open] summary .chev, .plegable[open] > summary .chev { transform: rotate(180deg); }
+.dd { border-radius: 12px; background: var(--surface-2); padding: 0 12px; }
+.dd > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 0.95rem; color: var(--sea); cursor: pointer; list-style: none; }
+.dd > summary::-webkit-details-marker { display: none; }
+.dd > summary span { flex: 1; }
+.dd[open] > summary .chev { transform: rotate(180deg); }
+.dd-bloque { display: grid; padding: 4px 0 10px; }
+.dd-bloque + .dd-bloque { border-top: 1px solid var(--line); padding-top: 10px; }
+.dd-tit { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.dd-fila { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 0; text-align: left; }
+.dd-fila + .dd-fila { border-top: 1px dashed var(--line); }
+.dd-que { flex: 1; min-width: 0; display: grid; }
+.dd-que b { font-weight: 700; font-size: 0.95rem; }
+.dd-que small { font-size: 0.82rem; color: var(--muted); }
+.dd-monto { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dd-suma, .dd-final { margin: 6px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.92rem; }
+.dd-suma b, .dd-final b { font-family: var(--f-display); font-variant-numeric: tabular-nums; }
+.dd-final { border-top: 2px solid var(--ink); padding-top: 10px; font-weight: 700; font-size: 1rem; }
+.dd-final b { font-size: 1.2rem; }
+.dd-nota { margin: 8px 0 12px; font-size: 0.82rem; color: var(--muted); }
 .pago { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 0.9rem; }
 .plegable > summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; border-radius: var(--r); background: var(--surface); cursor: pointer; list-style: none; }
 .plegable[open] > summary { margin-bottom: 10px; }
@@ -1904,8 +1923,27 @@ function renderGastos() {
   const deudaTxt = q => cuanto < 1 ? "" : !q ? `${QUIEN[debe]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[debe]]}`
     : q === debe ? `${QUIEN[q]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[q]]}` : `${QUIEN[OTRO[q]]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[q]}`;
   const pagoForm = cuanto < 1 ? "" : `<form class="fila pform" id="pform" data-paga="${debe}" autocomplete="off"><label class="sr" for="p-monto">Monto que le pagó, en baht</label><input id="p-monto" type="text" inputmode="decimal" value="${Math.round(cuanto)}"><button type="submit" class="g-save sm">${QUIEN[debe]} le pagó</button></form>`;
-  const deudaBox = q => cuanto < 1 && !sinPg.length ? `<p class="d-ok">${ic("check", "ic sm")}${sinPg.length ? "Por ahora, a mano" : "Están a mano"}</p>`
-    : `${cuanto >= 1 ? `<p class="d-txt">${deudaTxt(q)}</p>${pagoForm}` : `<p class="d-ok">${ic("check", "ic sm")}Por ahora, a mano</p>`}${avisoSinPg}`;
+  // Por qué se deben: cada gasto de los dos que pagó uno solo (al otro le toca la mitad), los pagos ya hechos y la cuenta final
+  const compartidos = gs.filter(g => g.q === "2" && OTRO[g.pg]).sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : a.ts - b.ts);
+  const detalle = () => {
+    if (!compartidos.length && !pg.length) return "";
+    const fila = g => `<button type="button" class="dd-fila" data-gasto-edit="${g.id}"><span class="dd-que"><b>${g.n ? esc(g.n) : CAT[g.c].n}</b><small>${dayLabel(g.f)} · pagó ฿${fmt(enThb(g))}</small></span><span class="dd-monto">฿${fmt(enThb(g) / 2)}</span></button>`;
+    const bloque = pagador => {
+      const l = compartidos.filter(g => g.pg === pagador); if (!l.length) return "";
+      const tot = l.reduce((s, g) => s + enThb(g) / 2, 0);
+      // El subtotal solo aporta si hay algo más que restar o sumar (pagos o gastos que pagó el otro)
+      const solo = !pg.length && compartidos.every(g => g.pg === pagador);
+      return `<div class="dd-bloque"><p class="dd-tit">Pagó ${QUIEN[pagador]}: a ${QUIEN[OTRO[pagador]]} le toca la mitad</p>${l.map(fila).join("")}${solo ? "" : `<p class="dd-suma"><span>${QUIEN[OTRO[pagador]]} le debe a ${QUIEN[pagador]}</span><b>฿${fmt(tot)}</b></p>`}</div>`;
+    };
+    const pagosHtml = pg.length ? `<div class="dd-bloque"><p class="dd-tit">Pagos que ya se hicieron</p>${pg.slice().sort((a, b) => a.ts - b.ts).map(x => `<div class="dd-fila"><span class="dd-que"><b>${QUIEN[x.q]} le pagó a ${QUIEN[OTRO[x.q]]}</b><small>${dayLabel(x.f)}</small></span><span class="dd-monto">−฿${fmt(enThb(x))}</span><button type="button" class="vbtn sm" data-pago-del="${x.id}" aria-label="Borrar este pago">${ic("close", "ic sm")}</button></div>`).join("")}</div>` : "";
+    const n = compartidos.length;
+    return `<details class="dd"><summary>${ic("file", "ic sm")}<span>Ver por qué${n ? ` · ${n === 1 ? "1 gasto compartido" : `${n} gastos compartidos`}` : ""}${pg.length ? ` · ${pg.length === 1 ? "1 pago" : `${pg.length} pagos`}` : ""}</span>${ic("down", "ic chev")}</summary>
+      ${bloque("f")}${bloque("r")}${pagosHtml}
+      <p class="dd-final"><span>${cuanto < 1 ? "Resultado" : `Resultado: ${QUIEN[debe]} le debe a ${QUIEN[OTRO[debe]]}`}</span><b>${cuanto < 1 ? "a mano" : `฿${fmt(cuanto)}`}</b></p>
+      <p class="dd-nota">Cuando uno paga algo de los dos, al otro le toca la mitad. Toquen un gasto para corregirlo.</p></details>`;
+  };
+  const deudaBox = q => cuanto < 1 && !sinPg.length ? `<p class="d-ok">${ic("check", "ic sm")}Están a mano</p>${detalle()}`
+    : `${cuanto >= 1 ? `<p class="d-txt">${deudaTxt(q)}</p>${pagoForm}` : `<p class="d-ok">${ic("check", "ic sm")}Por ahora, a mano</p>`}${detalle()}${avisoSinPg}`;
 
   // Arriba: de quién es la vista (se guarda en cada teléfono)
   $("#plata-quien").innerHTML = `<div class="seg tri vista no-print" role="group" aria-label="Ver la plata de">${[["f", "Fran"], ["r", "Romina"], ["2", "Los dos"]].map(([k, n]) => `<button type="button" data-vista="${k}" aria-pressed="${V === k}">${n}</button>`).join("")}</div>`;
@@ -1929,8 +1967,7 @@ function renderGastos() {
       <span><b class="num">AUD ${fmt(x.queda)}</b><small>del viaje</small></span></span>${ic("right", "ic chev")}</button>`; };
     $("#plata-hoy").innerHTML = `<div class="group personas">${resumen("f")}${resumen("r")}</div>
       <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button>`;
-    $("#plata-cuentas").innerHTML = `<h2>Cuentas entre los dos</h2><div class="cuentas">${deudaBox(null)}
-      ${pg.length ? `<details class="pagos"><summary>${pg.length === 1 ? "1 pago anotado" : `${pg.length} pagos anotados`}${ic("down", "ic chev")}</summary>${pg.sort((a, b) => b.ts - a.ts).map(x => `<div class="pago"><span>${QUIEN[x.q]} le pagó <b>฿${fmt(enThb(x))}</b> a ${QUIEN[OTRO[x.q]]} · ${dayLabel(x.f)}</span><button type="button" class="vbtn sm" data-pago-del="${x.id}" aria-label="Borrar este pago">${ic("close", "ic sm")}</button></div>`).join("")}</details>` : ""}</div>`;
+    $("#plata-cuentas").innerHTML = `<h2>Cuentas entre los dos</h2><div class="cuentas">${deudaBox(null)}</div>`;
   }
 
   // Cambios de plata (dentro de «Cambio de moneda»)
@@ -2506,7 +2543,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-042635";
+  const ESTA = "20261203-043458";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
