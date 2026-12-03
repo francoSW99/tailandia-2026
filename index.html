@@ -461,6 +461,22 @@ details.tras.pasado { opacity: 0.6; }
 .w-cash { display: grid; gap: 2px; }
 .w-num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .w-lab { font-size: 0.9rem; color: var(--muted); }
+.w-aud { margin-top: 6px; font-size: 1rem; }
+.w-acc { display: inline-flex; gap: 16px; }
+.wallet .w-head { flex-wrap: wrap; row-gap: 4px; }
+.wallet .w-head h2 { flex: 1 0 100%; }
+.w-conteo label:not(.sr) { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.w-conteo label input { width: 100%; flex: none; }
+.w-conteo { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.w-conteo .fila { display: flex; gap: 8px; }
+.w-conteo input { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.w-sem summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--sea); list-style: none; cursor: pointer; }
+.w-sem summary::-webkit-details-marker { display: none; }
+.w-sem summary span { flex: 1; }
+.w-sem[open] summary .chev { transform: rotate(180deg); }
+.w-sem ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.w-sem li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.w-sem .s { margin: 8px 0 0; }
 .w-cash.vacio { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; border-radius: 12px; background: var(--sea-soft); color: var(--sea); font-weight: 700; font-size: 0.95rem; }
 .w-cash.vacio .ic { flex: none; }
 .medidor { display: grid; gap: 6px; }
@@ -1948,8 +1964,11 @@ const DIA_INI = "2026-12-02", DIA_FIN = "2026-12-26"; // días en Tailandia: lo 
 const QUIEN = { f: "Fran", r: "Romina", "2": "Los dos" };
 const vivos = o => Object.entries(o).filter(([, x]) => !x.del).map(([id, x]) => ({ id, ...x }));
 // Tipo de cambio: el real de sus cambios de plata si anotaron alguno; si no, el del mercado de hoy; sin internet, el estimado
+// En CAMBIOS también van los conteos de efectivo («Conté mi plata»): uno por persona, el último manda
+const cambiosReales = () => vivos(CAMBIOS).filter(c => c.t !== "conteo");
+const conteoDe = q => vivos(CAMBIOS).filter(c => c.t === "conteo" && c.q === q).sort((a, b) => b.ts - a.ts)[0] || null;
 function tasaReal() {
-  const cs = vivos(CAMBIOS), a = cs.reduce((t, c) => t + c.aud, 0), b = cs.reduce((t, c) => t + c.thb, 0);
+  const cs = cambiosReales(), a = cs.reduce((t, c) => t + c.aud, 0), b = cs.reduce((t, c) => t + c.thb, 0);
   return a > 0 && b > 0 ? b / a : null;
 }
 const tasa = () => tasaReal() || (MERCADO && MERCADO.r) || TC;
@@ -2029,7 +2048,7 @@ let VISTA = "2", CATS_OPEN = false; try { VISTA = localStorage.getItem("tl26-vis
 if (!QUIEN[VISTA]) VISTA = "2";
 const nivel = r => r > 1 ? "over" : r > 0.85 ? "near" : "";
 function renderGastos() {
-  const t = tasa(), gs = reales(), cambios = vivos(CAMBIOS), enViaje = todayIso >= DIA_INI && todayIso <= DIA_FIN;
+  const t = tasa(), gs = reales(), cambios = cambiosReales(), enViaje = todayIso >= DIA_INI && todayIso <= DIA_FIN;
   const real = tasaReal(), m = MERCADO, V = VISTA, yo = OTRO[V] ? V : null;
   const fila = (txt, v, sub, usa) => `<div class="tc-fila${usa ? " usa" : ""}"><span><span class="t">${txt}</span>${usa ? ` <span class="usa-tag">en uso</span>` : ""}<br><span class="s">${sub}</span></span><b>฿${v.toFixed(2)}</b></div>`;
   $("#tc-box").innerHTML = `<p class="s">Cuántos baht por 1 AUD</p>`
@@ -2046,12 +2065,16 @@ function renderGastos() {
   const datos = q => {
     const h = cuantoHoy(q);
     const consumo = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0), gastadoAud = consumo / t;
+    // Efectivo: si contó su plata, parte de ese conteo y suma o resta solo lo anotado después
+    const k = conteoDe(q), desde = x => !k || (x.ts || 0) > k.ts;
     const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
-    const salio = gs.filter(g => g.mon !== "aud" && !g.tj).reduce((s, g) => s + g.m * bolsillo(g, q), 0)
-      + pg.filter(x => x.mon !== "aud").reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
+    const cambiadoDesde = cambios.filter(c => c.q === q && desde(c));
+    const salio = gs.filter(g => g.mon !== "aud" && !g.tj && desde(g)).reduce((s, g) => s + g.m * bolsillo(g, q), 0)
+      + pg.filter(x => x.mon !== "aud" && desde(x)).reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
+    const base = k ? k.thb : 0, audSin = k ? Math.max(0, k.aud - cambiadoDesde.reduce((s, c) => s + c.aud, 0)) : null;
     // De lo que le queda, lo apartado para los traslados entre ciudades no es para el día a día
     const traslados = Math.max(0, presuDe("traslados") - gs.filter(g => g.c === "traslados").reduce((s, g) => s + enThb(g) * parte(g, q), 0) / t);
-    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, traslados, cambiado, efectivo: cambiado - salio };
+    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, traslados, cambiado: cambiado || base, efectivo: base + cambiadoDesde.reduce((s, c) => s + c.thb, 0) - salio, k, audSin };
   };
   const D = { f: datos("f"), r: datos("r") };
   const medidor = (label, val, de, r, pie) => `<div class="medidor ${nivel(r)}"><div class="m-top"><span class="m-label">${label}</span><span class="m-val"><b>${val}</b> <span>de ${de}</span></span></div>
@@ -2059,7 +2082,13 @@ function renderGastos() {
   const hoyPie = x => !enViaje ? "por día, desde el mié 2" : (x.h.motivo ? `${x.h.motivo} · ` : "") + (x.rHoy > 1 ? `se pasó ฿${fmt(x.h.gastadoHoy - x.h.porDia)}: los días que vienen bajan un poco` : `quedan <b>฿${fmt(x.h.porDia - x.h.gastadoHoy)}</b> para hoy`);
   const efectivo = (q, x) => !x.cambiado ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("cash")}<span>Anoten el cambio de plata de ${QUIEN[q]} para ver su efectivo</span></button>`
     : x.efectivo < 0 ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("alert")}<span>Pagó ฿${fmt(-x.efectivo)} más de lo que cambió: ¿falta anotar un cambio?</span></button>`
-    : `<div class="w-cash"><span class="w-num num">฿${fmt(x.efectivo)}</span><span class="w-lab">en efectivo, según lo anotado</span></div>`;
+    : `<div class="w-cash"><span class="w-num num">฿${fmt(x.efectivo)}</span><span class="w-lab">en efectivo${x.k ? `, contado el ${dayLabel(x.k.f)} más lo anotado después` : ", según lo anotado"}</span>${x.audSin ? `<span class="w-aud">+ <b>AUD ${fmt(x.audSin)}</b> sin cambiar (≈ ฿${fmt(x.audSin * t)})</span>` : ""}</div>`;
+  const conteoForm = q => `<form class="w-conteo" id="kform" data-kq="${q}" hidden autocomplete="off"><p class="s">Cuenten lo que tiene ${QUIEN[q]} en la mano. Desde ahí la app sigue sumando y restando lo que anoten.</p>
+    <div class="fila"><label>฿ en efectivo<input id="k-thb" type="text" inputmode="decimal" placeholder="0" value="${Math.round(Math.max(0, D[q].efectivo))}"></label><label>AUD sin cambiar<input id="k-aud" type="text" inputmode="decimal" placeholder="0" value="${D[q].audSin != null ? Math.round(D[q].audSin) : ""}"></label></div>
+    <button type="submit" class="g-save sm">Guardar conteo</button></form>`;
+  const semana = q => { const l = DAYS.filter(d => d.f > todayIso && d.f <= DIA_FIN).slice(0, 7); if (!l.length) return "";
+    return `<details class="w-sem"><summary>${ic("cal", "ic sm")}<span>Próximos 7 días: cuánto puede gastar cada día</span>${ic("down", "ic chev")}</summary><ul>${l.map(d => { const c = cuantoHoy(q, d.f);
+      return `<li><span><b>${dayLabel(d.f)}</b> · ${c.motivo || (d.c === "viaje" ? "Vuelta" : CITY[d.c].n)}</span><b class="num">฿${fmt(c.porDia)}</b></li>`; }).join("")}</ul><p class="s">Incluye comida, taxis, panoramas, masajes, fiesta y compras. Los traslados entre ciudades van aparte.</p></details>`; };
 
   // Cuentas entre los dos
   const d = deuda(), debe = d > 0 ? "r" : "f", cuanto = Math.abs(d), sinPg = gs.filter(g => g.q === "2" && !g.pg);
@@ -2095,10 +2124,11 @@ function renderGastos() {
   if (yo) {
     const x = D[yo];
     $("#plata-hoy").innerHTML = `<div class="wallet">
-      <div class="w-head"><h2>Billetera de ${QUIEN[yo]}</h2><button type="button" class="enlace" data-ir-cambio>Cambié plata</button></div>
-      ${efectivo(yo, x)}
+      <div class="w-head"><h2>Billetera de ${QUIEN[yo]}</h2><span class="w-acc"><button type="button" class="enlace" data-conteo>Conté mi plata</button><button type="button" class="enlace" data-ir-cambio>Cambié plata</button></span></div>
+      ${efectivo(yo, x)}${conteoForm(yo)}
       ${medidor(enViaje ? `Hoy, ${dayLabel(x.h.hoy)}` : "Para gastar por día", `฿${fmt(enViaje ? x.h.gastadoHoy : x.h.porDia)}`, enViaje ? `฿${fmt(x.h.porDia)}` : "su presupuesto", enViaje ? x.rHoy : 0, hoyPie(x))}
       ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>${x.traslados >= 1 ? ` (AUD ${fmt(x.traslados)} son de traslados)` : ""}${enViaje ? ` · para el día a día, <b>฿${fmt(x.h.promedio)}</b> por día en promedio` : ""}`)}
+      ${semana(yo)}
       <div class="w-deuda">${deudaBox(yo)}</div>
     </div>
     <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button>`;
@@ -2260,6 +2290,16 @@ document.addEventListener("submit", e => {
   const id = "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   GASTOS[id] = { t: "pago", f: FECHAS.includes(todayIso) ? todayIso : DIA_INI, m: Math.round(m * 100) / 100, mon: "thb", q };
   stamp("gastos", id);
+  document.activeElement && document.activeElement.blur();
+  refreshPlata();
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "kform") return;
+  e.preventDefault();
+  const thb = montoDe($("#k-thb").value), aud = montoDe($("#k-aud").value) || 0, q = e.target.dataset.kq;
+  if (!(thb >= 0) || !OTRO[q]) { $("#k-thb").focus(); return; }
+  const id = "k-" + q;
+  CAMBIOS[id] = { t: "conteo", f: FECHAS.includes(todayIso) ? todayIso : DIA_INI, thb, aud, q }; stamp("cambios", id);
   document.activeElement && document.activeElement.blur();
   refreshPlata();
 });
@@ -2437,6 +2477,7 @@ function clean(kind, r, id) {
       ...(typeof r.n === "string" && r.n ? { n: r.n.slice(0, 80) } : {}), ts: r.ts, ...borrado(r) };
   }
   if (kind === "presu") return CAT[id] && typeof r.a === "number" && r.a >= 0 && r.a < 1e5 ? { a: r.a, ts: r.ts } : null;
+  if (kind === "cambios" && r.t === "conteo") return okFecha(r.f) && typeof r.thb === "number" && r.thb >= 0 && r.thb < 1e8 && typeof r.aud === "number" && r.aud >= 0 && r.aud < 1e6 && OTRO[r.q] ? { t: "conteo", f: r.f, thb: r.thb, aud: r.aud, q: r.q, ts: r.ts } : null;
   if (kind === "cambios") return okFecha(r.f) && okNum(r.aud, 1e6) && okNum(r.thb, 1e8) && (r.q === "f" || r.q === "r") ? { f: r.f, aud: r.aud, thb: r.thb, q: r.q, ts: r.ts, ...borrado(r) } : null;
   if (!CITIES.some(c => c.k === r.k) || typeof r.t !== "string") return null;
   return { k: r.k, t: r.t.slice(0, 80), c: typeof r.c === "number" ? r.c : 0, ts: r.ts, ...(r.del === true ? { del: true } : {}) };
@@ -2577,6 +2618,7 @@ document.addEventListener("click", e => {
     e.preventDefault(); VISTA = vs.dataset.vista; try { localStorage.setItem("tl26-vista", VISTA); } catch (e) {}
     renderGastos(); if (vs.classList.contains("p-row")) $("#plata-quien").scrollIntoView({ block: "start" }); return;
   }
+  if (e.target.closest("[data-conteo]")) { e.preventDefault(); const f = $("#kform"); if (f) { f.hidden = !f.hidden; if (!f.hidden) $("#k-thb").focus(); } return; }
   if (e.target.closest("[data-ir-cambio]")) {
     e.preventDefault(); const det = $("#cambio-det"); det.open = true;
     det.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return;
@@ -2699,7 +2741,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-150742";
+  const ESTA = "20261203-151315";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
