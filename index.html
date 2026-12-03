@@ -467,6 +467,7 @@ details.tras.pasado { opacity: 0.6; }
 .wallet .w-head h2 { flex: 1 0 100%; }
 .w-conteo label:not(.sr) { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 .w-conteo label input { width: 100%; flex: none; }
+.w-conteo[hidden] { display: none; }
 .w-conteo { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
 .w-conteo .fila { display: flex; gap: 8px; }
 .w-conteo input { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
@@ -1056,7 +1057,18 @@ const DAYS = [
     ["Tarde", "beach", "Kata Beach", "Bolt desde el Big Buddha: ฿284 · paseo y masaje de ฿300 cada uno"],
     ["Noche", "food", "Cena en Kata Beach", "En la misma playa · no almorzaron: fue almuerzo y cena en uno · ฿225"],
     ["Noche", "taxi", "Uber de vuelta al hotel", "16 km · ฿329"]] },
-  { f: "2026-12-04", c: "phuket", items: [], ojo: "<b>Ropa:</b> en la mañana, Wat Mongkol Nimit con hombros y rodillas cubiertos. Para el Hanuman Luge, zapatos cerrados o sandalias que se amarren (con chalas sueltas pueden no dejarlos subir) y nada largo que cuelgue. Traje de baño en la mochila para Patong." },
+  { f: "2026-12-04", c: "phuket", t: "Old Town, templo, Patong con YONA y Chillva", items: [
+    ["08:00", "food", "Desayuno en Old Town", "A pie desde el hotel · cafés de Thalang Road"],
+    ["08:45", "walk", "Phuket Old Town a pie", "Thalang Road, Soi Romanee y Dibuk Road · gratis"],
+    ["10:00", "temple", "Wat Mongkol Nimit", "Dibuk Road, a pie · gratis · las salas pueden estar cerradas: el patio vale igual"],
+    ["10:45", "bed", "Pasar por el hotel", "Traje de baño puesto o en la mochila"],
+    ["11:15", "taxi", "Bolt a Patong Beach", "~15 km · ~฿300–350 · el único traslado de ida"],
+    ["11:45", "beach", "Patong Beach y almuerzo", "Almuerzo barato en Banzaan Market (detrás de Jungceylon) o en las calles de atrás"],
+    ["13:45", "boat", "YONA: muelle de Patong", "Pase de tarde 14:00–21:30 · lancha cada ~20 min · último embarque ~17:00"],
+    ["14:00", "glass", "YONA Beach Club", "Playa flotante y atardecer ~18:10"],
+    ["18:45", "taxi", "Bolt de vuelta, directo al Chillva", "~฿350–400 · tráfico de viernes"],
+    ["19:30", "food", "Cena en Chillva Market", "141/2 Yaowarat Road · hasta las 23:00 · a 10 min a pie del hotel"]],
+    ojo: "<b>Ropa:</b> en la mañana, hombros y rodillas cubiertos para Wat Mongkol Nimit. Traje de baño en la mochila. <b>Traslados del día:</b> solo 2 Bolts, ~฿700 entre los dos. <b>Opcional:</b> el Hanuman Luge queda en el camino a Patong (Kathu): suma ~1 h, un Bolt más y ฿790 c/u." },
   { f: "2026-12-05", c: "krabi", t: "Phuket → Ao Nang", tags: ["feriado"], items: [
     ["12:00", "car", "Auto a Ao Nang", "2 h 30–3 h · más por el feriado", "Auto Phuket → Ao Nang"],
     ["15:00", "bed", "Check-in", "", "Aonang Sea Mountain"]],
@@ -1188,6 +1200,7 @@ const CITIES = [
       { g: "Phuket Town · al lado del hotel", id: "pk-oldtown", t: "Phuket Old Town", s: "Casas chino-portuguesas · Thalang Road y Soi Romanee" },
       { g: "Phuket Town · al lado del hotel", id: "pk-cafe", t: "Cafés", s: "Old Town está lleno de cafés bonitos" },
       { g: "Phuket Town · al lado del hotel", id: "pk-capi", t: "Capybara Café", s: "Wirat Hong Yok Road · 10:00–19:00 · dar de comer ~฿300" },
+      { g: "Phuket Town · al lado del hotel", id: "pk-chillva", t: "Chillva Market", s: "Mercado nocturno en Yaowarat Road · lun a sáb 17:00–23:00 · comida, ropa y bares en contenedores · a 10 min a pie del hotel" },
       { g: "Phuket Town · al lado del hotel", id: "pk-naka", t: "Naka Market", s: "El mercado nocturno más grande de Phuket", ojo: "Solo sáb y dom desde las 16:00, y se van el sáb a mediodía. En su lugar: Chillva o Indy (jue y vie)." },
       { g: "Phuket Town · al lado del hotel", id: "pk-suvana", t: "Su Va Na", s: "Cena de degustación junto a un acuario gigante · Central Floresta", ojo: "Reservar: piden ฿2,500 de depósito por persona.", url: "https://www.tablecheck.com/en/su-va-na-phuket/reserve/landing", res: true },
       { g: "Sur de la isla", id: "pk-karonview", t: "Karon Viewpoint", s: "Mirador de las tres playas (Kata Noi, Kata y Karon) · gratis · 15 min" },
@@ -2014,7 +2027,7 @@ const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : C
 // el día completo salió ฿1,614 cada uno (con zipline y masaje) y los taxis ~฿21 por km. Lo que queda se reparte según esto: un día caro recibe más.
 const DIA_TIPO = { phuket: 1500, krabi: 1600, pattaya: 1300, cnx: 1300, bkk: 1200, viaje: 500 };
 const DIA_ESP = {
-  "2026-12-04": [3400, "Día de YONA y Hanuman Luge"], // YONA ~฿1,750 + Luge ฿790 + taxis y comida
+  "2026-12-04": [2800, "Día de YONA y Patong"], // YONA ~฿1,750 + taxis y comida
   "2026-12-05": [900, "Día de traslado"],
   "2026-12-11": [700, "Día de traslado"],
   "2026-12-13": [4400, "Día de Tomorrowland"], // AUD 200: tragos, comida, agua y taxi
@@ -2741,7 +2754,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-151315";
+  const ESTA = "20261203-153341";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
