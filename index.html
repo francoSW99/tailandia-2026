@@ -1019,8 +1019,8 @@ const DAYS = [
     ["Mañana", "temple", "Wat Chalong", "Bolt desde el hotel: ฿169 entre los dos"],
     ["Mañana", "mount", "Zipline", "Entre Wat Chalong y el Big Buddha"],
     ["Tarde", "temple", "Big Buddha", ""],
-    ["Tarde", "beach", "Kata Beach", "Bolt desde el Big Buddha: ฿284 · paseo, almuerzo y masaje de ฿300 cada uno"],
-    ["Noche", "food", "Cena en Kata Beach", "En la misma playa"],
+    ["Tarde", "beach", "Kata Beach", "Bolt desde el Big Buddha: ฿284 · paseo y masaje de ฿300 cada uno"],
+    ["Noche", "food", "Cena en Kata Beach", "En la misma playa · no almorzaron: fue almuerzo y cena en uno · ฿225"],
     ["Noche", "taxi", "Uber de vuelta al hotel", "16 km · ฿329"]] },
   { f: "2026-12-04", c: "phuket", items: [], ojo: "<b>Ropa:</b> en la mañana, Wat Mongkol Nimit con hombros y rodillas cubiertos. Para el Hanuman Luge, zapatos cerrados o sandalias que se amarren (con chalas sueltas pueden no dejarlos subir) y nada largo que cuelgue. Traje de baño en la mochila para Patong." },
   { f: "2026-12-05", c: "krabi", t: "Phuket → Ao Nang", tags: ["feriado"], items: [
@@ -2552,7 +2552,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-142222";
+  const ESTA = "20261203-142513";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
