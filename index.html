@@ -434,6 +434,54 @@ details[open] > summary .chev { transform: rotate(180deg); }
 /* Plata: gastos anotados, lo que queda y el monto por día */
 .addgasto { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 16px; background: var(--sea); color: var(--bg); font-weight: 700; font-size: 1.05rem; touch-action: manipulation; }
 .addgasto:active { transform: scale(0.98); }
+/* Plata: selector de persona, billetera, resumen de los dos, cuentas y plegables */
+.vista { margin-bottom: 2px; }
+.vista button { min-height: 44px; font-size: 0.98rem; }
+.wallet { background: var(--surface); border-radius: var(--r); padding: 16px 16px 14px; display: grid; gap: 16px; }
+.w-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.w-head h2 { font-size: 1.12rem; font-weight: 700; }
+.enlace { min-height: 44px; padding: 0 2px; font: inherit; font-size: 0.92rem; font-weight: 700; color: var(--sea); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.w-cash { display: grid; gap: 2px; }
+.w-num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.w-lab { font-size: 0.9rem; color: var(--muted); }
+.w-cash.vacio { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; border-radius: 12px; background: var(--sea-soft); color: var(--sea); font-weight: 700; font-size: 0.95rem; }
+.w-cash.vacio .ic { flex: none; }
+.medidor { display: grid; gap: 6px; }
+.m-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.m-label { font-weight: 700; font-size: 0.95rem; }
+.m-val { font-size: 0.9rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.m-val b { font-family: var(--f-display); font-size: 1.15rem; color: var(--ink); }
+.medidor.over .m-val b { color: var(--bad); }
+.medidor .bar span { background: var(--ok); }
+.m-pie { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.m-pie b { color: var(--ink); }
+.w-deuda { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.d-txt { margin: 0; font-size: 1.02rem; }
+.d-txt b { font-family: var(--f-display); font-size: 1.2rem; }
+.d-ok { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ok); }
+.pform { display: flex; gap: 8px; }
+.pform input { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.personas .p-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n c" "d c"; align-items: center; gap: 6px 8px; padding: 14px; text-align: left; }
+.personas .p-row + .p-row { border-top: 1px solid var(--line); }
+.p-name { grid-area: n; font-weight: 700; font-size: 1.02rem; }
+.p-cols { grid-area: d; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.p-cols b { display: block; font-family: var(--f-display); font-size: 1.08rem; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p-cols small { display: block; font-size: 0.78rem; color: var(--muted); }
+.p-cols .over b { color: var(--bad); }
+.p-row .chev { grid-area: c; color: var(--muted); }
+.pagos summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 700; font-size: 0.92rem; color: var(--sea); cursor: pointer; list-style: none; }
+.pagos summary::-webkit-details-marker, .plegable summary::-webkit-details-marker { display: none; }
+.pagos[open] summary .chev, .plegable[open] > summary .chev { transform: rotate(180deg); }
+.pago { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 0.9rem; }
+.plegable > summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; border-radius: var(--r); background: var(--surface); cursor: pointer; list-style: none; }
+.plegable[open] > summary { margin-bottom: 10px; }
+.pl-t { font-weight: 700; font-size: 1.05rem; }
+.pl-s { flex: 1; text-align: right; font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plegable > .group + .note { margin-top: 10px; }
+.cform { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.cform .t { margin: 0; font-weight: 700; }
+.cform .s { margin: 0; }
 .hoyplata, .pp > div, .cambios { background: var(--surface); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; }
 .hoyplata .big-line { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .hoyplata .big-line b { font-family: var(--f-display); font-size: 2.2rem; line-height: 1; }
@@ -830,14 +878,14 @@ button.badge { min-height: 32px; }
   </section>
 
   <section class="panel" id="v-plata" aria-labelledby="h-plata">
-    <header class="ph"><h1 id="h-plata">Plata</h1><p>Cada uno con su plata · AUD 2,000 cada uno, en efectivo</p><p class="share no-print" data-share hidden></p></header>
+    <header class="ph"><h1 id="h-plata">Plata</h1><p>AUD 2,000 cada uno, en efectivo · cada uno con su billetera</p><p class="share no-print" data-share hidden></p></header>
+    <div class="sec" id="plata-quien"></div>
     <div class="sec" id="plata-hoy"></div>
-    <div class="sec" id="plata-quedan"></div>
     <div class="sec" id="plata-cuentas"></div>
-    <div class="sec" id="plata-cats"></div>
     <div class="sec" id="plata-gastos"></div>
+    <div class="sec" id="plata-cats"></div>
     <div class="sec">
-    <h2>Cambio de moneda</h2>
+    <details class="plegable" id="cambio-det"><summary><span class="pl-t">Cambio de moneda</span><span class="pl-s" id="tc-sum"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
     <div class="conv">
       <div class="tc" id="tc-box"></div>
       <div class="conv-row">
@@ -848,6 +896,7 @@ button.badge { min-height: 32px; }
       <div class="quick" id="quick"></div>
       <div id="cambios-box"></div>
     </div>
+    </details>
     </div>
     <div class="group">
       <details>
@@ -1814,105 +1863,116 @@ function plataHoyRow() {
   const uno = q => `${QUIEN[q]} ฿${fmt(hs[q].gastadoHoy)} de ฿${fmt(hs[q].porDia)}${over(q) ? " (se pasó)" : ""}`;
   return `<button type="button" class="row" data-goview="plata" style="width:100%;text-align:left"><span class="icon-dot" style="--c:var(${over("f") || over("r") ? "--bad" : "--ok"})">${ic("cash")}</span><span class="grow"><span class="s">Plata de hoy, cada uno</span><span class="t">${uno("f")} · ${uno("r")}</span></span>${ic("right", "ic chev")}</button>`;
 }
-let FILTRO = ""; try { FILTRO = localStorage.getItem("tl26-gfiltro") || ""; } catch (e) {}
+// De quién es la vista de Plata (preferencia de cada teléfono) y si el presupuesto está abierto
+let VISTA = "2", CATS_OPEN = false; try { VISTA = localStorage.getItem("tl26-vista") || "2"; } catch (e) {}
+if (!QUIEN[VISTA]) VISTA = "2";
 const nivel = r => r > 1 ? "over" : r > 0.85 ? "near" : "";
 function renderGastos() {
   const t = tasa(), gs = reales(), cambios = vivos(CAMBIOS), enViaje = todayIso >= DIA_INI && todayIso <= DIA_FIN;
-  const real = tasaReal(), m = MERCADO;
+  const real = tasaReal(), m = MERCADO, V = VISTA, yo = OTRO[V] ? V : null;
   const fila = (txt, v, sub, usa) => `<div class="tc-fila${usa ? " usa" : ""}"><span><span class="t">${txt}</span>${usa ? ` <span class="usa-tag">en uso</span>` : ""}<br><span class="s">${sub}</span></span><b>฿${v.toFixed(2)}</b></div>`;
   $("#tc-box").innerHTML = `<p class="s">Cuántos baht por 1 AUD</p>`
     + (real ? fila("Sus cambios", real, cambios.length === 1 ? "1 cambio anotado" : `${cambios.length} cambios anotados`, true) : "")
     + (m ? fila("Mercado", m.r, `${m.fuente} · ${fechaCorta(m.f)}`, !real) : fila("Estimado", TC, "Se actualiza solo cuando haya internet", !real))
     + `<p class="s">AUD 2,000 ≈ ฿${fmt(2000 * t)}.${m ? " Las casas de cambio pagan algo menos que el mercado: si les ofrecen mucho menos, comparen con otra." : ""}</p>`;
+  $("#tc-sum").textContent = `฿${t.toFixed(2)} por AUD${real ? " · sus cambios" : m ? " · mercado" : ""}`;
   convSync();
   $("#quick").innerHTML = [100, 300, 500, 1000, 2000, 5000].map(v =>
     `<button type="button" data-thb="${v}"><span class="muted">฿${fmt(v)}</span><b>A$${(v / t).toFixed(v < 1000 ? 2 : 0)}</b></button>`).join("");
 
-  // Hoy: cuánto puede gastar cada uno, con lo suyo y su mitad de lo compartido
-  const hoyDe = q => {
-    const h = cuantoHoy(q), r = h.porDia ? h.gastadoHoy / h.porDia : 0;
-    const msg = !enViaje ? `al día para comida, fiesta, tours, masajes, taxis y compras`
-      : r > 1 ? `se pasó ฿${fmt(h.gastadoHoy - h.porDia)}: desde mañana baja un poco`
-      : `le quedan ฿${fmt(h.porDia - h.gastadoHoy)} hoy`;
-    return `<div class="${enViaje ? nivel(r) : ""}"><span class="t">${QUIEN[q]}</span>
-      <b class="num">฿${fmt(enViaje ? h.gastadoHoy : h.porDia)}</b><span class="s">${enViaje ? `de ฿${fmt(h.porDia)}` : ""}</span>
-      ${enViaje ? `<div class="bar" aria-hidden="true"><span style="width:${Math.min(100, r * 100)}%"></span></div>` : ""}
-      <span class="s">${msg}</span></div>`;
-  };
-  const hf = cuantoHoy("f");
-  $("#plata-hoy").innerHTML = `<p class="s" style="margin:0 2px 8px">${enViaje ? `Hoy, ${dayLabel(hf.hoy)} · lo de cada uno (lo suyo + su mitad de lo compartido) · ${hf.dias === 1 ? "último día" : `faltan ${hf.dias} días`}` : "Desde el mié 2 · cada uno"}</p>
-    <div class="pp">${hoyDe("f")}${hoyDe("r")}</div>
-    <button type="button" class="addgasto no-print" data-gasto-nuevo style="margin-top:10px;width:100%">${ic("plus")}Anotar gasto</button>`;
-
-  // Lo de cada uno: lo que le queda de sus AUD 2,000 (con las cuentas entre los dos ya saldadas) y su efectivo
+  // Los números de cada uno, en baht: lo que puede gastar hoy, lo que lleva del viaje y su efectivo
   const pg = pagos();
-  const persona = q => {
-    const solo = gs.filter(g => g.q === q).reduce((s, g) => s + enThb(g), 0);
-    const mitad = gs.filter(g => g.q === "2").reduce((s, g) => s + enThb(g) / 2, 0);
-    const gastado = (solo + mitad) / t, queda = 2000 - gastado;
+  const datos = q => {
+    const h = cuantoHoy(q);
+    const consumo = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0), gastadoAud = consumo / t;
     const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
-    // Efectivo en baht: lo cambiado, menos lo que pagó en baht de su bolsillo, menos lo que le pagó al otro, más lo que el otro le pagó
     const salio = gs.filter(g => g.mon !== "aud").reduce((s, g) => s + g.m * bolsillo(g, q), 0)
       + pg.filter(x => x.mon !== "aud").reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
-    return `<div class="${nivel(gastado / 2000)}"><span class="t">${QUIEN[q]}</span><b class="num">AUD ${fmt(queda)}</b>
-      <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, gastado / 20)}%"></span></div>
-      <span class="s">${queda < 0 ? `se pasó por AUD ${fmt(-queda)}` : `le quedan de sus AUD 2,000`}</span>
-      <span class="s">Gastó ฿${fmt(solo)} solo suyo + ฿${fmt(mitad)} de su mitad compartida</span>
-      ${cambiado ? (cambiado - salio >= 0 ? `<span class="billetera">${ic("cash", "ic sm")}฿${fmt(cambiado - salio)} en la billetera</span>` : `<span class="s b-bad">Pagó ฿${fmt(salio - cambiado)} más de lo que cambió: ¿falta anotar un cambio de plata?</span>`) : `<span class="s">Anoten sus cambios de plata para ver su efectivo.</span>`}</div>`;
+    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, cambiado, efectivo: cambiado - salio };
   };
-  $("#plata-quedan").innerHTML = `<h2>La plata de cada uno</h2><div class="pp">${persona("f")}${persona("r")}</div>`;
+  const D = { f: datos("f"), r: datos("r") };
+  const medidor = (label, val, de, r, pie) => `<div class="medidor ${nivel(r)}"><div class="m-top"><span class="m-label">${label}</span><span class="m-val"><b>${val}</b> <span>de ${de}</span></span></div>
+    <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, r * 100)}%"></span></div><p class="m-pie">${pie}</p></div>`;
+  const hoyPie = x => !enViaje ? "por día, desde el mié 2" : x.rHoy > 1 ? `se pasó ฿${fmt(x.h.gastadoHoy - x.h.porDia)}: desde mañana baja un poco` : `quedan <b>฿${fmt(x.h.porDia - x.h.gastadoHoy)}</b> para hoy`;
+  const efectivo = (q, x) => !x.cambiado ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("cash")}<span>Anoten el cambio de plata de ${QUIEN[q]} para ver su efectivo</span></button>`
+    : x.efectivo < 0 ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("alert")}<span>Pagó ฿${fmt(-x.efectivo)} más de lo que cambió: ¿falta anotar un cambio?</span></button>`
+    : `<div class="w-cash"><span class="w-num num">฿${fmt(x.efectivo)}</span><span class="w-lab">en efectivo, según lo anotado</span></div>`;
 
-  // Cuentas entre los dos: quién le debe a quién por los gastos compartidos que pagó uno solo
-  const d = deuda(), debe = d > 0 ? "r" : "f", cuanto = Math.abs(d);
-  const ultPagos = pg.sort((x, y) => y.ts - x.ts).slice(0, 5);
-  const sinPg = gs.filter(g => g.q === "2" && !g.pg);
-  $("#plata-cuentas").innerHTML = `<h2>Cuentas entre los dos</h2><div class="cuentas">
-    ${sinPg.length ? `<div class="note warn">${ic("alert")}<span>${sinPg.length === 1 ? "1 gasto de los dos no dice" : `${sinPg.length} gastos de los dos no dicen`} quién pagó, así que no cuenta en la deuda: ${sinPg.map(g => `<button type="button" class="linkish" data-gasto-edit="${g.id}">${CAT[g.c].n} ฿${fmt(enThb(g))}${g.n ? ` (${esc(g.n)})` : ""}</button>`).join(", ")}. Tóquenlo y elijan quién pagó.</span></div>` : ""}
-    ${cuanto < 1 ? `<p class="deuda">${sinPg.length ? "Por ahora, a mano." : "Están a mano."}</p><p class="s">Cuando uno pague algo de los dos, aquí aparece cuánto le debe el otro.</p>`
-      : `<p class="deuda">${QUIEN[debe]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[debe]]}</p>
-      <form class="fila" id="pform" data-paga="${debe}" autocomplete="off"><input id="p-monto" type="text" inputmode="decimal" value="${Math.round(cuanto)}" aria-label="Monto que le pagó, en baht"><button type="submit" class="g-save sm">${QUIEN[debe]} le pagó</button></form>
-      <p class="s">Cuando le pague (todo o una parte), anótenlo aquí y la deuda baja.</p>`}
-    ${ultPagos.map(x => `<div class="row" style="padding:6px 0;min-height:0"><span class="grow"><span class="t">${QUIEN[x.q]} le pagó ฿${fmt(enThb(x))} a ${QUIEN[OTRO[x.q]]}</span><span class="s">${dayLabel(x.f)}</span></span><button type="button" class="vbtn sm" data-pago-del="${x.id}" aria-label="Borrar este pago">${ic("close", "ic sm")}</button></div>`).join("")}
-  </div>`;
-  $("#cambios-box").innerHTML = `<details class="cambios"><summary class="linkish" style="text-decoration:none;font-weight:700;color:var(--sea)">${ic("cash", "ic sm")} Anotar cambio de plata${cambios.length ? ` (${cambios.length})` : ""}</summary>
-      <form class="cform" id="cform" autocomplete="off"><p class="s">Cada vez que cambien AUD por baht: la app usa su tipo de cambio real y les dice cuánto efectivo debería tener cada uno.</p>
+  // Cuentas entre los dos
+  const d = deuda(), debe = d > 0 ? "r" : "f", cuanto = Math.abs(d), sinPg = gs.filter(g => g.q === "2" && !g.pg);
+  const avisoSinPg = sinPg.length ? `<div class="note warn">${ic("alert")}<span>${sinPg.length === 1 ? "Un gasto de los dos no dice" : `${sinPg.length} gastos de los dos no dicen`} quién pagó y no cuenta en la deuda: ${sinPg.map(g => `<button type="button" class="enlace" data-gasto-edit="${g.id}">${CAT[g.c].n} ฿${fmt(enThb(g))}${g.n ? ` (${esc(g.n)})` : ""}</button>`).join(", ")}</span></div>` : "";
+  const deudaTxt = q => cuanto < 1 ? "" : !q ? `${QUIEN[debe]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[debe]]}`
+    : q === debe ? `${QUIEN[q]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[OTRO[q]]}` : `${QUIEN[OTRO[q]]} le debe <b class="num">฿${fmt(cuanto)}</b> a ${QUIEN[q]}`;
+  const pagoForm = cuanto < 1 ? "" : `<form class="fila pform" id="pform" data-paga="${debe}" autocomplete="off"><label class="sr" for="p-monto">Monto que le pagó, en baht</label><input id="p-monto" type="text" inputmode="decimal" value="${Math.round(cuanto)}"><button type="submit" class="g-save sm">${QUIEN[debe]} le pagó</button></form>`;
+  const deudaBox = q => cuanto < 1 && !sinPg.length ? `<p class="d-ok">${ic("check", "ic sm")}${sinPg.length ? "Por ahora, a mano" : "Están a mano"}</p>`
+    : `${cuanto >= 1 ? `<p class="d-txt">${deudaTxt(q)}</p>${pagoForm}` : `<p class="d-ok">${ic("check", "ic sm")}Por ahora, a mano</p>`}${avisoSinPg}`;
+
+  // Arriba: de quién es la vista (se guarda en cada teléfono)
+  $("#plata-quien").innerHTML = `<div class="seg tri vista no-print" role="group" aria-label="Ver la plata de">${[["f", "Fran"], ["r", "Romina"], ["2", "Los dos"]].map(([k, n]) => `<button type="button" data-vista="${k}" aria-pressed="${V === k}">${n}</button>`).join("")}</div>`;
+
+  if (yo) {
+    const x = D[yo];
+    $("#plata-hoy").innerHTML = `<div class="wallet">
+      <div class="w-head"><h2>Billetera de ${QUIEN[yo]}</h2><button type="button" class="enlace" data-ir-cambio>Cambié plata</button></div>
+      ${efectivo(yo, x)}
+      ${medidor(enViaje ? `Hoy, ${dayLabel(x.h.hoy)}` : "Para gastar por día", `฿${fmt(enViaje ? x.h.gastadoHoy : x.h.porDia)}`, enViaje ? `฿${fmt(x.h.porDia)}` : "su presupuesto", enViaje ? x.rHoy : 0, hoyPie(x))}
+      ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>`)}
+      <div class="w-deuda">${deudaBox(yo)}</div>
+    </div>
+    <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button>`;
+    $("#plata-cuentas").innerHTML = "";
+  } else {
+    const resumen = q => { const x = D[q]; return `<button type="button" class="p-row" data-vista="${q}">
+      <span class="p-name">${QUIEN[q]}</span>
+      <span class="p-cols"><span><b class="num">${x.cambiado ? `฿${fmt(Math.max(0, x.efectivo))}` : "—"}</b><small>efectivo</small></span>
+      <span class="${enViaje ? nivel(x.rHoy) : ""}"><b class="num">฿${fmt(enViaje ? Math.max(0, x.h.porDia - x.h.gastadoHoy) : x.h.porDia)}</b><small>${enViaje ? "le quedan hoy" : "por día"}</small></span>
+      <span><b class="num">AUD ${fmt(x.queda)}</b><small>del viaje</small></span></span>${ic("right", "ic chev")}</button>`; };
+    $("#plata-hoy").innerHTML = `<div class="group personas">${resumen("f")}${resumen("r")}</div>
+      <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button>`;
+    $("#plata-cuentas").innerHTML = `<h2>Cuentas entre los dos</h2><div class="cuentas">${deudaBox(null)}
+      ${pg.length ? `<details class="pagos"><summary>${pg.length === 1 ? "1 pago anotado" : `${pg.length} pagos anotados`}${ic("down", "ic chev")}</summary>${pg.sort((a, b) => b.ts - a.ts).map(x => `<div class="pago"><span>${QUIEN[x.q]} le pagó <b>฿${fmt(enThb(x))}</b> a ${QUIEN[OTRO[x.q]]} · ${dayLabel(x.f)}</span><button type="button" class="vbtn sm" data-pago-del="${x.id}" aria-label="Borrar este pago">${ic("close", "ic sm")}</button></div>`).join("")}</details>` : ""}</div>`;
+  }
+
+  // Cambios de plata (dentro de «Cambio de moneda»)
+  $("#cambios-box").innerHTML = `<form class="cform" id="cform" autocomplete="off"><p class="t">Anotar un cambio de plata</p><p class="s">Cada vez que cambien AUD por baht. Así la app sabe cuánto efectivo tiene cada uno y usa su tipo de cambio real.</p>
         <div class="fila"><input id="c-aud" type="text" inputmode="decimal" placeholder="AUD" aria-label="AUD entregados"><input id="c-thb" type="text" inputmode="decimal" placeholder="฿ recibidos" aria-label="Baht recibidos"></div>
-        <div class="seg"><button type="button" data-cquien="f" aria-pressed="true">Fran</button><button type="button" data-cquien="r" aria-pressed="false">Romina</button></div>
+        <div class="seg"><button type="button" data-cquien="f" aria-pressed="${yo !== "r"}">Fran</button><button type="button" data-cquien="r" aria-pressed="${yo === "r"}">Romina</button></div>
         <button type="submit" class="g-save sm">Guardar cambio</button>
-        ${cambios.sort((a, b) => a.f < b.f ? 1 : -1).map(c => `<div class="row" style="padding:6px 0;min-height:0"><span class="grow"><span class="t">AUD ${fmt(c.aud)} → ฿${fmt(c.thb)}</span><span class="s">${QUIEN[c.q]} · ${dayLabel(c.f)} · ฿${(c.thb / c.aud).toFixed(2)} por AUD</span></span><button type="button" class="vbtn sm" data-cambio-del="${c.id}" aria-label="Borrar este cambio">${ic("close", "ic sm")}</button></div>`).join("")}
-      </form></details>`;
+        ${cambios.sort((a, b) => a.f < b.f ? 1 : -1).map(c => `<div class="pago"><span><b>AUD ${fmt(c.aud)} → ฿${fmt(c.thb)}</b> · ${QUIEN[c.q]} · ${dayLabel(c.f)} · ฿${(c.thb / c.aud).toFixed(2)} por AUD</span><button type="button" class="vbtn sm" data-cambio-del="${c.id}" aria-label="Borrar este cambio">${ic("close", "ic sm")}</button></div>`).join("")}
+      </form>`;
 
-  // Por categoría (los dos)
-  const suma = CATS.reduce((s, c) => s + presuDe(c.k), 0);
-  $("#plata-cats").innerHTML = `<h2>Por categoría <span class="muted" style="font-weight:400;font-size:0.9rem">· los dos</span></h2><div class="group">${CATS.map(c => {
-    const g = gs.filter(x => x.c === c.k).reduce((s, x) => s + enThb(x), 0), p = presuDe(c.k) * 2 * t, rr = p ? g / p : g ? 2 : 0;
+  // Gastos anotados: los de la persona (con su parte) o todos
+  const ver = yo ? gs.filter(g => parte(g, yo) > 0) : gs;
+  const cuota = g => yo ? enThb(g) * parte(g, yo) : enThb(g);
+  const deQuien = g => g.q === "2" ? `De los dos · ${OTRO[g.pg] ? `pagó ${QUIEN[g.pg]}` : g.pg === "x" ? "mitad cada uno" : `<b class="b-bad">falta quién pagó</b>`}` : yo ? "Solo suyo" : `Solo ${QUIEN[g.q]}`;
+  const dias = [...new Set(ver.map(g => g.f))].sort().reverse();
+  $("#plata-gastos").innerHTML = `<h2>${yo ? `Gastos de ${QUIEN[yo]}` : "Todos los gastos"}</h2>` + (dias.length ? `<div class="group">${dias.map((f, i) => {
+    const del = ver.filter(g => g.f === f).sort((a, b) => b.ts - a.ts), tot = del.reduce((s, g) => s + cuota(g), 0);
+    return `<details class="gdia"${i === 0 ? " open" : ""}><summary class="row"><span class="grow"><span class="t">${DOW_L[parse(f).getDay()]} ${parse(f).getDate()}${f === todayIso ? " · hoy" : ""}</span><span class="s">${del.length === 1 ? "1 gasto" : `${del.length} gastos`}</span></span><span class="g-monto">฿${fmt(tot)}<small>AUD ${fmt(tot / t)}</small></span>${ic("down", "ic chev")}</summary>
+      <div class="group">${del.map(g => {
+        const pan = g.p && panOf(g.p), mitad = yo && g.q === "2";
+        return `<button type="button" class="row" data-gasto-edit="${g.id}" style="width:100%;text-align:left;--c:var(${CAT[g.c].c})"><span class="icon-dot">${ic(CAT[g.c].i)}</span>
+          <span class="grow-g"><span class="t">${g.n ? esc(g.n) : CAT[g.c].n}</span><span class="s">${[g.n ? CAT[g.c].n : "", deQuien(g), pan ? tOf(pan) : ""].filter(Boolean).join(" · ")}</span></span>
+          <span class="g-monto">${mitad ? `฿${fmt(cuota(g))}<small>su mitad de ฿${fmt(enThb(g))}</small>` : g.mon === "aud" ? `AUD ${fmt(g.m)}<small>฿${fmt(enThb(g))}</small>` : `฿${fmt(g.m)}<small>AUD ${(g.m / t).toFixed(2)}</small>`}</span></button>`;
+      }).join("")}</div></details>`;
+  }).join("")}</div>` : `<div class="note">${ic("cash")}<span>${gs.length ? `${QUIEN[yo]} todavía no tiene gastos.` : "Todavía no hay gastos. Cada vez que paguen algo, toquen «Anotar gasto»: son 5 segundos y los dos lo ven."}</span></div>`);
+
+  // Presupuesto por categoría: de la persona, o de los dos
+  const mult = yo ? 1 : 2, suma = CATS.reduce((s, c) => s + presuDe(c.k), 0);
+  const filas = CATS.map(c => {
+    const g = gs.filter(x => x.c === c.k).reduce((s, x) => s + (yo ? enThb(x) * parte(x, yo) : enThb(x)), 0), p = presuDe(c.k) * mult * t, rr = p ? g / p : g ? 2 : 0;
     return `<details class="cat ${nivel(rr)}" style="--c:var(${c.c})"><summary class="row"><span class="icon-dot">${ic(c.i)}</span><span class="grow"><span class="t">${c.n}</span>
       <span class="bar" aria-hidden="true"><span style="width:${Math.min(100, rr * 100)}%"></span></span>
-      <span class="s">฿${fmt(g)} de ฿${fmt(p)}${rr > 1 ? ` · <b class="b-bad">se pasaron ฿${fmt(g - p)}</b>` : ` · quedan ฿${fmt(p - g)}`}</span></span>${ic("down", "ic chev")}</summary>
+      <span class="s">฿${fmt(g)} de ฿${fmt(p)}${rr > 1 ? ` · <b class="b-bad">se pasó ฿${fmt(g - p)}</b>` : ` · quedan ฿${fmt(p - g)}`}</span></span>${ic("down", "ic chev")}</summary>
       <div class="more"><label class="presu">Presupuesto de cada uno (AUD)<span><input type="text" inputmode="decimal" value="${presuDe(c.k)}" data-presu="${c.k}" aria-label="Presupuesto de ${c.n} por persona en AUD"><button type="button" class="g-save sm" data-presu-ok="${c.k}">Guardar</button></span></label>
       <p class="s">Plan inicial: AUD ${c.a} · ${c.s}. Si el costo real es otro, cámbienlo: el monto por día se ajusta solo.</p></div></details>`;
-  }).join("")}</div>${Math.round(suma) !== 2000 ? `<div class="note warn">${ic("alert")}<span>Los presupuestos suman AUD ${fmt(suma)} por persona: ${suma > 2000 ? `${fmt(suma - 2000)} más` : `${fmt(2000 - suma)} menos`} que los AUD 2,000 que llevan.</span></div>` : ""}`;
-
-  // Lista de gastos por día, lo más nuevo arriba. Filtro por persona (se elige en cada teléfono)
-  const F = FILTRO, ver = F === "2" ? gs.filter(g => g.q === "2") : F === "f" || F === "r" ? gs.filter(g => parte(g, F) > 0) : gs;
-  const cuota = g => F === "f" || F === "r" ? enThb(g) * parte(g, F) : enThb(g);
-  const deQuien = g => g.q === "2" ? `De los dos · ${OTRO[g.pg] ? `pagó ${QUIEN[g.pg]}` : g.pg === "x" ? "mitad cada uno" : "<b class=\"b-bad\">falta quién pagó</b>"}` : `Solo ${QUIEN[g.q]}`;
-  const dias = [...new Set(ver.map(g => g.f))].sort().reverse();
-  const filtro = `<div class="seg cuatro gfiltro no-print" role="group" aria-label="Ver gastos de">${[["", "Todos"], ["f", "Fran"], ["r", "Romina"], ["2", "De los dos"]].map(([k, n]) => `<button type="button" data-gfiltro="${k}" aria-pressed="${F === k}">${n}</button>`).join("")}</div>`;
-  $("#plata-gastos").innerHTML = `<h2>Gastos anotados</h2>${gs.length ? filtro : ""}` + (dias.length ? `<div class="group">${dias.map((f, i) => {
-    const del = ver.filter(g => g.f === f).sort((a, b) => b.ts - a.ts), tot = del.reduce((s, g) => s + cuota(g), 0);
-    return `<details class="gdia"${i === 0 ? " open" : ""}><summary class="row"><span class="grow"><span class="t">${DOW_L[parse(f).getDay()]} ${parse(f).getDate()}</span><span class="s">${del.length === 1 ? "1 gasto" : `${del.length} gastos`}${F === "f" || F === "r" ? ` · lo de ${QUIEN[F]}` : ""}</span></span><span class="g-monto">฿${fmt(tot)}<small>AUD ${fmt(tot / t)}</small></span>${ic("down", "ic chev")}</summary>
-      <div class="group">${del.map(g => {
-        const pan = g.p && panOf(g.p);
-        return `<button type="button" class="row" data-gasto-edit="${g.id}" style="width:100%;text-align:left;--c:var(${CAT[g.c].c})"><span class="icon-dot">${ic(CAT[g.c].i)}</span>
-          <span class="grow-g"><span class="t">${CAT[g.c].n}</span><span class="s"><span class="g-tag">${deQuien(g)}</span>${[pan ? tOf(pan) : "", g.n ? esc(g.n) : ""].filter(Boolean).map(x => " · " + x).join("")}</span></span>
-          <span class="g-monto">${g.mon === "aud" ? `AUD ${fmt(g.m)}<small>฿${fmt(enThb(g))}</small>` : `฿${fmt(g.m)}<small>AUD ${(g.m / t).toFixed(2)}</small>`}</span></button>`;
-      }).join("")}</div></details>`;
-  }).join("")}</div>` : gs.length ? `<div class="note">${ic("cash")}<span>No hay gastos ${F === "2" ? "de los dos" : `de ${QUIEN[F]}`} todavía.</span></div>`
-    : `<div class="note">${ic("cash")}<span>Todavía no hay gastos. Cada vez que paguen algo, toquen «Anotar gasto»: son 5 segundos y los dos lo ven.</span></div>`);
+  }).join("");
+  $("#plata-cats").innerHTML = `<details class="plegable"${CATS_OPEN ? " open" : ""} data-plegable="cats"><summary><span class="pl-t">Presupuesto por categoría</span><span class="pl-s">${yo ? `de ${QUIEN[yo]}` : "de los dos"}</span>${ic("down", "ic chev")}</summary>
+    <div class="group">${filas}</div>${Math.round(suma) !== 2000 ? `<div class="note warn">${ic("alert")}<span>Los presupuestos suman AUD ${fmt(suma)} por persona: ${suma > 2000 ? `${fmt(suma - 2000)} más` : `${fmt(2000 - suma)} menos`} que los AUD 2,000 que llevan.</span></div>` : ""}</details>`;
   fabSync();
 }
 
+document.addEventListener("toggle", e => { if (e.target.dataset && e.target.dataset.plegable === "cats") CATS_OPEN = e.target.open; }, true);
 const fabSync = () => { const b = document.querySelector("#plata-hoy .addgasto"), f = document.querySelector("#v-plata .fab"); if (b && f) f.hidden = b.getBoundingClientRect().bottom > 0; };
 window.addEventListener("scroll", fabSync, { passive: true });
 
@@ -1956,7 +2016,7 @@ function openGasto(id) {
   const g = id ? GASTOS[id] : null;
   let last = null; try { last = localStorage.getItem("tl26-quien"); } catch (e) {}
   let lastPg = null; try { lastPg = localStorage.getItem("tl26-pg"); } catch (e) {}
-  Object.assign(G, { id: id || null, mon: g ? g.mon : "thb", cat: g ? g.c : null, quien: g ? g.q : (QUIEN[last] ? last : "2"),
+  Object.assign(G, { id: id || null, mon: g ? g.mon : "thb", cat: g ? g.c : null, quien: g ? g.q : (QUIEN[last] ? last : OTRO[VISTA] ? VISTA : "2"),
     pg: g ? (g.pg || null) : null });
   const dia = g ? g.f : FECHAS.includes(todayIso) ? todayIso : DIA_INI;
   $("#gs-title").textContent = g ? "Editar gasto" : "Anotar gasto";
@@ -2329,8 +2389,15 @@ document.addEventListener("click", e => {
     if (!confirm("¿Borrar este pago?")) return;
     const id = pd.dataset.pagoDel; GASTOS[id] = { ...GASTOS[id], del: true }; stamp("gastos", id); refreshPlata(); return;
   }
-  const gf = e.target.closest("[data-gfiltro]");
-  if (gf) { e.preventDefault(); FILTRO = gf.dataset.gfiltro; try { localStorage.setItem("tl26-gfiltro", FILTRO); } catch (e) {} renderGastos(); return; }
+  const vs = e.target.closest("[data-vista]");
+  if (vs) {
+    e.preventDefault(); VISTA = vs.dataset.vista; try { localStorage.setItem("tl26-vista", VISTA); } catch (e) {}
+    renderGastos(); if (vs.classList.contains("p-row")) $("#plata-quien").scrollIntoView({ block: "start" }); return;
+  }
+  if (e.target.closest("[data-ir-cambio]")) {
+    e.preventDefault(); const det = $("#cambio-det"); det.open = true;
+    det.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return;
+  }
   const cq = e.target.closest("[data-cquien]");
   if (cq) { e.preventDefault(); document.querySelectorAll("#cform [data-cquien]").forEach(b => b.setAttribute("aria-pressed", String(b === cq))); return; }
   const po = e.target.closest("[data-presu-ok]");
@@ -2439,7 +2506,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-035935";
+  const ESTA = "20261203-042635";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
