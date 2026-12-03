@@ -322,6 +322,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .tick[aria-pressed="true"] i { background: var(--c); border-color: var(--c); color: var(--bg); }
 .pan-item.done .t { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
 .pan-item.done .s { opacity: 0.75; }
+.pan-item.agendado { background: color-mix(in srgb, var(--c) 9%, var(--surface)); }
+.pan-item.agendado .t { color: var(--muted); }
+.pan-item.agendado .daypick.set span { background: var(--c); color: var(--bg); }
 .pan .s.ojo { display: flex; gap: 5px; align-items: flex-start; color: var(--warn); font-weight: 700; }
 .pan .s.ojo .ic { margin-top: 3px; flex: none; }
 .pan .reflink { margin-top: 0; }
@@ -1348,7 +1351,7 @@ function panRow(x, mode = "full") {
     : full ? `<label class="daypick${d ? " set" : ""}"><span>${d ? dayLabel(d) : `${ic("cal", "ic sm")}Día`}</span><select data-plan="${x.id}" aria-label="Qué día: ${esc(x.t)}">${dayOpts(x, d, "Sin día")}</select></label>`
     : `<label class="daypick mv"><span>${ic("cal", "ic sm")}Mover</span><select data-plan="${x.id}" aria-label="Mover o quitar: ${esc(x.t)}">${dayOpts(x, d, "Quitar de este día")}</select></label>`;
   const extra = full ? `${x.mas ? `<span class="s">${x.mas}</span>` : ""}${x.ojo ? `<span class="s ojo">${ic("alert", "ic sm")}<span>${x.ojo}</span></span>` : ""}${x.url ? `<a class="reflink" href="${x.url}" target="_blank" rel="noopener">${x.res ? "Reservar" : "Ver"}${ic("out", "ic sm")}</a>` : ""}` : "";
-  return `<div class="row pan-item${done ? " done" : ""}" data-pid="${x.id}">
+  return `<div class="row pan-item${done ? " done" : ""}${full && d && !done ? " agendado" : ""}" data-pid="${x.id}">
     <button type="button" class="tick" data-tick="${x.id}" aria-pressed="${done}" aria-label="Hecho: ${esc(x.t)}"><i>${ic("check", "ic sm")}</i></button>
     <span class="grow"><span class="t">${tOf(x)}</span>${x.s ? `<span class="s">${x.s}</span>` : ""}${extra}<span class="medios">${linksOf(x)}${pick}${gastadoEn(x.id)}</span></span>${thumbOf(x)}</div>`;
 }
@@ -1359,11 +1362,12 @@ function setDay(id, f) {
 }
 // Días de la hoja «Agregar»: las ciudades donde están ese día (el día de un traslado son dos)
 const sheetCities = f => CITIES.filter(c => cityDays(c.k).includes(f)).map(c => c.k);
-const progText = k => { const t = tally(k); return `<b class="num">${t.done}</b> de ${t.all} hechos`; };
+const progText = k => { const t = tally(k), n = PAN.filter(x => x.k === k && dayOf(x) && !isDone(x.id)).length; return `<b class="num">${t.done}</b> de ${t.all} hechos${n ? ` · ${n} con día` : ""}`; };
 function syncPlan(id) {
   const x = panOf(id); if (!x) return;
   document.querySelectorAll(`[data-pid="${id}"]`).forEach(r => {
     r.classList.toggle("done", isDone(id));
+    if (r.closest("#cities")) r.classList.toggle("agendado", !!dayOf(x) && !isDone(id));
     const b = r.querySelector(".tick"); if (b) b.setAttribute("aria-pressed", String(isDone(id)));
   });
   const t = tally(x.k);
@@ -1703,7 +1707,9 @@ function syncPicks() {
     sel.value = d;
     lab.classList.toggle("set", !!d);
     lab.querySelector("span").innerHTML = d ? dayLabel(d) : `${ic("cal", "ic sm")}Día`;
+    const row = sel.closest(".pan-item"); if (row) row.classList.toggle("agendado", !!d && !isDone(x.id));
   });
+  document.querySelectorAll("[data-prog]").forEach(e => { e.innerHTML = progText(e.dataset.prog); });
 }
 function refreshPlan() { renderDias(); renderHoy(); syncPicks(); }
 document.addEventListener("submit", e => {
@@ -2429,7 +2435,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-005938";
+  const ESTA = "20261203-010206";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
