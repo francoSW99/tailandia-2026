@@ -1861,7 +1861,7 @@ function deuda() {
 }
 const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : CAT[k].a; // AUD por persona
 // Cuánto pide cada día, en baht por persona (comida, taxis y panoramas). Sale de lo real del jue 3 dic en Phuket:
-// ~฿1,300 cada uno con lo anotado y taxis a ~฿21 por km. Lo que queda se reparte según esto: un día caro recibe más.
+// el día completo salió ฿1,614 cada uno (con zipline y masaje) y los taxis ~฿21 por km. Lo que queda se reparte según esto: un día caro recibe más.
 const DIA_TIPO = { phuket: 1500, krabi: 1600, pattaya: 1300, cnx: 1300, bkk: 1200, viaje: 500 };
 const DIA_ESP = {
   "2026-12-04": [3400, "Día de YONA y Hanuman Luge"], // YONA ~฿1,750 + Luge ฿790 + taxis y comida
@@ -1881,7 +1881,8 @@ function cuantoHoy(q, dia) {
   const antes = gs.filter(g => g.f < hoy).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
   const hoyG = gs.filter(g => g.f === f).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
   const pesos = DAYS.filter(d => d.f >= hoy && d.f <= DIA_FIN).reduce((t, d) => t + pesoDia(d.f), 0);
-  return { hoy: f, porDia: Math.max(0, (presu - antes) * pesoDia(f) / pesos), gastadoHoy: hoyG, motivo: DIA_ESP[f] && DIA_ESP[f][1] };
+  const dias = DAYS.filter(d => d.f >= hoy && d.f <= DIA_FIN).length;
+  return { hoy: f, porDia: Math.max(0, (presu - antes) * pesoDia(f) / pesos), gastadoHoy: hoyG, motivo: DIA_ESP[f] && DIA_ESP[f][1], promedio: Math.max(0, (presu - antes) / dias) };
 }
 function gastadoEn(pid) {
   const t = reales().filter(g => g.p === pid).reduce((s, g) => s + enThb(g), 0);
@@ -1917,7 +1918,9 @@ function renderGastos() {
     const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
     const salio = gs.filter(g => g.mon !== "aud" && !g.tj).reduce((s, g) => s + g.m * bolsillo(g, q), 0)
       + pg.filter(x => x.mon !== "aud").reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
-    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, cambiado, efectivo: cambiado - salio };
+    // De lo que le queda, lo apartado para los traslados entre ciudades no es para el día a día
+    const traslados = Math.max(0, presuDe("traslados") - gs.filter(g => g.c === "traslados").reduce((s, g) => s + enThb(g) * parte(g, q), 0) / t);
+    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, traslados, cambiado, efectivo: cambiado - salio };
   };
   const D = { f: datos("f"), r: datos("r") };
   const medidor = (label, val, de, r, pie) => `<div class="medidor ${nivel(r)}"><div class="m-top"><span class="m-label">${label}</span><span class="m-val"><b>${val}</b> <span>de ${de}</span></span></div>
@@ -1964,7 +1967,7 @@ function renderGastos() {
       <div class="w-head"><h2>Billetera de ${QUIEN[yo]}</h2><button type="button" class="enlace" data-ir-cambio>Cambié plata</button></div>
       ${efectivo(yo, x)}
       ${medidor(enViaje ? `Hoy, ${dayLabel(x.h.hoy)}` : "Para gastar por día", `฿${fmt(enViaje ? x.h.gastadoHoy : x.h.porDia)}`, enViaje ? `฿${fmt(x.h.porDia)}` : "su presupuesto", enViaje ? x.rHoy : 0, hoyPie(x))}
-      ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>`)}
+      ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>${x.traslados >= 1 ? ` (AUD ${fmt(x.traslados)} son de traslados)` : ""}${enViaje ? ` · para el día a día, <b>฿${fmt(x.h.promedio)}</b> por día en promedio` : ""}`)}
       <div class="w-deuda">${deudaBox(yo)}</div>
     </div>
     <button type="button" class="addgasto no-print" data-gasto-nuevo>${ic("plus")}Anotar gasto</button>`;
@@ -2555,7 +2558,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-144045";
+  const ESTA = "20261203-144802";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
