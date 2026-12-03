@@ -1108,7 +1108,7 @@ const BOOKINGS = [
     kv: [["Reserva", "6828.286.000", true], ["Dirección", "1419 Moo.2 Ao Nang, Muang, Krabi 81180", true], ["Teléfono", "+66 95 569 3917", true], ["Costo", "฿11,491 · prepago pendiente"]],
     note: "Depósito de ฿500 en efectivo al llegar." },
   { s: "pattaya", i: "plane", t: "Krabi → Don Mueang", w: "Vie 11 dic · 13:35 → 15:00", st: "compra",
-    kv: [["Vuelo", "Thai AirAsia"], ["Costo", "฿6,278 los dos + ~฿1,000 maleta 30 kg"]], note: "Agregar la maleta antes de pagar: en el mostrador cobran ฿300 por kilo.", url: "https://www.airasia.com" },
+    kv: [["Vuelo", "Thai AirAsia"], ["Costo", "Hoy (3 dic) ฿4,048 c/u + ~฿1,000 maleta 30 kg · subió desde ฿3,139"]], note: "Más barato y llega antes: <b>Thai Lion Air 12:10 → 13:35, ฿2,840 c/u</b> (salir del hotel ~10:00). El más barato: Nok Air 15:00 → 16:25, ฿2,053 c/u. Agregar la maleta antes de pagar: en el mostrador cobran ฿300 por kilo.", url: "https://www.airasia.com" },
   { s: "pattaya", i: "car", t: "Auto Don Mueang → Naklua", w: "Vie 11 dic · ~15:30", st: "reserva",
     kv: [["Con", "Mike Pattaya Taxi"], ["WhatsApp", "+66 98 334 6549", true], ["Costo", "~฿1,400 el auto"]], note: "Pasarles el número de vuelo.", url: "https://mikepattayataxi.com/rate-of-service/" },
   { s: "pattaya", i: "bed", t: "Palette La route", sec: true, w: "Vie 11 → lun 14 dic · 3 noches", st: "pagar", stl: "Pagar allá",
@@ -1119,11 +1119,11 @@ const BOOKINGS = [
   { s: "cnx", i: "bus", t: "Bus Pattaya → Suvarnabhumi", w: "Lun 14 dic · 12:00", st: "compra",
     kv: [["Con", "Roong Reuang"], ["Costo", "฿135 por persona"]], note: "La maleta de 30 kg puede pagar ฿20–100 extra. Llega al piso 1 de Suvarnabhumi; el check-in es en el piso 4.", url: "https://www.busonlineticket.co.th/bus/roong-reuang-coach/" },
   { s: "cnx", i: "plane", t: "Suvarnabhumi → Chiang Mai", w: "Lun 14 dic · 16:15 → 17:30", st: "compra",
-    kv: [["Vuelo", "Thai AirAsia"], ["Costo", "฿4,902 los dos + ~฿1,000 maleta 30 kg"]], url: "https://www.airasia.com" },
+    kv: [["Vuelo", "Thai AirAsia"], ["Costo", "Hoy (3 dic) ฿2,218 c/u + ~฿1,000 maleta 30 kg"]], url: "https://www.airasia.com" },
   { s: "cnx", i: "bed", t: "Lanna Thaphae Hotel", sec: true, w: "Lun 14 → vie 18 dic · 4 noches", st: "ok", stl: "Pagado",
     kv: [["Reserva", "6530606112", true], ["Dirección", "6 Kotchasarn Soi 1, Chang Khlan, Chiang Mai 50200", true], ["Teléfono", "+66 53 281 234", true]], note: "Desayuno incluido." },
   { s: "bkk", i: "plane", t: "Chiang Mai → Don Mueang", w: "Vie 18 dic · 13:30 → 14:45", st: "compra",
-    kv: [["Vuelo", "Thai Lion Air"], ["Costo", "฿4,590 los dos + ~฿1,000 maleta 30 kg"]], url: "https://www.lionairthai.com" },
+    kv: [["Vuelo", "Thai Lion Air"], ["Costo", "Hoy (3 dic) ฿2,595 c/u + ~฿1,000 maleta 30 kg"]], note: "20 min antes y ฿500 menos c/u: <b>Thai Lion Air 13:10 → 14:25, ฿2,095 c/u</b>. Agregar la maleta al comprar (~฿33 por kilo; en el mostrador ~฿350).", url: "https://www.lionairthai.com" },
   { s: "bkk", i: "bed", t: "Zenniq", sec: true, w: "Vie 18 → sáb 26 dic · 8 noches", st: "pagar", stl: "Pagar allá",
     kv: [["Reserva", "6751.843.775", true], ["Para el taxi", "25/2 สมเด็จพระเจ้าตากสิน ซอย6 บางยี่เรือ ธนบุรี กรุงเทพ", true], ["Dirección", "25/2 Somdet Phrachao Taksin Soi 6, Thonburi, Bangkok 10600", true], ["Teléfono", "+66 2 466 4999", true], ["Costo", "฿10,958 en el hotel"]],
     note: "Desayuno incluido. Cancelación gratis hasta el mié 16 dic." },
@@ -2558,7 +2558,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-144802";
+  const ESTA = "20261203-145445";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
