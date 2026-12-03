@@ -960,7 +960,7 @@ const DAYS = [
     ["17:15", "glass", "KYMA Beach Bar", "Atardecer en la arena (~18:10) · a pasos de Bangla Road"],
     ["19:00", "food", "Cena y mercado nocturno de Patong", "Comida callejera barata, a pocas cuadras de KYMA"],
     ["20:30", "spa", "Opcional: masaje en Lyn's", "Junto a Bangla Road · abre hasta las 04:00"],
-    ["21:30", "taxi", "Bolt de vuelta al hotel", "~30 min · ~฿250–350 · traslados del día: ~฿1,300–1,800 entre los dos"], ojo: "<b>Ropa para templos (Wat Chalong y Big Buddha):</b> hombros y rodillas cubiertos, los dos. Fran: polera con mangas (no musculosa) y pantalón o bermuda bajo la rodilla. Romina: polera con mangas o un pareo/chal sobre los hombros, y falda o pantalón bajo la rodilla (nada corto ni transparente). Zapatos fáciles de sacar: dentro de las salas se entra descalzo. Traje de baño y ropa de playa en la mochila para Kata Noi, no puesta. Para los karts, zapatos que se amarren. Protector solar, agua y gorro: el Big Buddha no tiene sombra." },
+    ["21:30", "taxi", "Bolt de vuelta al hotel", "~30 min · ~฿250–350 · traslados del día: ~฿1,300–1,800 entre los dos"]], ojo: "<b>Ropa para templos (Wat Chalong y Big Buddha):</b> hombros y rodillas cubiertos, los dos. Fran: polera con mangas (no musculosa) y pantalón o bermuda bajo la rodilla. Romina: polera con mangas o un pareo/chal sobre los hombros, y falda o pantalón bajo la rodilla (nada corto ni transparente). Zapatos fáciles de sacar: dentro de las salas se entra descalzo. Traje de baño y ropa de playa en la mochila para Kata Noi, no puesta. Para los karts, zapatos que se amarren. Protector solar, agua y gorro: el Big Buddha no tiene sombra." },
   { f: "2026-12-04", c: "phuket", items: [], ojo: "<b>Ropa:</b> en la mañana, Wat Mongkol Nimit con hombros y rodillas cubiertos. Para el Hanuman Luge, zapatos cerrados o sandalias que se amarren (con chalas sueltas pueden no dejarlos subir) y nada largo que cuelgue. Traje de baño en la mochila para Patong." },
   { f: "2026-12-05", c: "krabi", t: "Phuket → Ao Nang", tags: ["feriado"], items: [
     ["12:00", "car", "Auto a Ao Nang", "2 h 30–3 h · más por el feriado", "Auto Phuket → Ao Nang"],
@@ -2435,7 +2435,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-023903";
+  const ESTA = "20261203-025058";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
