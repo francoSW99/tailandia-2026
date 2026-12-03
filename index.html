@@ -943,12 +943,12 @@ const DAYS = [
     ["21:30", "file", "Migración", "Pasaporte y QR de la TDAC (captura en Fotos)"],
     ["22:30", "taxi", "Taxi o Grab al hotel", "30–45 min · a esa hora no hay bus"],
     ["23:30", "bed", "Check-in", "Cena tardía: Khao Tom Rim Thang, abre hasta la 01:00", "Pearl Hotel Phuket"]] },
-  { f: "2026-12-03", c: "phuket", items: [] },
-  { f: "2026-12-04", c: "phuket", items: [] },
+  { f: "2026-12-03", c: "phuket", items: [], ojo: "<b>Ropa para templos (Wat Chalong y Big Buddha):</b> hombros y rodillas cubiertos, los dos. Fran: polera con mangas (no musculosa) y pantalón o bermuda bajo la rodilla. Romina: polera con mangas o un pareo/chal sobre los hombros, y falda o pantalón bajo la rodilla (nada corto ni transparente). Zapatos fáciles de sacar: dentro de las salas se entra descalzo. Traje de baño y ropa de playa en la mochila para Kata Noi, no puesta. Protector solar, agua y gorro: el Big Buddha no tiene sombra." },
+  { f: "2026-12-04", c: "phuket", items: [], ojo: "<b>Ropa:</b> en la mañana, Wat Mongkol Nimit con hombros y rodillas cubiertos. Para el Hanuman Luge, zapatos cerrados o sandalias que se amarren (con chalas sueltas pueden no dejarlos subir) y nada largo que cuelgue. Traje de baño en la mochila para Patong." },
   { f: "2026-12-05", c: "krabi", t: "Phuket → Ao Nang", tags: ["feriado"], items: [
     ["12:00", "car", "Auto a Ao Nang", "2 h 30–3 h · más por el feriado", "Auto Phuket → Ao Nang"],
     ["15:00", "bed", "Check-in", "", "Aonang Sea Mountain"]],
-    ojo: "Feriado: más tráfico y botes llenos." },
+    ojo: "Feriado: más tráfico y botes llenos. <b>Ropa de viaje con hombros y rodillas cubiertos</b>: paran en Wat Phra Thong camino a Ao Nang." },
   { f: "2026-12-06", c: "krabi", items: [] },
   { f: "2026-12-07", c: "krabi", tags: ["feriado"], items: [], ojo: "Feriado: los tours en bote se llenan. Reservar 1–2 días antes." },
   { f: "2026-12-08", c: "krabi", items: [] },
@@ -1513,6 +1513,7 @@ function renderHoy() {
     main.innerHTML = `<div class="hero">${img(foto, dayTitle(d))}<div class="cap"><p>${DOW_L[dt.getDay()]} ${dt.getDate()} dic · ${d.l || CITY[d.c].n}</p><h2>${dayTitle(d)}</h2></div></div>
       ${pins.length ? `<div class="group pan" style="--c:${cv(k || d.c)}">${pins.map(x => panRow(x, "day")).join("")}</div>` : ""}
       ${sheetCities(d.f).length ? `<button type="button" class="addpan" data-addday="${d.f}" style="--c:${cv(k || d.c)}">${ic("plus", "ic sm")}Agregar panorama a hoy</button>` : ""}
+      ${d.ojo ? `<div class="note warn" style="margin-bottom:10px">${ic("alert")}<span>${d.ojo}</span></div>` : ""}
       <div class="group">${nextRow}${listRow}${plataHoyRow()}<button type="button" class="row" data-goday="${d.f}" style="width:100%;text-align:left"><span class="icon-dot" style="--c:${cv(d.c)}">${ic("cal")}</span><span class="grow"><span class="t">Ver el día</span><span class="s">${d.items.length ? "Horarios de vuelos, traslados y hotel" : "Día libre"}</span></span>${ic("right", "ic chev")}</button>${hotelRow}${pendRow}</div>`;
     todo.innerHTML = todayIso <= "2026-12-02" ? entradaCard() : "";
   } else {
@@ -2409,7 +2410,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-004429";
+  const ESTA = "20261203-005548";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
