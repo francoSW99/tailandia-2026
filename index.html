@@ -1477,6 +1477,11 @@ function tagsOf(d) {
   if (move) out.push(`<span>${ic(move[1], "ic sm")}${move[0]}</span>`);
   const pins = pinsOf(d.f);
   if (d.t && pins.length) out.push(`<span>${ic("star", "ic sm")}${pins.length === 1 ? "1 panorama" : `${pins.length} panoramas`}</span>`);
+  // Plata del día: lo que gastaron los dos (días pasados) o lo que puede gastar cada uno (hoy y los que vienen)
+  if (d.f >= DIA_INI && d.f <= DIA_FIN) {
+    if (d.f < todayIso) { const t = reales().filter(g => g.f === d.f).reduce((s, g) => s + enThb(g), 0); if (t) out.push(`<span>${ic("cash", "ic sm")}Gastaron ฿${fmt(t)}</span>`); }
+    else out.push(`<span>${ic("cash", "ic sm")}~฿${fmt(Math.round((cuantoHoy("f", d.f).porDia + cuantoHoy("r", d.f).porDia) / 100) * 50)} c/u</span>`);
+  }
   const pend = d.items.map(x => x[4] && bookingOf(x[4])).filter(b => b && b.st !== "ok" && b.st !== "pagar");
   if (pend.length) out.push(`<span class="alert">${pend.some(b => b.st === "compra") ? "Falta comprar" : "Falta reservar"}</span>`);
   return out.join("");
@@ -1861,17 +1866,28 @@ function deuda() {
   return pagos().reduce((t, x) => t + (x.q === "f" ? 1 : -1) * enThb(x), d);
 }
 const presuDe = k => PRESU[k] && typeof PRESU[k].a === "number" ? PRESU[k].a : CAT[k].a; // AUD por persona
-const diasEntre = (a, b) => Math.round((parse(b) - parse(a)) / 86400000) + 1;
-// Monto por día de cada uno: lo que le queda de sus categorías del día a día (lo suyo y su mitad de lo compartido),
-// repartido en los días que faltan. Se calcula con lo gastado antes de hoy, así no baja mientras gasta hoy.
-function cuantoHoy(q) {
-  const hoy = todayIso < DIA_INI ? DIA_INI : todayIso > DIA_FIN ? DIA_FIN : todayIso;
+// Cuánto pide cada día, en baht por persona (comida, taxis y panoramas). Sale de lo real del jue 3 dic en Phuket:
+// ~฿1,300 cada uno con lo anotado y taxis a ~฿21 por km. Lo que queda se reparte según esto: un día caro recibe más.
+const DIA_TIPO = { phuket: 1500, krabi: 1600, pattaya: 1300, cnx: 1300, bkk: 1200, viaje: 500 };
+const DIA_ESP = {
+  "2026-12-04": [3400, "Día de YONA y Hanuman Luge"], // YONA ~฿1,750 + Luge ฿790 + taxis y comida
+  "2026-12-05": [900, "Día de traslado"],
+  "2026-12-11": [700, "Día de traslado"],
+  "2026-12-13": [4400, "Día de Tomorrowland"], // AUD 200: tragos, comida, agua y taxi
+  "2026-12-14": [700, "Día de traslado"],
+  "2026-12-18": [4000, "Día del tiro y el Muay Thai"], // tiro desde ฿1,800 + Muay Thai ~฿1,000–2,500
+};
+const pesoDia = f => DIA_ESP[f] ? DIA_ESP[f][0] : DIA_TIPO[(DAYS.find(d => d.f === f) || {}).c] || 1300;
+// Monto de un día para cada uno: lo que le queda de sus categorías del día a día (lo suyo y su mitad de lo compartido),
+// repartido en los días que faltan según lo que pide cada uno. Se calcula con lo gastado antes de hoy, así no baja mientras gasta hoy.
+function cuantoHoy(q, dia) {
+  const hoy = todayIso < DIA_INI ? DIA_INI : todayIso > DIA_FIN ? DIA_FIN : todayIso, f = dia || hoy;
   const flex = CATS.filter(c => !c.fijo).map(c => c.k), gs = reales().filter(g => flex.includes(g.c));
   const presu = flex.reduce((t, k) => t + presuDe(k) * tasa(), 0);
   const antes = gs.filter(g => g.f < hoy).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
-  const hoyG = gs.filter(g => g.f === hoy).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
-  const dias = diasEntre(hoy, DIA_FIN);
-  return { hoy, dias, porDia: Math.max(0, (presu - antes) / dias), gastadoHoy: hoyG };
+  const hoyG = gs.filter(g => g.f === f).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
+  const pesos = DAYS.filter(d => d.f >= hoy && d.f <= DIA_FIN).reduce((t, d) => t + pesoDia(d.f), 0);
+  return { hoy: f, porDia: Math.max(0, (presu - antes) * pesoDia(f) / pesos), gastadoHoy: hoyG, motivo: DIA_ESP[f] && DIA_ESP[f][1] };
 }
 function gastadoEn(pid) {
   const t = reales().filter(g => g.p === pid).reduce((s, g) => s + enThb(g), 0);
@@ -1912,7 +1928,7 @@ function renderGastos() {
   const D = { f: datos("f"), r: datos("r") };
   const medidor = (label, val, de, r, pie) => `<div class="medidor ${nivel(r)}"><div class="m-top"><span class="m-label">${label}</span><span class="m-val"><b>${val}</b> <span>de ${de}</span></span></div>
     <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, r * 100)}%"></span></div><p class="m-pie">${pie}</p></div>`;
-  const hoyPie = x => !enViaje ? "por día, desde el mié 2" : x.rHoy > 1 ? `se pasó ฿${fmt(x.h.gastadoHoy - x.h.porDia)}: desde mañana baja un poco` : `quedan <b>฿${fmt(x.h.porDia - x.h.gastadoHoy)}</b> para hoy`;
+  const hoyPie = x => !enViaje ? "por día, desde el mié 2" : (x.h.motivo ? `${x.h.motivo} · ` : "") + (x.rHoy > 1 ? `se pasó ฿${fmt(x.h.gastadoHoy - x.h.porDia)}: los días que vienen bajan un poco` : `quedan <b>฿${fmt(x.h.porDia - x.h.gastadoHoy)}</b> para hoy`);
   const efectivo = (q, x) => !x.cambiado ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("cash")}<span>Anoten el cambio de plata de ${QUIEN[q]} para ver su efectivo</span></button>`
     : x.efectivo < 0 ? `<button type="button" class="w-cash vacio" data-ir-cambio>${ic("alert")}<span>Pagó ฿${fmt(-x.efectivo)} más de lo que cambió: ¿falta anotar un cambio?</span></button>`
     : `<div class="w-cash"><span class="w-num num">฿${fmt(x.efectivo)}</span><span class="w-lab">en efectivo, según lo anotado</span></div>`;
@@ -2543,7 +2559,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-043458";
+  const ESTA = "20261203-141505";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
