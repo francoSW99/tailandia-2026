@@ -290,6 +290,9 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .tr-det { gap: 12px; }
 .tr-costo { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-weight: 600; font-size: 0.95rem; }
 .tr-costo .ic { margin-top: 3px; flex: none; color: var(--c); }
+.tr-hot { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.93rem; }
+.tr-hot li { display: flex; gap: 8px; align-items: flex-start; }
+.tr-hot .ic { flex: none; margin-top: 3px; color: var(--ok); }
 .tr-h { margin: 4px 0 0; font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .tr-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .tr-pasos li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; align-items: start; margin-left: -50px; }
@@ -1635,12 +1638,12 @@ const GF = (o, d, f) => `https://www.google.com/travel/flights?hl=es&curr=THB&q=
 const MAPA = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const MSG_MIKE = (fecha, desde, vuelo, hasta) => `Hello! I would like to book a private car.\nDate: ${fecha}\nPick-up: ${desde}${vuelo ? `\nFlight: ${vuelo}` : ""}\nDrop-off: ${hasta}\nPassengers: 2 adults · 1 large suitcase (30 kg) + 2 backpacks\nCould you confirm the price for a sedan, if tolls are included, and if we pay the driver in cash? Thank you!`;
 const TRASLADOS = [
-  { id: "tr5", f: "2026-12-05", de: "Phuket", a: "Ao Nang", c: "krabi", i: "car", como: "Auto privado puerta a puerta · ~3 h",
+  { id: "tr5", hoteles: [["Check-out", "Pearl Hotel", "12:00–12:30", "salen 11:45"], ["Check-in", "Aonang Sea Mountain", "desde 14:00", "llegan ~15:30"]], f: "2026-12-05", de: "Phuket", a: "Ao Nang", c: "krabi", i: "car", como: "Auto privado puerta a puerta · ~3 h",
     costo: "฿2,900–3,000 el auto (~฿1,500 c/u) · en efectivo al conductor, al llegar",
     pasos: [
       { id: "tr5-auto", t: "Reservar el auto con IslandTransfer", d: "Por WhatsApp: el mensaje va escrito, solo envíenlo. Pidan que confirmen por escrito la hora, la maleta de 30 kg y la parada en Wat Phra Thong. Sedán ฿2,900 (2 maletas) o SUV ฿3,000 (3 maletas). No se paga nada al reservar.",
         links: [["WhatsApp", WA("66960973236", "Hello IslandTransfer! I would like to book a private transfer from Phuket to Ao Nang.\nDate: Saturday 5 December 2026\nPick-up: 12:00 at Pearl Hotel Phuket, 42 Montri Road, Talad Yai, Phuket Town\nDrop-off: Aonang Sea Mountain Hotel, 1419 Moo.2, Ao Nang, Krabi\nPassengers: 2 adults · 1 large suitcase (30 kg) + 2 backpacks\nPlease include a 30-minute stop at Wat Phra Thong (Thalang) on the way.\nCould you confirm the price and that we pay the driver in cash? Thank you!")], ["Ver la web", "https://island-transfer.com/intercity/phuket-to-krabi"]] }],
-    dia: [["11:45", "bed", "Check-out del Pearl", "Salida hasta las 12:30"],
+    dia: [["11:45", "bed", "Check-out del Pearl", "El hotel da hasta las 12:30"],
       ["12:00", "car", "Sale el auto", "~3 h con el tráfico del feriado"],
       ["~12:40", "temple", "Parada en Wat Phra Thong", "30 min · hombros y rodillas cubiertos"],
       ["~15:30", "bed", "Check-in en Aonang Sea Mountain", "Depósito de ฿500 en efectivo"],
@@ -1648,7 +1651,7 @@ const TRASLADOS = [
     datos: [["Recoge en", "Pearl Hotel, 42 Montri Road, Talad Yai, Phuket Town"], ["Llega a", "Aonang Sea Mountain Hotel, 1419 Moo.2, Ao Nang, Krabi 81180"], ["WhatsApp IslandTransfer", "+66 96 097 3236"]],
     ojo: "Sáb 5 es feriado: más tráfico. Si IslandTransfer no responde hasta el viernes en la mañana, reserven con Andaman Taxis (desde ฿2,310).",
     alt: [["Andaman Taxis", "https://www.andamantaxis.com/en/travel/phuket/ao-nang"]] },
-  { id: "tr11", f: "2026-12-11", de: "Ao Nang", a: "Pattaya", c: "pattaya", i: "plane", como: "Taxi + vuelo a Don Mueang + auto · ~6 h 30",
+  { id: "tr11", hoteles: [["Check-out", "Aonang Sea Mountain", "12:00–12:30", "salen 09:45"], ["Check-in", "Palette La route", "desde 14:00", "llegan ~16:30"]], f: "2026-12-11", de: "Ao Nang", a: "Pattaya", c: "pattaya", i: "plane", como: "Taxi + vuelo a Don Mueang + auto · ~6 h 30",
     costo: "~฿8,600 los dos (~฿4,300 c/u): vuelo ฿2,840 c/u + maleta ~฿1,000 + taxi ~฿550 + auto ~฿1,400",
     pasos: [
       { id: "tr11-vuelo", t: "Comprar el vuelo Thai Lion Air 12:10 → 13:35", d: "En lionairthai.com: <b>One way</b> · Krabi (KBV) → Bangkok Don Mueang (DMK) · vie 11 dic · 2 adultos. Elijan el de las <b>12:10</b> (hoy ฿2,840 c/u). Nombres tal cual el pasaporte. En equipaje agreguen <b>30 kg para Fran</b> (en el mostrador cobran ~฿350 por kilo). Paguen con tarjeta y guarden la confirmación.",
@@ -1656,46 +1659,46 @@ const TRASLADOS = [
       { id: "tr11-auto", t: "Reservar el auto Don Mueang → Naklua", d: "Mike Pattaya Taxi por WhatsApp: el mensaje va escrito; agreguen el número de vuelo cuando lo tengan. Sedán ~฿1,400. Que confirmen por escrito si incluye peajes y si se paga en efectivo.",
         links: [["WhatsApp", WA("66983346549", MSG_MIKE("Friday 11 December 2026", "Don Mueang Airport (DMK), domestic arrivals", "Thai Lion Air from Krabi, arriving 13:35 (flight number: ...)", "Palette La route Residence, 290 Moo 2 Naklua, Pattaya North 20150"))], ["Tarifas", "https://mikepattayataxi.com/rate-of-service/"]] },
       { id: "tr11-taxi", t: "Pedir el taxi al aeropuerto de Krabi", d: "El jueves 10, en la recepción del hotel: salida a las 10:00 (~฿500–600). También sirve Grab.", links: [] }],
-    dia: [["09:45", "bed", "Check-out", "Recuperen el depósito de ฿500"],
+    dia: [["09:45", "bed", "Check-out", "El hotel da hasta las 12:30 · recuperen el depósito de ฿500"],
       ["10:00", "taxi", "Taxi al aeropuerto de Krabi", "35–40 min"],
       ["10:45", "file", "Check-in y maleta", "Cierra 45 min antes del vuelo"],
       ["12:10", "plane", "Vuelo a Don Mueang", "Thai Lion Air · llega 13:35"],
       ["14:00", "car", "Auto a Naklua", "El conductor espera en llegadas con un cartel · ~2 h 30"],
-      ["16:30", "bed", "Check-in en Palette La route", ""]],
+      ["16:30", "bed", "Check-in en Palette La route", "Desde las 14:00"]],
     datos: [["Sale de", "Aonang Sea Mountain Hotel, 1419 Moo.2, Ao Nang"], ["Llega a", "Palette La route Residence, 290 Moo 2 Naklua, Pattaya North 20150"], ["WhatsApp Mike Pattaya Taxi", "+66 98 334 6549"]],
     ojo: "Si no queda el de las 12:10: Nok Air 15:00 → 16:25 (฿2,053 c/u, el más barato; llegan a Pattaya ~19:00) o AirAsia 13:35 → 15:00 (฿4,048 c/u). Con otro horario, avísenle la hora al conductor.",
     alt: [["Nok Air", "https://www.nokair.com"], ["AirAsia", "https://www.airasia.com"]] },
-  { id: "tr14", f: "2026-12-14", de: "Pattaya", a: "Chiang Mai", c: "cnx", i: "plane", como: "Bus a Suvarnabhumi + vuelo · ~7 h",
+  { id: "tr14", hoteles: [["Check-out", "Palette La route", "hasta 12:00", "salen 11:30"], ["Check-in", "Lanna Thaphae", "desde 14:00", "llegan ~18:15"]], f: "2026-12-14", de: "Pattaya", a: "Chiang Mai", c: "cnx", i: "plane", como: "Bus a Suvarnabhumi + vuelo · ~7 h",
     costo: "~฿5,900 los dos (~฿2,950 c/u): vuelo ฿2,218 c/u + maleta ~฿1,000 + bus ~฿135 c/u + taxis ~฿225",
     pasos: [
       { id: "tr14-vuelo", t: "Comprar el vuelo Thai AirAsia 16:15 → 17:30", d: "En airasia.com o la app airasia MOVE: <b>One way</b> · Bangkok <b>Suvarnabhumi (BKK)</b> → Chiang Mai (CNX) · lun 14 dic · 2 adultos. Que diga Suvarnabhumi, no Don Mueang. Hoy ฿2,218 c/u. Nombres como en el pasaporte; en «Add-ons → Baggage» agreguen <b>30 kg para Fran</b> antes de pagar. Asientos, seguro y comida se pueden saltar.",
         links: [["AirAsia", "https://www.airasia.com/flights/from-bangkok-suvarnabhumi-bkk-to-chiang-mai-cnx/"], ["Precios de hoy", GF("BKK", "CNX", "2026-12-14")]] },
       { id: "tr14-bus", t: "Comprar el bus Roong Reuang de las 12:00", d: "El sáb 12, en la boletería del terminal de North Pattaya (Pattaya Nuea Road, cerca de Sukhumvit): ~฿135–150 c/u, asiento numerado. Salen cada ~2 h: confirmen el horario ahí. También se vende online en 12Go. La maleta de 30 kg puede pagar ฿20–100 extra.",
         links: [["Mapa del terminal", MAPA("Roong Reuang Coach North Pattaya Bus Terminal")], ["12Go", "https://12go.asia/en/travel/Pattaya-North-Bus-Terminal/Suvarnabhumi-Airport/?z=14457167"]] }],
-    dia: [["11:30", "taxi", "Check-out y Bolt al terminal", "~10 min · ~฿100"],
+    dia: [["11:30", "taxi", "Check-out y Bolt al terminal", "El hotel da hasta las 12:00 · ~10 min · ~฿100"],
       ["12:00", "bus", "Bus a Suvarnabhumi", "~2 h · baja en el piso 1, puerta 8"],
       ["14:00", "file", "Check-in AirAsia y maleta", "Suban al piso 4 (salidas)"],
       ["16:15", "plane", "Vuelo a Chiang Mai", "Llega 17:30"],
       ["17:45", "taxi", "Grab al hotel", "15–20 min · ~฿125"],
-      ["18:15", "bed", "Check-in en Lanna Thaphae", ""]],
+      ["18:15", "bed", "Check-in en Lanna Thaphae", "Desde las 14:00"]],
     datos: [["Sale de", "Palette La route Residence, 290 Moo 2 Naklua, Pattaya North"], ["Bus", "Roong Reuang Coach · North Pattaya → Suvarnabhumi"], ["Llega a", "Lanna Thaphae Hotel, 6 Kotchasarn Soi 1, Chang Khlan, Chiang Mai 50200"]],
     ojo: "Es el día después de Tomorrowland. Si no quieren cargar la maleta en bus: auto de Mike Pattaya Taxi a Suvarnabhumi, ~฿1,000–1,200 el auto, saliendo a las 12:00.",
     alt: [["Auto por WhatsApp", WA("66983346549", MSG_MIKE("Monday 14 December 2026", "12:00 at Palette La route Residence, 290 Moo 2 Naklua, Pattaya North 20150", "", "Suvarnabhumi Airport (BKK), departures"))]] },
-  { id: "tr18", f: "2026-12-18", de: "Chiang Mai", a: "Bangkok", c: "bkk", i: "plane", como: "Vuelo a Don Mueang + taxi al tiro · ~4 h",
+  { id: "tr18", hoteles: [["Check-out", "Lanna Thaphae", "antes de 12:00", "salen 11:00"], ["Check-in", "Zenniq", "desde 14:00", "llegan ~18:00, después del tiro"]], f: "2026-12-18", de: "Chiang Mai", a: "Bangkok", c: "bkk", i: "plane", como: "Vuelo a Don Mueang + taxi al tiro · ~4 h",
     costo: "~฿5,800 los dos (~฿2,900 c/u): vuelo ฿2,095 c/u + maleta ~฿1,000 + taxis ~฿600",
     pasos: [
       { id: "tr18-vuelo", t: "Comprar el vuelo Thai Lion Air 13:10 → 14:25", d: "En lionairthai.com: <b>One way</b> · Chiang Mai (CNX) → Bangkok Don Mueang (DMK) · vie 18 dic · 2 adultos. Elijan el de las <b>13:10</b> (hoy ฿2,095 c/u; el de las 13:30 está en ฿2,595). Nombres como en el pasaporte; <b>30 kg para Fran</b>.",
         links: [["Thai Lion Air", "https://www.lionairthai.com/en/"], ["Precios de hoy", GF("CNX", "DMK", "2026-12-18")]] }],
-    dia: [["11:00", "taxi", "Check-out y Grab al aeropuerto", "5–15 min · ~฿125"],
+    dia: [["11:00", "taxi", "Check-out y Grab al aeropuerto", "El hotel da hasta las 12:00 · 5–15 min · ~฿125"],
       ["11:30", "file", "Check-in y maleta", ""],
       ["13:10", "plane", "Vuelo a Don Mueang", "Thai Lion Air · llega 14:25"],
       ["15:00", "taxi", "Taxi directo al tiro, con las maletas", "Fila oficial con taxímetro, o Grab · ~30–40 min"],
       ["16:00", "target", "Bangkok Shooting Range", "Después, Muay Thai y hotel: el detalle está en Días"]],
     datos: [["Sale de", "Lanna Thaphae Hotel, 6 Kotchasarn Soi 1, Chang Khlan, Chiang Mai"], ["Va a", "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai"], ["Duermen en", "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Thonburi"]],
     ojo: "El tiro y el Muay Thai se reservan aparte: están más abajo, en Bangkok." },
-  { id: "tr26", f: "2026-12-26", de: "Bangkok", a: "casa", c: "viaje", i: "plane", como: "Taxi a Suvarnabhumi · el vuelo ya está comprado",
+  { id: "tr26", hoteles: [["Check-out", "Zenniq", "12:00–13:00", "dejan las maletas en la consigna del hotel hasta las 16:30"]], f: "2026-12-26", de: "Bangkok", a: "casa", c: "viaje", i: "plane", como: "Taxi a Suvarnabhumi · el vuelo ya está comprado",
     costo: "Taxi ~฿400–500", pasos: [],
-    dia: [["16:30", "taxi", "Taxi a Suvarnabhumi", "28 km · tráfico de sábado"],
+    dia: [["12:30", "bed", "Check-out de Zenniq", "Hasta las 13:00 · maletas a la consigna"], ["16:30", "taxi", "Taxi a Suvarnabhumi", "28 km · tráfico de sábado"],
       ["18:30", "file", "Check-in Jetstar", "Lleguen 3 h antes"],
       ["21:25", "plane", "Vuelo a Brisbane", "Llega 09:35 del dom 27"]],
     datos: [["Sale de", "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Thonburi"], ["Vuelo", "Jetstar · Bangkok → Brisbane · 21:25"]] },
@@ -1719,6 +1722,7 @@ function renderTraslados() {
           <p class="tr-costo">${ic("cash", "ic sm")}<span>${t.costo}</span></p>
           ${n ? `<h3 class="tr-h">Qué comprar</h3><ol class="tr-pasos">${t.pasos.map((p, k) => `<li class="${pasoHecho(p.id) ? "hecho" : ""}"><button type="button" class="tick" data-paso="${p.id}" aria-pressed="${pasoHecho(p.id)}" aria-label="Listo: ${esc(p.t)}"><i>${ic("check", "ic sm")}</i></button>
             <div class="tr-paso"><b>${k + 1}. ${p.t}</b><p>${p.d}</p>${p.links.length ? `<div class="tr-links">${p.links.map(enlace).join("")}</div>` : ""}</div></li>`).join("")}</ol>` : ""}
+          <h3 class="tr-h">Hoteles</h3><ul class="tr-hot">${t.hoteles.map(([q, h, hora, plan]) => `<li>${ic("check", "ic sm")}<span><b>${q} ${h}:</b> ${hora} · ${plan}</span></li>`).join("")}</ul>
           <h3 class="tr-h">El día del viaje</h3>${timeline({ c: t.c, items: t.dia })}
           <dl class="kv">${t.datos.map(([k, v]) => `<div><dt>${k}</dt><dd><span>${v}</span>${copyBtn(v, k.toLowerCase())}</dd></div>`).join("")}</dl>
           ${t.ojo ? `<div class="note warn">${ic("alert")}<span>${t.ojo}</span></div>` : ""}
@@ -2695,7 +2699,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-150517";
+  const ESTA = "20261203-150742";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
