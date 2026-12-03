@@ -946,21 +946,21 @@ const DAYS = [
     ["21:30", "file", "Migración", "Pasaporte y QR de la TDAC (captura en Fotos)"],
     ["22:30", "taxi", "Taxi o Grab al hotel", "30–45 min · a esa hora no hay bus"],
     ["23:30", "bed", "Check-in", "Cena tardía: Khao Tom Rim Thang, abre hasta la 01:00", "Pearl Hotel Phuket"]] },
-  { f: "2026-12-03", c: "phuket", t: "Templos del sur, playa y atardecer", items: [
+  { f: "2026-12-03", c: "phuket", t: "Templos, playa, karts y atardecer en KYMA", items: [
     ["08:00", "food", "Desayuno", "Kota Khao Mun Kai (Montri Rd, al lado del hotel) o en el hotel"],
     ["08:30", "taxi", "Bolt a Wat Chalong", "~15–20 min · ~฿150–200 · anótenlo en Plata como «De los dos»"],
     ["08:50", "temple", "Wat Chalong", "Gratis · 45–60 min · suban al chedi grande (reliquia del Buda) · descalzos en las salas"],
-    ["09:50", "taxi", "Bolt al Big Buddha", "~15 min de subida · ~฿150–200 · pídanle al chofer que los espere 1 h y bajen con él (arriba cuesta conseguir auto): acuerden el precio antes"],
+    ["09:50", "taxi", "Bolt al Big Buddha", "~15 min de subida · ~฿150–200 · pídanle al chofer que los espere y los baje a Kata Noi: acuerden el precio antes"],
     ["10:10", "temple", "Big Buddha", "Gratis (donación) · 1 h · sin sombra: agua y gorro"],
-    ["11:30", "taxi", "Bajar a Karon Viewpoint", "Con el mismo chofer · ~20 min"],
-    ["11:50", "pin", "Karon Viewpoint", "15 min de fotos: Kata Noi, Kata y Karon desde arriba"],
-    ["12:15", "taxi", "A Kata Noi", "~10 min · ~฿100–150"],
-    ["12:30", "beach", "Kata Noi: almuerzo y playa", "Se cambian aquí al traje de baño · hasta las 16:00"],
-    ["16:00", "taxi", "Bolt a Rawai", "~20 min · ~฿200–250"],
-    ["16:15", "car", "Opcional: Phuket Racing Kart", "Rawai · abre hasta las 18:00 · pregunten el precio antes · si no van, más playa en Kata Noi"],
-    ["17:30", "sun", "Promthep Cape", "Gratis · atardecer ~18:10 · lleguen temprano, se llena"],
-    ["18:45", "food", "Cena de mariscos en Rawai", "El mercado de mariscos de Rawai, a ~10 min"],
-    ["20:30", "taxi", "Bolt de vuelta al hotel", "~35–40 min · ~฿350–450 · traslados del día: ~฿1,100–1,500 entre los dos"]], ojo: "<b>Ropa para templos (Wat Chalong y Big Buddha):</b> hombros y rodillas cubiertos, los dos. Fran: polera con mangas (no musculosa) y pantalón o bermuda bajo la rodilla. Romina: polera con mangas o un pareo/chal sobre los hombros, y falda o pantalón bajo la rodilla (nada corto ni transparente). Zapatos fáciles de sacar: dentro de las salas se entra descalzo. Traje de baño y ropa de playa en la mochila para Kata Noi, no puesta. Protector solar, agua y gorro: el Big Buddha no tiene sombra." },
+    ["11:30", "taxi", "A Kata Noi", "Con el mismo chofer · ~25 min"],
+    ["12:00", "beach", "Kata Noi: almuerzo y playa", "Se cambian aquí al traje de baño · hasta las 15:00"],
+    ["15:00", "taxi", "Bolt a Rawai", "~20 min · ~฿200–250"],
+    ["15:20", "car", "Phuket Racing Kart", "Rawai · abre hasta las 18:00 · pregunten el precio antes de pagar"],
+    ["16:30", "taxi", "Bolt a Patong", "~40 min · ~฿300–400"],
+    ["17:15", "glass", "KYMA Beach Bar", "Atardecer en la arena (~18:10) · a pasos de Bangla Road"],
+    ["19:00", "food", "Cena y mercado nocturno de Patong", "Comida callejera barata, a pocas cuadras de KYMA"],
+    ["20:30", "spa", "Opcional: masaje en Lyn's", "Junto a Bangla Road · abre hasta las 04:00"],
+    ["21:30", "taxi", "Bolt de vuelta al hotel", "~30 min · ~฿250–350 · traslados del día: ~฿1,300–1,800 entre los dos"], ojo: "<b>Ropa para templos (Wat Chalong y Big Buddha):</b> hombros y rodillas cubiertos, los dos. Fran: polera con mangas (no musculosa) y pantalón o bermuda bajo la rodilla. Romina: polera con mangas o un pareo/chal sobre los hombros, y falda o pantalón bajo la rodilla (nada corto ni transparente). Zapatos fáciles de sacar: dentro de las salas se entra descalzo. Traje de baño y ropa de playa en la mochila para Kata Noi, no puesta. Para los karts, zapatos que se amarren. Protector solar, agua y gorro: el Big Buddha no tiene sombra." },
   { f: "2026-12-04", c: "phuket", items: [], ojo: "<b>Ropa:</b> en la mañana, Wat Mongkol Nimit con hombros y rodillas cubiertos. Para el Hanuman Luge, zapatos cerrados o sandalias que se amarren (con chalas sueltas pueden no dejarlos subir) y nada largo que cuelgue. Traje de baño en la mochila para Patong." },
   { f: "2026-12-05", c: "krabi", t: "Phuket → Ao Nang", tags: ["feriado"], items: [
     ["12:00", "car", "Auto a Ao Nang", "2 h 30–3 h · más por el feriado", "Auto Phuket → Ao Nang"],
@@ -2435,7 +2435,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261203-011159";
+  const ESTA = "20261203-023903";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
