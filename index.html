@@ -1979,8 +1979,10 @@ const QUIEN = { f: "Fran", r: "Romina", "2": "Los dos" };
 const vivos = o => Object.entries(o).filter(([, x]) => !x.del).map(([id, x]) => ({ id, ...x }));
 // Tipo de cambio: el real de sus cambios de plata si anotaron alguno; si no, el del mercado de hoy; sin internet, el estimado
 // En CAMBIOS también van los conteos de efectivo («Conté mi plata»): uno por persona, el último manda
-const cambiosReales = () => vivos(CAMBIOS).filter(c => c.t !== "conteo");
-const conteoDe = q => vivos(CAMBIOS).filter(c => c.t === "conteo" && c.q === q).sort((a, b) => b.ts - a.ts)[0] || null;
+// Un conteo se reconoce también por su id («k-f», «k-r»): una versión vieja de la app pudo guardarlo sin el campo t
+const esConteo = c => c.t === "conteo" || /^k-/.test(c.id);
+const cambiosReales = () => vivos(CAMBIOS).filter(c => !esConteo(c));
+const conteoDe = q => vivos(CAMBIOS).filter(c => esConteo(c) && c.q === q).sort((a, b) => b.ts - a.ts)[0] || null;
 function tasaReal() {
   const cs = cambiosReales(), a = cs.reduce((t, c) => t + c.aud, 0), b = cs.reduce((t, c) => t + c.thb, 0);
   return a > 0 && b > 0 ? b / a : null;
@@ -2490,7 +2492,7 @@ function clean(kind, r, id) {
       ...(typeof r.n === "string" && r.n ? { n: r.n.slice(0, 80) } : {}), ts: r.ts, ...borrado(r) };
   }
   if (kind === "presu") return CAT[id] && typeof r.a === "number" && r.a >= 0 && r.a < 1e5 ? { a: r.a, ts: r.ts } : null;
-  if (kind === "cambios" && r.t === "conteo") return okFecha(r.f) && typeof r.thb === "number" && r.thb >= 0 && r.thb < 1e8 && typeof r.aud === "number" && r.aud >= 0 && r.aud < 1e6 && OTRO[r.q] ? { t: "conteo", f: r.f, thb: r.thb, aud: r.aud, q: r.q, ts: r.ts } : null;
+  if (kind === "cambios" && (r.t === "conteo" || /^k-/.test(id))) return okFecha(r.f) && typeof r.thb === "number" && r.thb >= 0 && r.thb < 1e8 && typeof r.aud === "number" && r.aud >= 0 && r.aud < 1e6 && OTRO[r.q] ? { t: "conteo", f: r.f, thb: r.thb, aud: r.aud, q: r.q, ts: r.ts } : null;
   if (kind === "cambios") return okFecha(r.f) && okNum(r.aud, 1e6) && okNum(r.thb, 1e8) && (r.q === "f" || r.q === "r") ? { f: r.f, aud: r.aud, thb: r.thb, q: r.q, ts: r.ts, ...borrado(r) } : null;
   if (!CITIES.some(c => c.k === r.k) || typeof r.t !== "string") return null;
   return { k: r.k, t: r.t.slice(0, 80), c: typeof r.c === "number" ? r.c : 0, ts: r.ts, ...(r.del === true ? { del: true } : {}) };
@@ -2754,7 +2756,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261204-013421";
+  const ESTA = "20261204-021626";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
