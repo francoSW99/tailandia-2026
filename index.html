@@ -1148,8 +1148,8 @@ const BOOKINGS = [
   { s: "phuket", i: "bed", t: "Pearl Hotel Phuket", sec: true, w: "Mié 2 → sáb 5 dic · 3 noches", st: "ok", stl: "Pagado",
     kv: [["Reserva", "6071.584.935", true], ["Dirección", "42 Montri Road, Talad Yai, Phuket Town 83000", true], ["Teléfono", "+66 64 026 9242", true], ["Horario", "Entrada 14:00 · salida 12:00–12:30"]],
     note: "Mostrar en el check-in la tarjeta física con que se pagó." },
-  { s: "krabi", i: "car", t: "Auto Phuket → Ao Nang", w: "Sáb 5 dic · 12:00", st: "reserva",
-    kv: [["Con", "IslandTransfer"], ["WhatsApp", "+66 96 097 3236", true], ["Costo", "Sedán ฿2,900 o SUV ฿3,000, en efectivo al conductor"], ["Duración", "2 h 30–3 h"]], note: "El mensaje para reservar ya escrito está arriba, en «Cambios de ciudad → sáb 5». Pidan confirmar la maleta de 30 kg, la recogida en el Pearl y la parada de 30 min en Wat Phra Thong.", url: "https://island-transfer.com/intercity/phuket-to-krabi" },
+  { s: "krabi", i: "car", t: "Auto Phuket → Ao Nang", sec: true, w: "Sáb 5 dic · 12:00", st: "ok", stl: "Reservado",
+    kv: [["Con", "IslandTransfer"], ["WhatsApp", "+66 96 097 3236", true], ["Costo", "Sedán ฿2,900, en efectivo al conductor al llegar"], ["Recoge", "Pearl Hotel · sáb 5 a las 12:00"], ["Duración", "2 h 30–3 h"]], note: "Reservado el vie 4 en island-transfer.com. Si el conductor no aparece a las 12:00, escribir al WhatsApp. Pedirle la parada de 30 min en Wat Phra Thong.", url: "https://island-transfer.com/intercity/phuket-to-krabi" },
   { s: "krabi", i: "bed", t: "Aonang Sea Mountain", sec: true, w: "Sáb 5 → vie 11 dic · 6 noches", st: "pagar", stl: "Por pagar",
     kv: [["Reserva", "6828.286.000", true], ["Dirección", "1419 Moo.2 Ao Nang, Muang, Krabi 81180", true], ["Teléfono", "+66 95 569 3917", true], ["Costo", "฿11,491 · prepago pendiente"]],
     note: "Depósito de ฿500 en efectivo al llegar." },
@@ -2756,7 +2756,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261204-021626";
+  const ESTA = "20261204-041332";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
