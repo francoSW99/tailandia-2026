@@ -563,6 +563,24 @@ details.tras.pasado { opacity: 0.6; }
 .pago-item.tarde .s b { color: var(--warn); }
 .pago-item.done .t { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
 .pago-item.done .s b { color: var(--ok); }
+.gasto { gap: 12px; }
+.gd-hoy { margin: 0; font-weight: 700; }
+.gd-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gd-dos > div { display: grid; gap: 2px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.gd-dos span { font-weight: 700; font-size: 0.9rem; color: var(--muted); }
+.gd-dos b { font-family: var(--f-display); font-size: 1.9rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.gd-dos small { font-size: 0.82rem; color: var(--muted); }
+.gasto .s b { color: var(--ink); }
+.gd-tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.gd-tabla th { text-align: left; font-weight: 400; padding: 7px 0; }
+.gd-tabla td { text-align: right; font-weight: 700; padding: 7px 0 7px 10px; white-space: nowrap; }
+.gd-tabla thead th, .gd-tabla thead td { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.gd-tabla tbody tr { border-top: 1px solid var(--line); }
+.ap-fuentes { display: grid; gap: 8px; }
+.ap-fuentes > div { display: grid; gap: 2px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.ap-k { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.88rem; color: var(--muted); }
+.ap-fuentes b { font-family: var(--f-display); font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ap-s { font-size: 0.86rem; color: var(--muted); }
 .tick.fijo i { background: var(--c); border-color: var(--c); color: var(--bg); }
 .pago-item { flex-wrap: wrap; row-gap: 8px; }
 .pago-item > .pg-links { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; padding-left: 56px; }
@@ -1685,7 +1703,7 @@ function renderHoy() {
       ${sheetCities(d.f).length ? `<button type="button" class="addpan" data-addday="${d.f}" style="--c:${cv(k || d.c)}">${ic("plus", "ic sm")}Agregar panorama a hoy</button>` : ""}
       ${d.ojo ? `<div class="note warn" style="margin-bottom:10px">${ic("alert")}<span>${d.ojo}</span></div>` : ""}
       <div class="group">${nextRow}${trasladosRow()}${listRow}${plataHoyRow()}<button type="button" class="row" data-goday="${d.f}" style="width:100%;text-align:left"><span class="icon-dot" style="--c:${cv(d.c)}">${ic("cal")}</span><span class="grow"><span class="t">Ver el día</span><span class="s">${d.items.length ? "Horarios de vuelos, traslados y hotel" : "Día libre"}</span></span>${ic("right", "ic chev")}</button>${hotelRow}${pendRow}</div>`;
-    todo.innerHTML = (todayIso <= "2026-12-02" ? entradaCard() : "") + apartadaCard();
+    todo.innerHTML = (todayIso <= "2026-12-02" ? entradaCard() : "") + gastoCard() + apartadaCard();
   } else {
     $("#hoy-sub").textContent = "Viaje terminado";
     main.innerHTML = `<div class="count"><span class="big">${ic("check")}</span><span class="t">Bienvenidos a casa</span></div>`;
@@ -1895,8 +1913,37 @@ function pagoRow(x) {
     <span class="g-monto">${aprox}฿${fmt(m)}<small>฿${fmt(m / 2)} c/u</small></span>${links ? `<span class="pg-links">${links}</span>` : ""}</div>`;
 }
 let PAGOS_OPEN = false;
+// Inicio · Cuánto pueden gastar: hoy y por tipo de día, cada uno, con qué entra y qué no
+const dayCity = f => (DAYS.find(d => d.f === f) || {}).c;
+const TIPOS_DIA = [
+  ["Ao Nang", f => !DIA_ESP[f] && dayCity(f) === "krabi"],
+  ["Pattaya y Chiang Mai", f => !DIA_ESP[f] && ["pattaya", "cnx"].includes(dayCity(f))],
+  ["Bangkok", f => !DIA_ESP[f] && dayCity(f) === "bkk"],
+  ["Tomorrowland · dom 13", f => f === "2026-12-13"],
+  ["Tiro y Muay Thai · vie 18", f => f === "2026-12-18"],
+  ["Días de traslado", f => !!DIA_ESP[f] && /traslado/i.test(DIA_ESP[f][1])],
+  ["Vuelta · sáb 26", f => f === "2026-12-26"],
+];
+function gastoCard() {
+  const h = { f: cuantoHoy("f"), r: cuantoHoy("r") }, hoyD = h.f.hoy;
+  const resta = q => Math.max(0, h[q].porDia - h[q].gastadoHoy);
+  const futuros = DAYS.map(d => d.f).filter(f => f > hoyD && f <= DIA_FIN);
+  const r10 = n => fmt(Math.round(n / 10) * 10);
+  const filas = TIPOS_DIA.map(([n, ok]) => { const f = futuros.find(ok); return f ? `<tr><th>${n}</th><td>฿${r10(cuantoHoy("f", f).porDia)}</td><td>฿${r10(cuantoHoy("r", f).porDia)}</td></tr>` : ""; }).join("");
+  const uno = (q, n) => `<div><span>${n}</span><b>฿${fmt(resta(q))}</b><small>${h[q].gastadoHoy ? `gastó ฿${fmt(h[q].gastadoHoy)} de ฿${fmt(h[q].porDia)}` : "le quedan hoy"}</small></div>`;
+  return `<h2>Cuánto pueden gastar</h2>
+    <div class="apartada gasto">
+      <p class="gd-hoy">Hoy, ${dayLabel(hoyD)}${h.f.motivo ? ` · ${h.f.motivo.toLowerCase()}` : ""}</p>
+      <div class="gd-dos">${uno("f", "Fran")}${uno("r", "Romina")}</div>
+      <p class="s">En promedio, hasta el sáb 26: <b>Fran ฿${fmt(h.f.promedio)}</b> y <b>Romina ฿${fmt(h.r.promedio)}</b> por día.</p>
+      ${filas ? `<table class="gd-tabla"><thead><tr><th>Los próximos días, cada uno</th><td>Fran</td><td>Romina</td></tr></thead><tbody>${filas}</tbody></table>` : ""}
+      <p class="s"><b>Es para:</b> comida, taxis en la ciudad, panoramas, masajes, fiesta y compras.<br><b>No incluye:</b> traslados entre ciudades (ya apartados de los AUD 2,000) ni hoteles (AUD 600 de cada uno, con tarjeta).<br>Si un día gastan menos, los siguientes suben solos; si gastan más, bajan.</p>
+    </div>`;
+}
 function apartadaCard() {
   const r = cuentaPagos(), pct = r.total ? r.pagado / r.total : 1;
+  const trasC = (r.estFalta + r.colchon) / 2, hotC = PAGOS.filter(x => x.hotel && !pagoHecho(x)).reduce((s, x) => s + x.m, 0) / 2;
+  const tcTarjeta = (MERCADO && MERCADO.r) || 22.3;
   const hoy = PAGOS.filter(x => !pagoHecho(x) && pagoVence(x) <= todayIso).sort(porVence);
   const prox = hoy.length ? hoy : PAGOS.filter(x => !pagoHecho(x)).sort(porVence).slice(0, 1);
   const suma = l => l.reduce((s, x) => s + pagoMonto(x), 0);
@@ -1907,8 +1954,10 @@ function apartadaCard() {
   const hoteles = PAGOS.filter(x => x.hotel);
   return `<h2>Plata apartada</h2>
     <div class="apartada">
-      <div class="ap-top"><span class="ap-big">฿${fmt(r.noTocar / 2)}</span><span class="ap-lab">cada uno no se toca<small>฿${fmt(r.noTocar)} entre los dos</small></span></div>
-      <p class="s">${r.falta < 1 ? "Todo pagado: traslados y hoteles." : `Falta pagar ฿${fmt(r.falta)} de traslados y hoteles${r.colchon ? `, más ฿${fmt(r.colchon)} de colchón para imprevistos` : ""}.`}</p>
+      <div class="ap-fuentes">
+        <div><span class="ap-k">${ic("cash", "ic sm")}De los AUD 2,000 en efectivo</span><b>฿${fmt(trasC)} c/u</b><span class="ap-s">${trasC < 1 ? "Traslados pagados." : `para los traslados que faltan${r.colchon ? `, con ฿${fmt(r.colchon / 2)} de colchón` : ""}. No se toca.`}</span></div>
+        <div><span class="ap-k">${ic("bed", "ic sm")}Hoteles: AUD 600 aparte, con tarjeta</span><b>฿${fmt(hotC)} c/u</b><span class="ap-s">${hotC < 1 ? "Todo pagado." : `≈ AUD ${fmt(hotC / tcTarjeta)} de los AUD 600 de cada uno (≈ AUD ${fmt(hotC / tcTarjeta * 1.03)} si la tarjeta cobra 3%). No sale del efectivo.`}</span></div>
+      </div>
       <div class="medidor"><div class="m-top"><span class="m-label">Pagado</span><span class="m-val"><b>${Math.floor(pct * 100)} %</b> · ฿${fmt(r.pagado)} de ฿${fmt(r.total)}</span></div>
         <div class="bar" aria-hidden="true"><span style="width:${Math.min(100, pct * 100)}%"></span></div></div>
       <div class="ap-tipos"><span><b>Traslados</b>฿${fmt(r.tras[0])} de ฿${fmt(r.tras[1])}</span><span><b>Hoteles</b>฿${fmt(r.hot[0])} de ฿${fmt(r.hot[1])}</span></div>
@@ -1919,7 +1968,7 @@ function apartadaCard() {
         <h3 class="pg-h">Traslados<span>฿${fmt(r.tras[0])} de ฿${fmt(r.tras[1])} pagado</span></h3>${tramos}
         <h3 class="pg-h">Hoteles<span>฿${fmt(r.hot[0])} de ฿${fmt(r.hot[1])} pagado</span></h3><div class="group">${hoteles.map(pagoRow).join("")}</div>
       </div>
-      <div class="note">${ic("cash")}<span>Al marcar un traslado se abre «Anotar gasto» con el monto puesto: corrijan el monto real y guárdenlo, así queda en Plata. Los hoteles solo se marcan: no salen de sus AUD 2,000.</span></div>
+      <div class="note">${ic("cash")}<span>Al marcar un traslado se abre «Anotar gasto» con el monto puesto: corrijan el monto real y guárdenlo, así queda en Plata. Los hoteles solo se marcan: se pagan con los AUD 600 de cada uno (tarjeta), no con los AUD 2,000. Al pagar con tarjeta, elijan cobrar en baht.</span></div>
     </details>`;
 }
 // Marcar o desmarcar un pago (también desde «Cambios de ciudad»). Al desmarcar, se borra lo que se anotó en Plata desde aquí.
@@ -2957,7 +3006,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261205-021409";
+  const ESTA = "20261205-031209";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
