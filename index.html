@@ -2215,17 +2215,32 @@ const DIA_ESP = {
   "2026-12-18": [4000, "Día del tiro y el Muay Thai"], // tiro desde ฿1,800 + Muay Thai ~฿1,000–2,500
 };
 const pesoDia = f => DIA_ESP[f] ? DIA_ESP[f][0] : DIA_TIPO[(DAYS.find(d => d.f === f) || {}).c] || 1300;
-// Monto de un día para cada uno: lo que le queda de sus categorías del día a día (lo suyo y su mitad de lo compartido),
-// repartido en los días que faltan según lo que pide cada uno. Se calcula con lo gastado antes de hoy, así no baja mientras gasta hoy.
+// Lo apartado de los AUD 2,000 para los traslados que faltan pagar (estimado de «Plata apartada» + su colchón), la mitad para cada uno.
+// Al pagar un traslado sale de aquí y entra como gasto con su monto real.
+const apartadoTraslados = () => { const r = cuentaPagos(); return (r.estFalta + r.colchon) / 2; };
+// Plata que salió de la billetera sin anotar: en el último conteo había menos efectivo del que daban las cuentas.
+// Si había más (algo se pagó con tarjeta y no se marcó), no suma nada.
+function sinAnotar(q) {
+  const k = conteoDe(q); if (!k) return 0;
+  const antes = x => (x.ts || 0) <= k.ts;
+  const cambiado = cambiosReales().filter(c => c.q === q && antes(c)).reduce((s, c) => s + c.thb, 0);
+  const salio = reales().filter(g => g.mon !== "aud" && !g.tj && antes(g)).reduce((s, g) => s + g.m * bolsillo(g, q), 0)
+    + pagos().filter(x => x.mon !== "aud" && antes(x)).reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
+  return Math.max(0, cambiado - salio - k.thb);
+}
+// Monto de un día para cada uno: lo que de verdad le queda de sus AUD 2,000 (menos todo lo gastado, lo que salió sin anotar
+// y lo apartado para traslados), repartido en los días que faltan según lo que pide cada uno. Los hoteles van aparte (tarjeta).
+// El día a día cuenta lo gastado antes de hoy, así el monto no baja mientras gasta hoy; los traslados cuentan siempre.
 function cuantoHoy(q, dia) {
   const hoy = todayIso < DIA_INI ? DIA_INI : todayIso > DIA_FIN ? DIA_FIN : todayIso, f = dia || hoy;
-  const flex = CATS.filter(c => !c.fijo).map(c => c.k), gs = reales().filter(g => flex.includes(g.c));
-  const presu = flex.reduce((t, k) => t + presuDe(k) * tasa(), 0);
+  const flex = CATS.filter(c => !c.fijo).map(c => c.k), todos = reales(), gs = todos.filter(g => flex.includes(g.c));
   const antes = gs.filter(g => g.f < hoy).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
+  const fijos = todos.filter(g => !flex.includes(g.c)).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
+  const libre = 2000 * tasa() - antes - fijos - sinAnotar(q) - apartadoTraslados();
   const hoyG = gs.filter(g => g.f === f).reduce((t, g) => t + enThb(g) * parte(g, q), 0);
   const pesos = DAYS.filter(d => d.f >= hoy && d.f <= DIA_FIN).reduce((t, d) => t + pesoDia(d.f), 0);
   const dias = DAYS.filter(d => d.f >= hoy && d.f <= DIA_FIN).length;
-  return { hoy: f, porDia: Math.max(0, (presu - antes) * pesoDia(f) / pesos), gastadoHoy: hoyG, motivo: DIA_ESP[f] && DIA_ESP[f][1], promedio: Math.max(0, (presu - antes) / dias) };
+  return { hoy: f, porDia: Math.max(0, libre * pesoDia(f) / pesos), gastadoHoy: hoyG, motivo: DIA_ESP[f] && DIA_ESP[f][1], promedio: Math.max(0, libre / dias), libre };
 }
 function gastadoEn(pid) {
   const t = reales().filter(g => g.p === pid).reduce((s, g) => s + enThb(g), 0);
@@ -2257,7 +2272,7 @@ function renderGastos() {
   const pg = pagos();
   const datos = q => {
     const h = cuantoHoy(q);
-    const consumo = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0), gastadoAud = consumo / t;
+    const sinA = sinAnotar(q), consumo = gs.reduce((s, g) => s + enThb(g) * parte(g, q), 0) + sinA, gastadoAud = consumo / t;
     // Efectivo: si contó su plata, parte de ese conteo y suma o resta solo lo anotado después
     const k = conteoDe(q), desde = x => !k || (x.ts || 0) > k.ts;
     const cambiado = cambios.filter(c => c.q === q).reduce((s, c) => s + c.thb, 0);
@@ -2266,8 +2281,8 @@ function renderGastos() {
       + pg.filter(x => x.mon !== "aud" && desde(x)).reduce((s, x) => s + (x.q === q ? x.m : -x.m), 0);
     const base = k ? k.thb : 0, audSin = k ? Math.max(0, k.aud - cambiadoDesde.reduce((s, c) => s + c.aud, 0)) : null;
     // De lo que le queda, lo apartado para los traslados entre ciudades no es para el día a día
-    const traslados = Math.max(0, presuDe("traslados") - gs.filter(g => g.c === "traslados").reduce((s, g) => s + enThb(g) * parte(g, q), 0) / t);
-    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, traslados, cambiado: cambiado || base, efectivo: base + cambiadoDesde.reduce((s, c) => s + c.thb, 0) - salio, k, audSin };
+    const traslados = apartadoTraslados() / t;
+    return { h, rHoy: h.porDia ? h.gastadoHoy / h.porDia : 0, gastadoAud, queda: 2000 - gastadoAud, traslados, sinA, cambiado: cambiado || base, efectivo: base + cambiadoDesde.reduce((s, c) => s + c.thb, 0) - salio, k, audSin };
   };
   const D = { f: datos("f"), r: datos("r") };
   const medidor = (label, val, de, r, pie) => `<div class="medidor ${nivel(r)}"><div class="m-top"><span class="m-label">${label}</span><span class="m-val"><b>${val}</b> <span>de ${de}</span></span></div>
@@ -2320,7 +2335,7 @@ function renderGastos() {
       <div class="w-head"><h2>Billetera de ${QUIEN[yo]}</h2><span class="w-acc"><button type="button" class="enlace" data-conteo>Conté mi plata</button><button type="button" class="enlace" data-ir-cambio>Cambié plata</button></span></div>
       ${efectivo(yo, x)}${conteoForm(yo)}
       ${medidor(enViaje ? `Hoy, ${dayLabel(x.h.hoy)}` : "Para gastar por día", `฿${fmt(enViaje ? x.h.gastadoHoy : x.h.porDia)}`, enViaje ? `฿${fmt(x.h.porDia)}` : "su presupuesto", enViaje ? x.rHoy : 0, hoyPie(x))}
-      ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>${x.traslados >= 1 ? ` (AUD ${fmt(x.traslados)} son de traslados)` : ""}${enViaje ? ` · para el día a día, <b>฿${fmt(x.h.promedio)}</b> por día en promedio` : ""}`)}
+      ${medidor("Todo el viaje", `AUD ${fmt(x.gastadoAud)}`, "AUD 2,000", x.gastadoAud / 2000, x.queda < 0 ? `se pasó por AUD ${fmt(-x.queda)}` : `le quedan <b>AUD ${fmt(x.queda)}</b>${x.traslados >= 1 ? ` (AUD ${fmt(x.traslados)} apartados para traslados)` : ""}${x.sinA >= 1 ? ` · lo gastado incluye ฿${fmt(x.sinA)} que salieron sin anotar, según su conteo` : ""}${enViaje ? ` · para el día a día, <b>฿${fmt(x.h.promedio)}</b> por día en promedio` : ""}`)}
       ${semana(yo)}
       <div class="w-deuda">${deudaBox(yo)}</div>
     </div>
@@ -2369,7 +2384,7 @@ function renderGastos() {
       <span class="bar" aria-hidden="true"><span style="width:${Math.min(100, rr * 100)}%"></span></span>
       <span class="s">฿${fmt(g)} de ฿${fmt(p)}${rr > 1 ? ` · <b class="b-bad">se pasó ฿${fmt(g - p)}</b>` : ` · quedan ฿${fmt(p - g)}`}</span></span>${ic("down", "ic chev")}</summary>
       <div class="more"><label class="presu">Presupuesto de cada uno (AUD)<span><input type="text" inputmode="decimal" value="${presuDe(c.k)}" data-presu="${c.k}" aria-label="Presupuesto de ${c.n} por persona en AUD"><button type="button" class="g-save sm" data-presu-ok="${c.k}">Guardar</button></span></label>
-      <p class="s">Plan inicial: AUD ${c.a} · ${c.s}. Si el costo real es otro, cámbienlo: el monto por día se ajusta solo.</p></div></details>`;
+      <p class="s">Plan inicial: AUD ${c.a} · ${c.s}. Sirve para ver en qué se va la plata: el monto por día sale de lo que queda de los AUD 2,000.</p></div></details>`;
   }).join("");
   $("#plata-cats").innerHTML = `<details class="plegable"${CATS_OPEN ? " open" : ""} data-plegable="cats"><summary><span class="pl-t">Presupuesto por categoría</span><span class="pl-s">${yo ? `de ${QUIEN[yo]}` : "de los dos"}</span>${ic("down", "ic chev")}</summary>
     <div class="group">${filas}</div>${Math.round(suma) !== 2000 ? `<div class="note warn">${ic("alert")}<span>Los presupuestos suman AUD ${fmt(suma)} por persona: ${suma > 2000 ? `${fmt(suma - 2000)} más` : `${fmt(2000 - suma)} menos`} que los AUD 2,000 que llevan.</span></div>` : ""}</details>`;
@@ -2942,7 +2957,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261205-015305";
+  const ESTA = "20261205-021409";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
