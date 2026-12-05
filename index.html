@@ -1201,7 +1201,7 @@ const BOOKINGS = [
   { s: "krabi", i: "car", t: "Auto Phuket → Ao Nang", sec: true, w: "Sáb 5 dic · 12:00", st: "ok", stl: "Reservado",
     kv: [["Con", "IslandTransfer"], ["WhatsApp", "+66 96 097 3236", true], ["Costo", "Sedán ฿2,900, en efectivo al conductor al llegar"], ["Recoge", "Pearl Hotel · sáb 5 a las 12:00"], ["Duración", "2 h 30–3 h"]], note: "Reservado el vie 4 en island-transfer.com. Si el conductor no aparece a las 12:00, escribir al WhatsApp. Pedirle la parada de 30 min en Wat Phra Thong.", url: "https://island-transfer.com/intercity/phuket-to-krabi" },
   { s: "krabi", i: "bed", t: "Aonang Sea Mountain", sec: true, w: "Sáb 5 → vie 11 dic · 6 noches", st: "pagar", stl: "Por pagar",
-    kv: [["Reserva", "6828.286.000", true], ["Dirección", "1419 Moo.2 Ao Nang, Muang, Krabi 81180", true], ["Teléfono", "+66 95 569 3917", true], ["Costo", "฿11,491 · prepago con tarjeta"]],
+    kv: [["Reserva", "6828.286.000", true], ["Dirección", "1419 Moo.2 Ao Nang, Muang, Krabi 81180", true], ["Teléfono", "+66 95 569 3917", true], ["Costo", "฿11,491 en el check-out (vie 11) · depósito de ฿500 pagado el sáb 5, vuelve al salir"]],
     note: "Depósito de ฿500 en efectivo al llegar." },
   { s: "pattaya", i: "plane", t: "Krabi → Don Mueang", w: "Vie 11 dic · 12:10 → 13:35", st: "compra",
     kv: [["Vuelo", "Thai Lion Air"], ["Costo", "El 5 dic: ฿3,240 c/u + ~฿1,000 maleta 30 kg"]], note: "Paso a paso arriba, en «Cambios de ciudad → vie 11». Otras el 5 dic: Nok Air 15:00 → 16:25 (฿2,853 c/u) o AirAsia 13:35 (฿3,623 c/u). Agregar la maleta al comprar: en el mostrador cobran ~฿350 por kilo.", url: "https://www.lionairthai.com/en/" },
@@ -1864,7 +1864,7 @@ const PAGOS = [
   { id: "pg-taxi26", tr: "tr26", f: "2026-12-26", t: "Taxi a Suvarnabhumi", s: "app o efectivo · 28 km", m: 500, l: [
     { t: "Ruta", u: RUTA(GPS.zenniq, "Suvarnabhumi Airport"), i: "pin", c: 1 }] },
   { id: "pg-pearl", hotel: true, f: "2026-12-02", t: "Pearl Hotel Phuket", s: "con tarjeta", m: 4950, fijo: true, l: [{ t: "Reserva", b: "Pearl Hotel Phuket" }] },
-  { id: "pg-aonang", hotel: true, f: "2026-12-05", t: "Aonang Sea Mountain", s: "con tarjeta, en el check-in si aún no la cobraron", m: 11491.2, l: [
+  { id: "pg-aonang", hotel: true, f: "2026-12-11", t: "Aonang Sea Mountain", s: "en el check-out, con tarjeta · los ฿500 que dejaron son el depósito: se devuelven o se descuentan", m: 11491.2, l: [
     { t: "Booking", u: BOOKING, c: 1 }, { t: "Llamar", u: "tel:+66955693917", i: "phone", c: 1 }, { t: "Reserva", b: "Aonang Sea Mountain" }] },
   { id: "pg-palette", hotel: true, f: "2026-12-11", t: "Palette La route", s: "en el hotel · cancela gratis hasta el mié 9", m: 3964.32, l: [
     { t: "Booking", u: BOOKING, c: 1 }, { t: "Llamar", u: "tel:+6624304464", i: "phone", c: 1 }, { t: "Reserva", b: "Palette La route" }] },
@@ -3006,7 +3006,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261205-031209";
+  const ESTA = "20261205-091716";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
