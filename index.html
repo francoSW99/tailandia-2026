@@ -1767,16 +1767,16 @@ const TRASLADOS = [
     ojo: "Si no queda el de las 12:10: Nok Air 15:00 → 16:25 (฿2,853 c/u, el más barato; llegan a Pattaya ~19:00) o AirAsia 13:35 → 15:00 (฿3,623 c/u). Con otro horario, avísenle la hora al conductor.",
     alt: [["Nok Air", "https://www.nokair.com/"], ["AirAsia", "https://www.airasia.com/flights/from-krabi-kbv-to-bangkok-dmk/"]],
     ahorro: [
-      { t: "Bus directo de Krabi a Bangkok (sin cambiar de bus)", c: "~฿2,800 los dos", d: "Grab del hotel al terminal de buses de Krabi (18 km, ~30 min, ~฿350–500). Bus Lignite 16:00 → Mo Chit 05:30 del sáb 12 ($28 c/u, asientos reclinables, baño y parada a comer; sin cancelación). La maleta va abajo hasta Bangkok. En Mo Chit, van a Pattaya desde la terminal de vans del mismo complejo (desde ~06:00, ~$4 c/u) o Grab a Ekkamai y bus cada hora ($5 c/u). Llegan ~09:00–10:00.",
-        links: [["Bus Lignite · 12Go", "https://12go.asia/en/travel/krabi/bangkok?date=2026-12-11&people=2"], ["Bangkok → Pattaya sáb 12", "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-12&people=2"], ["Terminal de Krabi", MAPA("Krabi Bus Terminal")]] },
-      { t: "Van + bus, con cambio en Surat Thani", c: "~฿2,100–2,500 los dos", d: "Lo que venden las agencias de Ao Nang (~฿900 c/u) y 12Go (desde $22 c/u): van 15:00–16:00 desde Ao Nang, cambio a un bus VIP en Surat Thani (hay que bajar la maleta) → Khao San o Mo Chit 05:00–06:00. Después, otro bus o van a Pattaya.",
-        links: [["Van + bus · 12Go", "https://12go.asia/en/travel/ao-nang/bangkok?date=2026-12-11&people=2"], ["Bangkok → Pattaya sáb 12", "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-12&people=2"]] },
-      { t: "Van + tren de noche (3ª clase)", c: "~฿1,700–1,900 los dos", d: "Van 18:00 con recogida → estación de Surat Thani 20:30 ($11 c/u). Tren de las 20:55 o 22:50 → Bangkok 07:30–09:05, asiento con ventilador ($7–10 c/u; las literas ya no aparecen). Van a Pattaya desde Mo Chit ($4 c/u). Lo más barato y lo más incómodo con la maleta.",
-        links: [["Van · 12Go", "https://12go.asia/en/travel/ao-nang/surat-thani?date=2026-12-11&people=2"], ["Tren · 12Go", "https://12go.asia/en/travel/surat-thani/bangkok?date=2026-12-11&people=2"]] },
-      { t: "Vuelo de noche + auto", c: "~฿7,250 los dos", d: "Thai AirAsia 19:45 → 21:10 (฿2,223 c/u el 6 dic) + maleta + bus al aeropuerto (~฿150 c/u) + auto a Naklua (~฿1,500). Llegan ~23:30.",
-        links: [["AirAsia", "https://www.airasia.com/flights/from-krabi-kbv-to-bangkok-dmk/"], ["Precio de hoy", GF("KBV", "DMK", "2026-12-11")]] },
-      { t: "Vuelo de la tarde + bus desde Don Mueang", c: "~฿7,550 los dos", d: "Nok Air 15:00 → 16:25 (฿2,853 c/u el 6 dic) + maleta. Bus Transport Co 17:30 desde Don Mueang → Pattaya 20:55 (~฿170 c/u). Llegan ~21:15.",
-        links: [["Nok Air", "https://www.nokair.com/"], ["Bus Don Mueang → Pattaya", "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-11&people=2"]] }], },
+      { t: "1 · Bus directo Lignite", c: "~฿2,750 los dos", d: "Grab al terminal de buses de Krabi (30 min) → bus 16:00 → Mo Chit 05:30 → van 06:00 → North Pattaya 08:20. <b>1 cambio</b> (en Bangkok). Sin cancelación.",
+        links: [["Bus · 12Go", "https://12go.asia/en/travel/krabi/bangkok?date=2026-12-11&people=2"], ["Van a Pattaya · 12Go", "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-12&people=2"], ["Terminal de Krabi", MAPA("Krabi Bus Terminal")]] },
+      { t: "2 · Van + bus (12Go $22 c/u o agencia ฿900)", c: "~฿2,150–2,450 los dos", d: "Van 15:30 desde el McDonald's de Ao Nang → bus en Surat Thani → Khao San 06:00 → Grab a Ekkamai → bus 07:00 → North Pattaya 09:30. <b>2 cambios</b> (Surat Thani y Bangkok).",
+        links: [["Van + bus · 12Go", "https://12go.asia/en/travel/ao-nang/bangkok?date=2026-12-11&people=2"], ["Bus a Pattaya · 12Go", "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-12&people=2"]] },
+      { t: "3 · Van + tren de noche", c: "~฿2,200 los dos", d: "La van los recoge en el hotel 18:00 → estación de Surat Thani 20:30 → tren 22:50, 3ª clase, asiento con ventilador y sin cama → Bangkok 09:05 → Grab a Mo Chit → van → Pattaya ~13:00. <b>2 cambios</b>. En 12Go ya no hay trenes sueltos para el vie 11: solo este combo («Van+Train 18:00»).",
+        links: [["Van + tren · 12Go", "https://12go.asia/en/travel/krabi/bangkok?date=2026-12-11&people=2"], ["Tren oficial (D-Ticket)", "https://dticket.railway.co.th/"]] },
+      { t: "4 · Bus de día + taxi", c: "~฿4,600 los dos", d: "Van con recogida 08:00 → bus → Mo Chit 21:00 → taxi a Pattaya (~฿1,600). <b>2 cambios</b>. Llegan el mismo vie 11 ~23:30.",
+        links: [["Van + bus · 12Go", "https://12go.asia/en/travel/ao-nang/bangkok?date=2026-12-11&people=2"]] },
+      { t: "5 · Bus directo VIP 24 (más cómodo)", c: "~฿4,550 los dos", d: "Grab al terminal → bus Andaman Sea 17:00, asientos anchos → terminal Sur 06:00 → Grab a Ekkamai → bus → Pattaya ~10:30. <b>1 cambio</b>.",
+        links: [["Bus · 12Go", "https://12go.asia/en/travel/krabi/bangkok?date=2026-12-11&people=2"]] }], },
   { id: "tr14", hoteles: [["Check-out", "Palette La route", "hasta 12:00", "salen 11:30"], ["Check-in", "Lanna Thaphae", "desde 14:00", "llegan ~18:15"]], f: "2026-12-14", de: "Pattaya", a: "Chiang Mai", c: "cnx", i: "plane", como: "Bus a Suvarnabhumi + vuelo · ~7 h",
     costo: "~฿6,000 los dos (~฿3,000 c/u): vuelo ฿2,218 c/u + maleta ~฿1,000 + bus ฿139 c/u + Bolt, Grab y maleta en el bus ~฿300",
     pasos: [
@@ -1831,7 +1831,7 @@ function renderTraslados() {
           <p class="tr-costo">${ic("cash", "ic sm")}<span>${t.costo}</span></p>
           ${n ? `<h3 class="tr-h">Qué comprar</h3><ol class="tr-pasos">${t.pasos.map((p, k) => `<li class="${pasoHecho(p.id) ? "hecho" : ""}"><button type="button" class="tick" data-paso="${p.id}" aria-pressed="${pasoHecho(p.id)}" aria-label="Listo: ${esc(p.t)}"><i>${ic("check", "ic sm")}</i></button>
             <div class="tr-paso"><b>${k + 1}. ${p.t}</b><p>${p.d}</p>${p.links.length ? `<div class="tr-links">${p.links.map(enlace).join("")}</div>` : ""}</div></li>`).join("")}</ol>` : ""}
-          ${t.ahorro ? `<h3 class="tr-h">Para ahorrar: otras formas de ir</h3><ul class="tr-ahorro">${t.ahorro.map(o => `<li><p class="ah-t"><b>${o.t}</b><span>${o.c}</span></p><p>${o.d}</p><div class="tr-links">${o.links.map(enlace).join("")}</div></li>`).join("")}</ul><p class="s">Precios de 12Go y Google Flights del dom 6 dic. Si van en bus de noche llegan el sáb 12: avisen al Palette por Booking que llegan ese día, para que no cancelen la reserva por no presentarse.</p>` : ""}
+          ${t.ahorro ? `<h3 class="tr-h">Para ahorrar: otras formas de ir</h3><ul class="tr-ahorro">${t.ahorro.map(o => `<li><p class="ah-t"><b>${o.t}</b><span>${o.c}</span></p><p>${o.d}</p><div class="tr-links">${o.links.map(enlace).join("")}</div></li>`).join("")}</ul><p class="s">Precios de 12Go del mié 9 dic (USD a ~฿34). En avión, ~฿7,250–9,580. Si van de noche llegan el sáb 12: avisen al Palette por Booking que llegan ese día, para que no cancelen la reserva por no presentarse.</p>` : ""}
           <h3 class="tr-h">Hoteles</h3><ul class="tr-hot">${t.hoteles.map(([q, h, hora, plan]) => `<li>${ic("check", "ic sm")}<span><b>${q} ${h}:</b> ${hora} · ${plan}</span></li>`).join("")}</ul>
           <h3 class="tr-h">El día del viaje</h3>${timeline({ c: t.c, items: t.dia })}
           <dl class="kv">${t.datos.map(([k, v]) => `<div><dt>${k}</dt><dd><span>${v}</span>${copyBtn(v, k.toLowerCase())}</dd></div>`).join("")}</dl>
@@ -3032,7 +3032,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261209-131458";
+  const ESTA = "20261209-133353";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
