@@ -1160,20 +1160,20 @@ const DAYS = [
     ["", "bag", "Llevar", "Pulsera o la entrada, pasaporte, cargador y tapones"],
     ["00:00", "taxi", "Vuelta", "Zona «Official Taxi» de la West Entrance · compartir auto"]],
     ojo: "Adentro se paga solo con la pulsera. No se puede entrar comida, bebida, vapes ni drones." },
-  { f: "2026-12-14", c: "bkk", duerme: "Primer hotel de Bangkok", t: "Pattaya → Bangkok", p: "pattaya", items: [
+  { f: "2026-12-14", c: "bkk", duerme: "Cubic Pratunam", t: "Pattaya → Bangkok", p: "pattaya", items: [
     ["12:00", "bed", "Entregan la pieza", "Dejan la maleta en recepción y almuerzan", "Palette La route"],
     ["15:30", "taxi", "Bolt al terminal de buses de Sukhumvit", "~15 min"],
     ["16:00", "bus", "Bus a Don Mueang", "Llega 19:25", "Bus Pattaya → Don Mueang"],
-    ["19:30", "taxi", "Grab al hotel", ""],
-    ["", "bed", "Llegan al hotel", "", "Primer hotel de Bangkok"]],
+    ["19:30", "taxi", "Grab al hotel", "Pratunam"],
+    ["", "bed", "Llegan al Cubic Pratunam", "Desayuno incluido", "Cubic Pratunam"]],
     ojo: "Cambio de plan del dom 13: no van a Chiang Mai. Se quedan en Bangkok hasta el vie 18 y ahí se cambian al Zenniq." },
-  { f: "2026-12-15", c: "bkk", duerme: "Primer hotel de Bangkok", items: [] },
-  { f: "2026-12-16", c: "bkk", duerme: "Primer hotel de Bangkok", items: [], ojo: "Cremación real: puede haber cierres en Rattanakosin (Gran Palacio) y alcohol restringido." },
-  { f: "2026-12-17", c: "bkk", duerme: "Primer hotel de Bangkok", tags: ["wanphra"], items: [] },
+  { f: "2026-12-15", c: "bkk", duerme: "Cubic Pratunam", items: [] },
+  { f: "2026-12-16", c: "bkk", duerme: "Cubic Pratunam", items: [], ojo: "Cremación real: puede haber cierres en Rattanakosin (Gran Palacio) y alcohol restringido." },
+  { f: "2026-12-17", c: "bkk", duerme: "Cubic Pratunam", tags: ["wanphra"], items: [] },
   { f: "2026-12-18", c: "bkk", t: "Cambio al Zenniq, tiro y Muay Thai", items: [
-    ["12:00", "bed", "Entregan la pieza", "Antes de las 12:00 · con todas las maletas", "Primer hotel de Bangkok"],
-    ["12:30", "taxi", "Grab al Zenniq", "Dejan las maletas en recepción · les pasan la llave desde las 14:00", "Zenniq"],
-    ["15:15", "taxi", "Grab al tiro", "~40 min desde Thonburi"],
+    ["12:00", "bed", "Entregan la pieza", "Cubic Pratunam · antes de las 12:00 · con todas las maletas", "Cubic Pratunam"],
+    ["12:30", "taxi", "Grab al Zenniq", "~30–45 min desde Pratunam · dejan las maletas en recepción · la llave, desde las 14:00", "Zenniq"],
+    ["15:15", "taxi", "Grab al tiro", "~40 min desde el Zenniq"],
     ["16:00", "target", "Bangkok Shooting Range", "Con el amigo · el último turno es a las 16:30 · cierra 17:00", "Bangkok Shooting Range"],
     ["17:00", "taxi", "Grab al Zenniq", "~45–60 min · reciben la llave y se cambian"],
     ["19:00", "music", "Muay Thai en Rajadamnern", "Las puertas abren 18:00 · 7 peleas a 3 rounds · ~20–25 min del hotel", "Muay Thai en Rajadamnern"]],
@@ -1206,6 +1206,7 @@ const STAGES = [
 ];
 
 // Reservas: etapa, ícono, nombre, cuándo, estado (ok | compra | reserva | elegir | pagar), datos [nombre, valor, copiar]
+const MAPA_CUBIC = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Road, Ratchathewi, Bangkok 10400");
 const BOOKINGS = [
   { s: "ida", i: "plane", t: "Brisbane → Perth", sec: true, w: "Mar 1 dic · 19:00 → 22:20", st: "ok",
     kv: [["Vuelo", "Jetstar JQ964"], ["Maletas", "Fran 30 kg · Romina solo mano"]] },
@@ -1232,8 +1233,9 @@ const BOOKINGS = [
     kv: [["Pase", "Day pass del domingo"]], note: "Falta guardar la entrada de Romina." },
   { s: "bkk", i: "bus", t: "Bus Pattaya → Don Mueang", w: "Lun 14 dic · 16:00 → 19:25", st: "ok", stl: "Comprado",
     kv: [["Reserva 12Go", "35383283", true], ["Con", "Transport Co (Bus Express)"], ["Costo", "฿374 los dos, pagado"]] },
-  { s: "bkk", i: "bed", t: "Primer hotel de Bangkok", w: "Lun 14 → vie 18 dic · 4 noches", st: "ok",
-    kv: [["Salida", "Vie 18 antes de las 12:00 · de ahí al Zenniq"]], note: "Faltan el nombre y el precio: díganselos a Claude." },
+  { s: "bkk", i: "bed", t: "Cubic Pratunam", w: "Lun 14 → vie 18 dic · 4 noches", st: "ok", stl: "Pagado",
+    kv: [["Dirección", "21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Road, Ratchathewi, Bangkok 10400", true], ["Pieza", "Superior Double · desayuno incluido"], ["Horario", "Entrada 14:00–23:30 · salida 11:00–12:00"], ["Costo", "AUD 236.74 (฿5,117), pagado en Booking · no reembolsable"]],
+    note: "Se pagó con los ~AUD 190 que devolvió el Lanna; el resto (~AUD 47) lo pusieron entre los dos.", url: MAPA_CUBIC },
   { s: "bkk", i: "bed", t: "Lanna Thaphae Hotel", w: "Chiang Mai · cancelado el 13 dic", st: "ok",
     kv: [["Reserva", "6530606112", true], ["Cobraron", "La primera noche, ~AUD 63 (~฿1,440)"], ["Devuelven", "~AUD 190 a la tarjeta"]], note: "Si la devolución no llega a la tarjeta en ~10 días, reclamen en la app de Booking." },
   { s: "bkk", i: "bus", t: "Bus Mo Chit → Chiang Mai", w: "Lun 14 dic · 20:45 · no lo usaron", st: "ok",
@@ -1782,7 +1784,7 @@ const TRASLADOS = [
       ["23:30", "bed", "Check-in en Palette La route", "Avisado por Booking · se paga ฿3,964 con tarjeta"]],
     datos: [["Recogida", "Aonang Sea Mountain Hotel, 1419 Moo 2, Ao Nang"], ["Llegan a", "Mo Chit bus terminal (Bangkok Bus Terminal Chatuchak), Kamphaeng Phet 2 Rd"], ["Duermen en", "Palette La route Residence, 290 Moo 2 Naklua, Pattaya North 20150"], ["WhatsApp Mike Pattaya Taxi", "+66 98 334 6549"]],
     ojo: "Si se pierden o algo cambia: llamen a Krabi Vijit Tour (+66 94 708 9688) o escriban a 12Go desde su app con el código AAWJ1958. Muestren a cualquier funcionario el destino en tailandés: หมอชิต 2 (Mo Chit 2). Lleven agua, comida, power bank y ~฿2,000 en efectivo." },
-  { id: "tr14", hoteles: [["Salida del", "Palette La route", "hasta las 12:00", "dejan la maleta en recepción"], ["Llegada al", "Primer hotel de Bangkok", "lun 14", "llegan ~20:30"]], f: "2026-12-14", de: "Pattaya", a: "Bangkok", c: "bkk", i: "bus", como: "Bus a Don Mueang + Grab al hotel · ~5 h",
+  { id: "tr14", hoteles: [["Salida del", "Palette La route", "hasta las 12:00", "dejan la maleta en recepción"], ["Llegada al", "Cubic Pratunam", "lun 14", "llegan ~20:30"]], f: "2026-12-14", de: "Pattaya", a: "Bangkok", c: "bkk", i: "bus", como: "Bus a Don Mueang + Grab al hotel · ~5 h",
     costo: "Bus ฿374 los dos (pagado) + Bolt y Grab",
     pasos: [
       { id: "tr14-bus", t: "Comprar el bus de las 16:00 a Don Mueang", d: "Comprado en 12Go: Transport Co 16:00 → 19:25, 2 pasajeros, ฿374 (reserva 35383283).",
@@ -1791,14 +1793,14 @@ const TRASLADOS = [
       ["15:30", "taxi", "Bolt al terminal de buses de Sukhumvit", "~15 min", null, [["Mapa del terminal", MAPA(GPS.busPty), "pin"]]],
       ["16:00", "bus", "Bus a Don Mueang", "Transport Co · llega 19:25"],
       ["19:30", "taxi", "Grab al hotel", ""],
-      ["~20:30", "bed", "Llegan al hotel", "Primer hotel de Bangkok"]],
-    datos: [["Hotel de Pattaya", "Palette La route Residence, 290 Moo 2 Naklua, Banglamung, Pattaya North 20150"], ["Terminal de buses", "Pattaya Bus Terminal, Sukhumvit Road, Na Kluea, Bang Lamung, Chon Buri 20150"]],
+      ["~20:30", "bed", "Llegan al Cubic Pratunam", "Pratunam · desayuno incluido"]],
+    datos: [["Hotel de Pattaya", "Palette La route Residence, 290 Moo 2 Naklua, Banglamung, Pattaya North 20150"], ["Terminal de buses", "Pattaya Bus Terminal, Sukhumvit Road, Na Kluea, Bang Lamung, Chon Buri 20150"], ["Hotel de Bangkok", "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Road, Ratchathewi, Bangkok 10400"]],
     ojo: "Ya no van a Chiang Mai (decidido el dom 13). El bus Mo Chit → Chiang Mai de las 20:45 (฿1,928) se perdió." },
-  { id: "tr18", hoteles: [["Salida del", "Primer hotel de Bangkok", "antes de 12:00", "salen 12:00"], ["Llegada al", "Zenniq", "desde 14:00", "dejan las maletas a las ~13:00; llave después del tiro"]], f: "2026-12-18", de: "Primer hotel de Bangkok", a: "Zenniq", c: "bkk", i: "taxi", como: "Grab entre hoteles, después el tiro",
+  { id: "tr18", hoteles: [["Salida del", "Cubic Pratunam", "antes de 12:00", "salida 11:00–12:00"], ["Llegada al", "Zenniq", "desde 14:00", "dejan las maletas a las ~13:00; llave después del tiro"]], f: "2026-12-18", de: "Cubic Pratunam", a: "Zenniq", c: "bkk", i: "taxi", como: "Grab entre hoteles, después el tiro",
     costo: "Grab y taxis ~฿700 los dos",
     pasos: [],
     dia: [["12:00", "bed", "Entregan la pieza", "Con todas las maletas"],
-      ["12:30", "taxi", "Grab al Zenniq", "Dejan las maletas en recepción", null, [["Ruta al Zenniq", MAPA(GPS.zenniq), "pin"]]],
+      ["12:30", "taxi", "Grab al Zenniq", "Dejan las maletas en recepción", null, [["Ruta al Zenniq", RUTA("Cubic Pratunam, " + "21/1 Soi Somprasong 2, Phetchaburi Road, Bangkok", GPS.zenniq), "pin"]]],
       ["15:15", "taxi", "Grab al tiro", "~40 min", null, [["Ruta al tiro", RUTA(GPS.zenniq, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Bangkok"), "pin"]]],
       ["16:00", "target", "Bangkok Shooting Range", "Después, Muay Thai: el detalle está en Días"]],
     datos: [["Va a", "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Thonburi"], ["Para el taxi", "25/2 สมเด็จพระเจ้าตากสิน ซอย6 บางยี่เรือ ธนบุรี กรุงเทพ"], ["Tiro", "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai"]],
@@ -1880,8 +1882,7 @@ const PAGOS = [
   { id: "pg-palette", hotel: true, f: "2026-12-11", t: "Palette La route", s: "en el hotel · cancela gratis hasta el mié 9", m: 3964.32, l: [
     { t: "Booking", u: BOOKING, c: 1 }, { t: "Llamar", u: "tel:+6624304464", i: "phone", c: 1 }, { t: "Reserva", b: "Palette La route" }] },
   { id: "pg-lanna", hotel: true, f: "2026-12-14", t: "Lanna Thaphae Hotel", s: "cancelado · cobraron la primera noche (~AUD 63) y devuelven ~AUD 190", m: 1440, fijo: true, l: [{ t: "Reserva", b: "Lanna Thaphae Hotel" }] },
-  { id: "pg-bkk1", hotel: true, f: "2026-12-14", t: "Primer hotel de Bangkok", s: "lun 14 → vie 18 · precio estimado: díganle a Claude cuánto fue · márquenlo si ya está pagado", m: 3700, l: [
-    { t: "Booking", u: BOOKING, c: 1 }, { t: "Reserva", b: "Primer hotel de Bangkok" }] },
+  { id: "pg-bkk1", hotel: true, f: "2026-12-14", t: "Cubic Pratunam", s: "pagado en Booking: ~AUD 190 de la devolución del Lanna + ~AUD 47 entre los dos", m: 5116.85, fijo: true, l: [{ t: "Reserva", b: "Cubic Pratunam" }] },
   { id: "pg-zenniq", hotel: true, f: "2026-12-18", t: "Zenniq", s: "en el hotel, con tarjeta · cancela gratis hasta el mié 16", m: 10957.99, l: [
     { t: "Booking", u: BOOKING, c: 1 }, { t: "Llamar", u: "tel:+6624664999", i: "phone", c: 1 }, { t: "Reserva", b: "Zenniq" }] },
 ];
@@ -2202,9 +2203,9 @@ let convSync = () => {};
 function renderPlata() {
   $("#paid").innerHTML = `<dl class="kv">
     <div><dt>Vuelos largos · pagados</dt><dd>AUD 3,368.92</dd></div>
-    <div><dt>Pearl, Ao Nang y Pattaya · pagados</dt><dd>~AUD 870</dd></div>
+    <div><dt>Pearl, Ao Nang, Pattaya y Cubic · pagados</dt><dd>~AUD 1,107</dd></div>
     <div><dt>Lanna · cancelado, la primera noche</dt><dd>~AUD 63</dd></div>
-    <div><dt>Primer hotel de Bangkok y Zenniq</dt><dd>~AUD 465 + el primero</dd></div>
+    <div><dt>Zenniq · por pagar</dt><dd>~AUD 465</dd></div>
     <div><dt>Fondo en destino · 2 × AUD 2,000</dt><dd>AUD 4,000</dd></div></dl>`;
   const thb = $("#thb"), aud = $("#aud");
   const toAud = () => { const v = parseFloat(thb.value); aud.value = isFinite(v) ? (v / tasa()).toFixed(2) : ""; };
@@ -3022,7 +3023,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261216-131710";
+  const ESTA = "20261216-132042";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
