@@ -1183,12 +1183,14 @@ const DAYS = [
     ojo: "Lleven el <b>pasaporte físico</b> (Aether no acepta foto) y ropa que cubra hombros y rodillas: sirve para el templo y para Aether (smart casual, sin chalas)." },
   { f: "2026-12-18", c: "bkk", t: "Cambio al Zenniq, tiro y Muay Thai", items: [
     ["12:00", "bed", "Entregan la pieza", "Cubic Pratunam · antes de las 12:00 · con todas las maletas", "Cubic Pratunam"],
-    ["12:30", "taxi", "Grab al Zenniq", "~30–45 min desde Pratunam · dejan las maletas en recepción · la llave, desde las 14:00", "Zenniq"],
+    ["12:30", "taxi", "Grab al Zenniq", "~30–45 min · dejan las maletas y almuerzan cerca", "Zenniq"],
+    ["14:00", "bed", "Les pasan la llave del Zenniq", "Suben las maletas y se cambian · lleven pasaporte para el tiro"],
     ["15:15", "taxi", "Grab al tiro", "~40 min desde el Zenniq"],
     ["16:00", "target", "Bangkok Shooting Range", "Con el amigo · el último turno es a las 16:30 · cierra 17:00", "Bangkok Shooting Range"],
-    ["17:00", "taxi", "Grab al Zenniq", "~45–60 min · reciben la llave y se cambian"],
-    ["19:00", "music", "Muay Thai en Rajadamnern", "Las puertas abren 18:00 · 7 peleas a 3 rounds · ~20–25 min del hotel", "Muay Thai en Rajadamnern"]],
-    ojo: "Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
+    ["17:00", "taxi", "Grab directo al estadio", "~25–30 min · coman algo cerca del estadio"],
+    ["18:00", "music", "Muay Thai en Rajadamnern", "Hasta las 21:30 · tercera clase, sección 11 · muestren el QR de cada uno (en Docs)", "Muay Thai en Rajadamnern"],
+    ["21:30", "taxi", "Grab al Zenniq", "~20–25 min"]],
+    ojo: "Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo. El amigo le paga a Fran su entrada (฿1,000)." },
   { f: "2026-12-19", c: "bkk", items: [], ojo: "Hasta las 17:00 hay ceremonias: no ir a Rattanakosin." },
   { f: "2026-12-20", c: "bkk", items: [] },
   { f: "2026-12-21", c: "bkk", items: [] },
@@ -1257,9 +1259,9 @@ const BOOKINGS = [
   { s: "bkk", i: "target", t: "Bangkok Shooting Range", w: "Vie 18 dic · 16:00 · para 3", st: "reserva",
     kv: [["Dirección", "1019/3 Phahonyothin Rd, Phaya Thai, Bangkok 10400", true], ["Teléfono", "+66 2 494 1179", true], ["Horario", "Todos los días 9:00–17:00 · último turno 16:30"], ["Costo", "Paquetes desde ฿1,800 · solo efectivo"]],
     note: "Reservar en la web con 2 h de anticipación como mínimo. Llevar foto o copia del pasaporte. Edad mínima: 20 años. Preguntar si pueden dejar las maletas mientras disparan.", url: "https://bangkokshootingrange.com/" },
-  { s: "bkk", i: "music", t: "Muay Thai en Rajadamnern", w: "Vie 18 dic · puertas 18:00 · para 3", st: "reserva",
-    kv: [["Pelea", "Wildest Muay Thai Event · 7 peleas"], ["Dónde", "8 Rajadamnern Nok Rd, Bangkok", true], ["Costo", "Según la zona: ~฿1,000–2,500 por persona"]],
-    note: "Entradas en Ticketmelon (QR en el teléfono) o en el estadio.", url: "https://www.ticketmelon.com/raj/knockout-18dec26" },
+  { s: "bkk", i: "music", t: "Muay Thai en Rajadamnern", sec: true, w: "Vie 18 dic · 18:00 → 21:30 · para 3", st: "ok", stl: "Comprado",
+    kv: [["Pelea", "Rajadamnern Knock Out Muay Thai Event"], ["Entradas", "3 · tercera clase, sección 11 · sin asiento numerado"], ["Dónde", "8 Rajadamnern Nok Rd, Bangkok", true], ["Costo", "฿1,000 c/u · Fran pagó los 3 con tarjeta"]],
+    note: "Los 3 QR están en Docs (y en Ticketmelon). Romina ya le pagó su entrada a Fran; el amigo le paga la suya el vie 18.", url: "https://www.ticketmelon.com/raj/knockout-18dec26" },
   { s: "vuelta", i: "plane", t: "Bangkok → Brisbane", sec: true, w: "Sáb 26 dic · 21:25 → 09:35", st: "ok",
     kv: [["Vuelo", "Jetstar JQ66"], ["Maletas", "Fran 30 kg · Romina 35 kg"]], note: "Si compraron con devolución del IVA: antes del check-in, mostrar las compras en la oficina VAT Refund del piso 4." },
   { s: "vuelta", i: "plane", t: "Brisbane → Whitsundays", sec: true, w: "Dom 27 dic · 12:20 → 14:05", st: "ok",
@@ -1395,7 +1397,7 @@ const CITIES = [
     p: [
       { g: "Sí o sí · de ustedes", id: "bk-tichuca", t: "Tichuca Rooftop", s: "El rooftop del árbol de luces · piso 46 · lun a jue hasta 23:30, vie y sáb hasta la 01:00 · ~฿400 el trago", mas: "Ir temprano (hay fila). Mayores de 20 con el pasaporte original; nada de chalas ni ropa deportiva." },
       { g: "Sí o sí · de ustedes", id: "bk-tiro", t: "Bangkok Shooting Range", s: "Con el amigo · paquetes desde ฿1,800 · el horario está en Días", fijo: "2026-12-18", enAgenda: true },
-      { g: "Sí o sí · de ustedes", id: "bk-muaythai", t: "Muay Thai en Rajadamnern", s: "Con el amigo · Wildest Muay Thai Event, 7 peleas · el horario está en Días", fijo: "2026-12-18", enAgenda: true },
+      { g: "Sí o sí · de ustedes", id: "bk-muaythai", t: "Muay Thai en Rajadamnern", s: "Con el amigo · entradas compradas (3ra clase, ฿1,000 c/u) · el horario está en Días", fijo: "2026-12-18", enAgenda: true },
       { g: "Cerca del Cubic · Pratunam y Siam", id: "bk-platinum", t: "Platinum Fashion Mall y Mercado Pratunam", s: "A pie, 5–10 min del Cubic · ropa barata, por mayor · en el mercado se regatea" },
       { g: "Cerca del Cubic · Pratunam y Siam", id: "bk-baiyoke", t: "Baiyoke Sky", s: "Mirador piso 77 y terraza giratoria del 84 · a pie ~10 min · ~฿500–600 en Klook o Booking · 10:00–22:00", mas: "Mejor al atardecer. Hay buffet en el 81 (desde ~฿1,050), opcional." },
       { g: "Cerca del Cubic · Pratunam y Siam", id: "bk-centralworld", t: "CentralWorld y sus santuarios", s: "A pie ~15 min por la pasarela · mall gigante · afuera, Ganesha y Trimurti", mas: "Trimurti es el dios del amor: los jueves cerca de las 21:30 la gente le deja rosas rojas." },
@@ -1818,15 +1820,15 @@ const TRASLADOS = [
       ["~20:30", "bed", "Llegan al Cubic Pratunam", "Pratunam · desayuno incluido"]],
     datos: [["Hotel de Pattaya", "Palette La route Residence, 290 Moo 2 Naklua, Banglamung, Pattaya North 20150"], ["Terminal de buses", "Pattaya Bus Terminal, Sukhumvit Road, Na Kluea, Bang Lamung, Chon Buri 20150"], ["Hotel de Bangkok", "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Road, Ratchathewi, Bangkok 10400"]],
     ojo: "Ya no van a Chiang Mai (decidido el dom 13). El bus Mo Chit → Chiang Mai de las 20:45 (฿1,928) se perdió." },
-  { id: "tr18", hoteles: [["Salida del", "Cubic Pratunam", "antes de 12:00", "salida 11:00–12:00"], ["Llegada al", "Zenniq", "desde 14:00", "dejan las maletas a las ~13:00; llave después del tiro"]], f: "2026-12-18", de: "Cubic Pratunam", a: "Zenniq", c: "bkk", i: "taxi", como: "Grab entre hoteles, después el tiro",
+  { id: "tr18", hoteles: [["Salida del", "Cubic Pratunam", "antes de 12:00", "salida 11:00–12:00"], ["Llegada al", "Zenniq", "desde 14:00", "dejan las maletas a las ~13:00 y reciben la llave a las 14:00"]], f: "2026-12-18", de: "Cubic Pratunam", a: "Zenniq", c: "bkk", i: "taxi", como: "Grab entre hoteles, después el tiro",
     costo: "Grab y taxis ~฿700 los dos",
     pasos: [],
     dia: [["12:00", "bed", "Entregan la pieza", "Con todas las maletas"],
       ["12:30", "taxi", "Grab al Zenniq", "Dejan las maletas en recepción", null, [["Ruta al Zenniq", RUTA("Cubic Pratunam, " + "21/1 Soi Somprasong 2, Phetchaburi Road, Bangkok", GPS.zenniq), "pin"]]],
       ["15:15", "taxi", "Grab al tiro", "~40 min", null, [["Ruta al tiro", RUTA(GPS.zenniq, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Bangkok"), "pin"]]],
-      ["16:00", "target", "Bangkok Shooting Range", "Después, Muay Thai: el detalle está en Días"]],
+      ["16:00", "target", "Bangkok Shooting Range", "Después, directo al Muay Thai (18:00): el detalle está en Días"]],
     datos: [["Va a", "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Thonburi"], ["Para el taxi", "25/2 สมเด็จพระเจ้าตากสิน ซอย6 บางยี่เรือ ธนบุรี กรุงเทพ"], ["Tiro", "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai"]],
-    ojo: "El tiro y el Muay Thai se reservan aparte: están en Reservas, en Bangkok." },
+    ojo: "El tiro se reserva aparte (Reservas, en Bangkok). Las entradas del Muay Thai ya están en Docs." },
   { id: "tr26", hoteles: [["Check-out", "Zenniq", "12:00–13:00", "dejan las maletas en la consigna del hotel hasta las 16:30"]], f: "2026-12-26", de: "Bangkok", a: "casa", c: "viaje", i: "plane", como: "Taxi a Suvarnabhumi · el vuelo ya está comprado",
     costo: "Taxi ~฿400–500", pasos: [],
     dia: [["12:30", "bed", "Check-out de Zenniq", "Hasta las 13:00 · maletas a la consigna"], ["16:30", "taxi", "Taxi a Suvarnabhumi", "28 km · tráfico de sábado"],
@@ -1894,8 +1896,8 @@ const PAGOS = [
   { id: "pg-buscnx", tr: "tr14", f: "2026-12-12", t: "Bus Mo Chit → Chiang Mai", s: "con tarjeta en 12Go · no lo usaron: plata perdida · no sale de los AUD 2,000", m: 1928, tj: true, fijo: true },
   { id: "pg-grab14", tr: "tr14", f: "2026-12-14", t: "Bolt y Grab del lun 14", s: "app o efectivo · al terminal de buses y del aeropuerto al hotel", m: 500, l: [
     { t: "Ruta al terminal", u: RUTA(GPS.palette, GPS.busPty), i: "pin", c: 1 }] },
-  { id: "pg-taxis18", tr: "tr18", f: "2026-12-18", t: "Grab y taxis del vie 18", s: "app o efectivo · al Zenniq, al tiro y de vuelta", m: 700, l: [
-    { t: "Ruta al tiro", u: RUTA(GPS.zenniq, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Bangkok"), i: "pin", c: 1 }] },
+  { id: "pg-taxis18", tr: "tr18", f: "2026-12-18", t: "Grab y taxis del vie 18", s: "app o efectivo · al Zenniq, al tiro, al estadio y de vuelta", m: 800, l: [
+    { t: "Ruta al tiro", u: RUTA(GPS.zenniq, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Bangkok"), i: "pin", c: 1 }, { t: "Tiro → estadio", u: RUTA("Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Bangkok", "Rajadamnern Stadium, Bangkok"), i: "pin", c: 1 }] },
   { id: "pg-taxi26", tr: "tr26", f: "2026-12-26", t: "Taxi a Suvarnabhumi", s: "app o efectivo · 28 km", m: 500, l: [
     { t: "Ruta", u: RUTA(GPS.zenniq, "Suvarnabhumi Airport"), i: "pin", c: 1 }] },
   { id: "pg-pearl", hotel: true, f: "2026-12-02", t: "Pearl Hotel Phuket", s: "con tarjeta", m: 4950, fijo: true, l: [{ t: "Reserva", b: "Pearl Hotel Phuket" }] },
@@ -2300,7 +2302,7 @@ const DIA_ESP = {
   "2026-12-13": [4400, "Día de Tomorrowland"], // AUD 200: tragos, comida, agua y taxi
   "2026-12-14": [700, "Día de traslado"],
   "2026-12-17": [2400, "Día de Aether"], // entrada ฿600 + 2 tragos ~฿1,000 + compras en Pratunam
-  "2026-12-18": [4000, "Día del tiro y el Muay Thai"], // tiro desde ฿1,800 + Muay Thai ~฿1,000–2,500
+  "2026-12-18": [3500, "Día del tiro y el Muay Thai"], // tiro desde ฿1,800 + Muay Thai ฿1,000 (comprado) + comida
 };
 const pesoDia = f => DIA_ESP[f] ? DIA_ESP[f][0] : DIA_TIPO[(DAYS.find(d => d.f === f) || {}).c] || 1300;
 // Lo apartado de los AUD 2,000 para los traslados que faltan pagar (estimado de «Plata apartada» + su colchón), la mitad para cada uno.
@@ -3046,7 +3048,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261216-150100";
+  const ESTA = "20261216-155122";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
