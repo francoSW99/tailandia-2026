@@ -355,6 +355,13 @@ details.tras.pasado { opacity: 0.6; }
 .pan .s.ojo { display: flex; gap: 5px; align-items: flex-start; color: var(--warn); font-weight: 700; }
 .pan .s.ojo .ic { margin-top: 3px; flex: none; }
 .pan .reflink { margin-top: 0; }
+.pan-det summary { min-height: 36px; display: flex; align-items: center; font-size: 0.88rem; font-weight: 700; color: var(--sea); cursor: pointer; }
+.pan-det > div { font-size: 0.9rem; line-height: 1.5; padding: 2px 0 6px; }
+.pan-det h4 { margin: 10px 0 2px; font-size: 0.9rem; }
+.pan-det ol, .pan-det ul { margin: 0; padding-left: 1.3em; }
+.pan-det ol { list-style: decimal; } .pan-det ul { list-style: disc; }
+.pan-det li { display: list-item; margin: 2px 0; }
+.pan-det a { color: var(--sea); font-weight: 700; }
 .daypick { position: relative; flex: none; align-self: center; display: inline-flex; }
 .daypick span {
   display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 11px; border-radius: 999px;
@@ -1428,7 +1435,7 @@ const CITIES = [
       { g: "Noche", id: "bk-singsing", t: "Sing Sing Theater", s: "Bar-teatro con shows, estilo Shanghái · Sukhumvit 45 · mar a dom desde las 21:00" },
       { g: "Noche", id: "bk-fridge", t: "Don't Open The Fridge", s: "Bar escondido en Sukhumvit Soi 11 · entrada gratis · ~฿500 por persona" },
       { g: "Noche", id: "bk-rooftop", t: "Otros rooftops", s: "Octave, Above Eleven, Vertigo · del PDF: Sato San e Iris" },
-      { g: "Noche", id: "bk-skywalk", t: "Mahanakhon SkyWalk + I-Tilt", s: "Piso de vidrio a 300 m · ฿1,000 antes de las 15:30, ฿1,200 de 15:30 a 19:00 · I-Tilt ฿450 más · BTS Chong Nonsi, salida 3", mas: "I-Tilt: van de guata en una caja que se inclina hasta 65° sobre la calle, en el piso 75. Hasta las 18:30. Compren en kingpowermahanakhon.co.th o en la boletería: sale más barato que en Klook.", ojo: "Para el I-Tilt: 120–200 cm y hasta 120 kg; sin chalas, tacos ni joyas. No es para problemas del corazón, presión alta o embarazo.", url: "https://kingpowermahanakhon.co.th/experience/mahanakhon-bangkok-i-tilt" },
+      { g: "Adrenalina", id: "bk-skywalk", t: "Mahanakhon SkyWalk + I-Tilt", s: "De guata a 296 m, mirando la calle · ฿1,450 c/u antes de las 15:30 (฿1,650 después) · BTS Chong Nonsi", ojo: "120–200 cm, hasta 120 kg · sin chalas, tacos ni joyas · no para problemas al corazón, presión alta o embarazo.", det: "<h4>Qué es</h4>Una caja en el piso 75, a 296 m. Se acuestan de guata, la caja se inclina hasta 65° y quedan mirando la calle. Les miden el pulso («medidor de miedo») y al final les dan un certificado de valentía. Arriba, en el techo, está el piso de vidrio del SkyWalk.<h4>Precio por persona</h4><ul><li>Antes de las 15:30: SkyWalk ฿1,000 + I-Tilt ฿450 = <b>฿1,450</b> (los dos ฿2,900)</li><li>De 15:30 a 19:00: ฿1,200 + ฿450 = <b>฿1,650</b> (los dos ฿3,300)</li><li>Klook y otras webs: ~฿1,800–2,100 en paquete. Más caro: compren directo.</li></ul><h4>Paso a paso</h4><ol><li>BTS hasta <b>Chong Nonsi, salida 3</b>. Desde el Cubic ~25 min; desde el Zenniq, Grab ~20–30 min.</li><li>Compren la entrada al <b>SkyWalk</b> en la web o en la boletería. Sin ella no venden el I-Tilt.</li><li>Compren el <b>I-Tilt</b> (฿450). El último es a las 18:30.</li><li>Suban al <b>piso 75</b> para el I-Tilt.</li><li>Después sigan al <b>techo</b>: piso de vidrio y vista.</li></ol><h4>Requisitos del I-Tilt</h4><ul><li>Medir 120–200 cm y pesar hasta 120 kg.</li><li>Sin chalas, tacos ni joyas: vayan con zapatillas.</li><li>No saltar ni moverse brusco en la caja.</li><li>No es para problemas al corazón, presión alta, articulaciones o embarazo.</li></ul><h4>Horario</h4>SkyWalk 10:00–00:00 (último acceso 23:00). I-Tilt 10:00–19:00 (último 18:30).<h4>Cuándo ir</h4>Un día del sáb 19 al mar 22, <b>antes de las 15:30</b> (más barato). Para el atardecer, lleguen ~17:00 y paguen ฿200 más c/u.<h4>Por confirmar</h4>Si dejan subir el celular a la caja y si cierra con lluvia o viento: pregunten en la boletería o llamen.<h4>Dónde</h4>King Power Mahanakhon, 114 Narathiwas Ratchanakarin Rd., Silom.<br><a href=\"tel:+6626778721\">Llamar: +66 2 677 8721</a> · <a href=\"https://kingpowermahanakhon.co.th/experience/mahanakhon-skywalk\" target=\"_blank\" rel=\"noopener\">Comprar el SkyWalk</a> · <a href=\"https://www.google.com/maps/search/?api=1&query=King%20Power%20Mahanakhon%20Bangkok\" target=\"_blank\" rel=\"noopener\">Mapa</a>", url: "https://kingpowermahanakhon.co.th/experience/mahanakhon-bangkok-i-tilt" },
       { g: "Cerca del Cubic · Pratunam y Siam", id: "bk-jim", t: "Jim Thompson House", s: "Casa museo de teca junto al canal · a 1 parada del Cubic en el bote Saen Saep (Saphan Hua Chang)" },
       { g: "Más", id: "bk-artist", t: "The Artist's House", s: "Casa de artistas junto a un canal, en Thonburi · títeres gratis a las 14:00 (no los miércoles)" },
       { g: "Cerca del Cubic · Pratunam y Siam", id: "bk-lumphini", t: "Lumphini Park", s: "Parque con lago y varanos (lagartos grandes) · gratis · ~4:30–21:00 · BTS Sala Daeng o Grab ~15 min" },
@@ -1555,7 +1562,7 @@ function panRow(x, mode = "full") {
   const pick = x.fijo ? (full ? `<span class="badge sun">${dayLabel(x.fijo)} · fijo</span>` : "")
     : full ? `<label class="daypick${d ? " set" : ""}"><span>${d ? dayLabel(d) : `${ic("cal", "ic sm")}Día`}</span><select data-plan="${x.id}" aria-label="Qué día: ${esc(x.t)}">${dayOpts(x, d, "Sin día")}</select></label>`
     : `<label class="daypick mv"><span>${ic("cal", "ic sm")}Mover</span><select data-plan="${x.id}" aria-label="Mover o quitar: ${esc(x.t)}">${dayOpts(x, d, "Quitar de este día")}</select></label>`;
-  const extra = full ? `${x.mas ? `<span class="s">${x.mas}</span>` : ""}${x.ojo ? `<span class="s ojo">${ic("alert", "ic sm")}<span>${x.ojo}</span></span>` : ""}${x.url ? `<a class="reflink" href="${x.url}" target="_blank" rel="noopener">${x.res ? "Reservar" : "Ver"}${ic("out", "ic sm")}</a>` : ""}` : "";
+  const extra = full ? `${x.mas ? `<span class="s">${x.mas}</span>` : ""}${x.det ? `<details class="pan-det"><summary>Ver todo el detalle</summary><div>${x.det}</div></details>` : ""}${x.ojo ? `<span class="s ojo">${ic("alert", "ic sm")}<span>${x.ojo}</span></span>` : ""}${x.url ? `<a class="reflink" href="${x.url}" target="_blank" rel="noopener">${x.res ? "Reservar" : "Ver"}${ic("out", "ic sm")}</a>` : ""}` : "";
   return `<div class="row pan-item${done ? " done" : ""}${full && d && !done ? " agendado" : ""}" data-pid="${x.id}">
     <button type="button" class="tick" data-tick="${x.id}" aria-pressed="${done}" aria-label="Hecho: ${esc(x.t)}"><i>${ic("check", "ic sm")}</i></button>
     <span class="grow"><span class="t">${tOf(x)}</span>${x.s ? `<span class="s">${x.s}</span>` : ""}${extra}<span class="medios">${linksOf(x)}${pick}${gastadoEn(x.id)}</span></span>${thumbOf(x)}</div>`;
@@ -3048,7 +3055,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261216-155556";
+  const ESTA = "20261216-155946";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
