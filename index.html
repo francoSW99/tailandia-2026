@@ -1867,9 +1867,9 @@ const PAGOS = [
     { t: "Comprar", u: "https://12go.asia/en/travel/ao-nang/bangkok?date=2026-12-11&people=2", i: "bus", c: 1, p: 1 }, { t: "Paso a paso", tr: "tr11" }] },
   { id: "pg-taxi11", tr: "tr11", f: "2026-12-11", t: "Auto Mo Chit → Naklua", s: "con tarjeta en 12Go · Five Star Taxi o Gosafe, ~$53–54 el auto", m: 1820, tj: true, l: [
     { t: "Reservar", u: "https://12go.asia/en/travel/bangkok/pattaya?date=2026-12-11&people=2", i: "car", c: 1, p: 1 }, { t: "Paso a paso", tr: "tr11" }] },
-  { id: "tr14-bus", tr: "tr14", f: "2026-12-12", t: "Bus Pattaya → Don Mueang", s: "con tarjeta en 12Go · Transport Co 16:00", m: 374, tj: true, l: [
+  { id: "tr14-bus", tr: "tr14", f: "2026-12-12", t: "Bus Pattaya → Don Mueang", s: "con tarjeta en 12Go · Transport Co 16:00 · no sale de los AUD 2,000", m: 374, tj: true, l: [
     { t: "Paso a paso", tr: "tr14" }] },
-  { id: "pg-buscnx", tr: "tr14", f: "2026-12-12", t: "Bus Mo Chit → Chiang Mai", s: "con tarjeta en 12Go · no lo usaron: plata perdida", m: 1928, tj: true, fijo: true },
+  { id: "pg-buscnx", tr: "tr14", f: "2026-12-12", t: "Bus Mo Chit → Chiang Mai", s: "con tarjeta en 12Go · no lo usaron: plata perdida · no sale de los AUD 2,000", m: 1928, tj: true, fijo: true },
   { id: "pg-grab14", tr: "tr14", f: "2026-12-14", t: "Bolt y Grab del lun 14", s: "app o efectivo · al terminal de buses y del aeropuerto al hotel", m: 500, l: [
     { t: "Ruta al terminal", u: RUTA(GPS.palette, GPS.busPty), i: "pin", c: 1 }] },
   { id: "pg-taxis18", tr: "tr18", f: "2026-12-18", t: "Grab y taxis del vie 18", s: "app o efectivo · al Zenniq, al tiro y de vuelta", m: 700, l: [
@@ -1887,7 +1887,7 @@ const PAGOS = [
     { t: "Booking", u: BOOKING, c: 1 }, { t: "Llamar", u: "tel:+6624664999", i: "phone", c: 1 }, { t: "Reserva", b: "Zenniq" }] },
 ];
 const PAGO = Object.fromEntries(PAGOS.map(x => [x.id, x]));
-const COLCHON = 2000; // imprevistos de los traslados: precio real de las maletas, cargos de tarjeta, peajes, sobrepeso del bolso de mano
+const COLCHON = 0; // era ฿2,000 para imprevistos de vuelos y buses (maletas, cargos de tarjeta); desde el 16 dic solo quedan Grabs
 const pagoHecho = x => !!x.fijo || pasoHecho(x.id);
 const pagoGastos = id => reales().filter(g => g.p === id);
 // Si el pago quedó anotado en Plata vale lo anotado; si no, el estimado
@@ -3023,7 +3023,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261216-132042";
+  const ESTA = "20261216-132736";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
