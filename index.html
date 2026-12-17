@@ -1442,7 +1442,7 @@ const CITIES = [
       { g: "Mercados y calles", id: "bk-asiatique", t: "Asiatique", s: "Mercado nocturno junto al río · barco gratis desde el muelle Sathorn" },
       { g: "Mercados y calles", id: "bk-talingchan", t: "Mercado flotante Taling Chan", s: "Sáb y dom, cerca del hotel" },
       { g: "Noche", id: "bk-nochebuena", t: "Crucero con cena por el río", s: "Meridian Cruise ~฿650–1,000 · sale de ICONSIAM ~19:45, 2 h · buffet y show en vivo", ojo: "Idea para Nochebuena (jue 24): reservar con días de anticipación." },
-      { g: "Noche", id: "bk-aether", t: "Aether, rooftop piso 44", s: "House music con vista 360° sobre Lumphini · 17:00–02:00 · dom a jue ฿600 la entrada · vie y sáb ฿800 desde las 21:00, con 1 trago", mas: "Tragos ~฿420–480 (+17 % de servicio e IVA). Mesa: 061 174 5125.", ojo: "Pasaporte físico (no foto) y ropa smart casual: nada de chalas ni musculosa. Desde 20 años." },
+      { g: "Noche", id: "bk-aether", t: "Aether, disco en un rooftop (piso 44)", s: "House con vista 360° sobre Lumphini · 17:00–02:00 · dom a jue ฿600 · vie y sáb ฿800 desde las 21:00, con 1 trago · Silom", ojo: "Pasaporte físico (no foto), 20+ y smart casual: sin chalas ni musculosa.", det: "<h4>Qué es</h4>Rooftop en el piso 44 que de noche se vuelve disco: house (melodic, deep, tech house) y DJs invitados. Vista 360° sobre Lumphini.<h4>Precio por persona</h4><ul><li>Dom a jue: entrada ฿600.</li><li>Vie, sáb y feriados: ฿600 hasta las 20:30 (vale en tragos); desde las 21:00, ฿800 con 1 trago.</li><li>Tragos ~฿420–480 + 17 % (servicio e IVA). Cerveza ~฿300.</li><li>Mesas desde ฿5,000 (hasta 5 personas).</li></ul><h4>Horario</h4>Todos los días 17:00–02:00 (último pedido 01:00). Atardecer 17:00–18:30; disco desde las 21:00.<h4>Para entrar</h4><ul><li>20 años o más, con <b>pasaporte físico</b> (no foto).</li><li>Smart casual: sin chalas, musculosa, ropa de playa ni deportiva.</li></ul><h4>Cómo llegar</h4>BTS Sala Daeng o MRT Si Lom. Entran por el lobby de Central Park Offices y suben al piso 44. Desde el Zenniq, Grab ~20–30 min.<h4>Dirección</h4>Aether, Central Park Offices, piso 44, 92 Rama IV Rd, Silom, Bang Rak, Bangkok 10500<br><a href=\"https://www.google.com/maps/search/?api=1&query=Aether%20Bangkok%20Central%20Park%20Offices%20Rama%20IV\" target=\"_blank\" rel=\"noopener\">Google Maps</a> · <a href=\"tel:+66611745125\">Reservar mesa: 061 174 5125</a> · <a href=\"https://www.instagram.com/aether_bkk/\" target=\"_blank\" rel=\"noopener\">Instagram (fiestas)</a>", url: "https://www.aetherbkk.com/" },
       { g: "Noche", id: "bk-onyx", t: "Onyx (RCA)", s: "La disco grande de Bangkok · DJs internacionales · entrada ~฿500" },
       { g: "Noche", id: "bk-sugar", t: "Sukhumvit Soi 11: Sugar Club y Levels", s: "La calle de discos y bares · Sugar 22:00–04:00 · junto a Don't Open The Fridge" },
       { g: "Noche", id: "bk-singsing", t: "Sing Sing Theater", s: "Bar-teatro con shows, estilo Shanghái · Sukhumvit 45 · mar a dom desde las 21:00" },
@@ -3069,7 +3069,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261217-154045";
+  const ESTA = "20261217-154440";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
