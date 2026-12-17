@@ -1181,16 +1181,16 @@ const DAYS = [
   { f: "2026-12-16", c: "bkk", duerme: "Cubic Pratunam", items: [], ojo: "Cremación real: puede haber cierres en Rattanakosin (Gran Palacio) y alcohol restringido." },
   { f: "2026-12-17", c: "bkk", duerme: "Cubic Pratunam", tags: ["wanphra"], t: "Pratunam, Ratchaprasong, templo y Lumphini", items: [
     ["12:30", "spa", "Masajes en el Cubic", "Listo ✓", null, null, "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Rd, Ratchathewi, Bangkok 10400"],
-    ["~14:30", "temple", "Erawan Shrine", "Grab ~10 min o a pie ~20 min por la pasarela de Ratchaprasong. Gratis. ~15 min.", null, null, "Erawan Shrine, 494 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok 10330"],
-    ["~15:00", "food", "CentralWorld", "Cruzan la esquina. Almuerzo en el food court. Ganesha y Trimurti en la plaza de enfrente.", null, null, "CentralWorld, 999/9 Rama I Rd, Pathum Wan, Bangkok 10330"],
-    ["~16:15", "temple", "Wat Pathum Wanaram", "5 min a pie, por el lado de Siam Paragon. Gratis. Hombros y rodillas cubiertos. Cierra ~18:00.", null, null, "Wat Pathum Wanaram, Rama I Rd, Pathum Wan, Bangkok 10330"],
-    ["~16:50", "train", "BTS Siam → Sala Daeng", "2 paradas. Al salir, caminen a Rama IV: el parque queda cruzando.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
-    ["~17:15", "walk", "Entrenar en Lumphini Park", "Atardecer ~17:50. A las 18:00 suena el himno: quietos 1 minuto.", null, null, "Lumphini Park, Rama IV Rd, Lumphini, Pathum Wan, Bangkok 10330"],
+    ["~14:30", "bag", "Platinum Fashion Mall, de pasada", "A pie, 5 min. Una vuelta rápida: ~40 min.", null, null, "Platinum Fashion Mall, 222 Phetchaburi Rd, Ratchathewi, Bangkok 10400"],
+    ["~15:15", "temple", "Erawan Shrine", "A pie, ~20 min por la pasarela de Ratchaprasong. Gratis. ~15 min.", null, null, "Erawan Shrine, 494 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok 10330"],
+    ["~15:45", "food", "CentralWorld", "Cruzan la esquina. Almuerzo en el food court. Ganesha y Trimurti en la plaza de enfrente.", null, null, "CentralWorld, 999/9 Rama I Rd, Pathum Wan, Bangkok 10330"],
+    ["~16:45", "temple", "Wat Pathum Wanaram", "5 min a pie, por el lado de Siam Paragon. Gratis. Hombros y rodillas cubiertos. Cierra ~18:00.", null, null, "Wat Pathum Wanaram, Rama I Rd, Pathum Wan, Bangkok 10330"],
+    ["~17:15", "train", "BTS Siam → Sala Daeng", "2 paradas. Al salir, caminen a Rama IV: el parque queda cruzando.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
+    ["~17:35", "walk", "Entrenar en Lumphini Park", "Atardecer ~17:50. A las 18:00 suena el himno: quietos 1 minuto.", null, null, "Lumphini Park, Rama IV Rd, Lumphini, Pathum Wan, Bangkok 10330"],
     ["~19:00", "food", "Dusit Central Park", "Al frente del parque, cruzando Rama IV. Cena. Parque en la azotea.", null, null, "Dusit Central Park, Rama IV Rd, Silom, Bang Rak, Bangkok 10500"],
     ["~21:00", "taxi", "Grab al Cubic", "~15–20 min. Esta dirección va en el Grab.", null, null, "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Rd, Ratchathewi, Bangkok 10400"]],
-    ojo: "<b>Platinum pasó a mañana a las 9:00</b> (a 5 min del Cubic, antes de entregar la pieza). <b>Si se atrasan:</b> si salen de CentralWorld después de las 16:45, vayan directo a Lumphini. <b>Lleven:</b> ropa que cubra hombros y rodillas y la de entrenar en la mochila. <b>Aether</b> (opcional, piso 44 de Dusit Central Park, ฿600): pasaporte físico y sin chalas." },
+    ojo: "<b>Si se atrasan:</b> el templo cierra ~18:00. Si salen de CentralWorld después de las 17:15, vayan directo a Lumphini. <b>Lleven:</b> ropa que cubra hombros y rodillas y la de entrenar en la mochila. <b>Aether</b> (opcional, piso 44 de Dusit Central Park, ฿600): pasaporte físico y sin chalas." },
   { f: "2026-12-18", c: "bkk", t: "Cambio al Zenniq, tiro y Muay Thai", items: [
-    ["09:00", "bag", "Platinum Fashion Mall", "A pie, 5 min. Abre 9:00. Vuelvan ~11:15 a armar las maletas.", null, null, "Platinum Fashion Mall, 222 Phetchaburi Rd, Ratchathewi, Bangkok 10400"],
     ["12:00", "bed", "Entregan la pieza", "Cubic Pratunam · antes de las 12:00 · con todas las maletas", "Cubic Pratunam"],
     ["12:30", "taxi", "Grab al Zenniq", "~30–45 min · dejan las maletas y almuerzan cerca", "Zenniq"],
     ["14:00", "bed", "Les pasan la llave del Zenniq", "Suben las maletas y se cambian · lleven pasaporte para el tiro"],
@@ -3063,7 +3063,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261217-071431";
+  const ESTA = "20261217-071610";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
