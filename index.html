@@ -1200,8 +1200,9 @@ const DAYS = [
     ["16:00", "target", "Bangkok Shooting Range", "Con el amigo. Último turno 16:30, cierra 17:00. Solo efectivo, desde ฿1,800 c/u.", "Bangkok Shooting Range", null, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai, Bangkok 10400"],
     ["17:00", "taxi", "Grab al estadio", "~25–45 min. Coman algo cerca antes de entrar.", null, null, "Rajadamnern Stadium, Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100"],
     ["18:00", "music", "Muay Thai en Rajadamnern", "Hasta las 21:30. Sección 11. Cada uno muestra su QR (en Docs). El amigo le paga ฿1,000 a Fran.", "Muay Thai en Rajadamnern", null, "Rajadamnern Stadium, Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100"],
-    ["21:30", "taxi", "Grab al Zenniq", "~20–25 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
-    ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico y ~฿2,000 c/u en efectivo para el tiro. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
+    ["21:30", "star", "Después del Muay Thai", "No hay apuro: elijan uno de los planes de abajo (Chinatown, Khao San, Aether + Silom o RCA)."],
+    ["Al final", "taxi", "Grab al Zenniq", "Desde Chinatown son ~15 min; desde Silom o RCA, ~30.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico (tiro y discos) y ~฿2,000 c/u en efectivo para el tiro. Para la noche, ropa smart casual y zapatos cerrados si van a Aether o RCA. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
   { f: "2026-12-19", c: "bkk", items: [], ojo: "Hasta las 17:00 hay ceremonias: no ir a Rattanakosin." },
   { f: "2026-12-20", c: "bkk", items: [] },
   { f: "2026-12-21", c: "bkk", items: [] },
@@ -1438,7 +1439,7 @@ const CITIES = [
       { g: "Mercados y calles", id: "bk-chatuchak", t: "Mercado Chatuchak", s: "Sáb y dom 9:00–18:00, el completo: sáb 19 o dom 20 · el más barato para comprar", mas: "El viernes 18:00–24:00 abre una parte (sobre todo ropa al por mayor): calza con el vie 18 que llegan." },
       { g: "Mercados y calles", id: "bk-yaowarat", t: "Yaowarat (Chinatown)", s: "Comida callejera 16:00–24:00, mejor de 18:00 a 22:00 · ฿300–500" },
       { g: "Mercados y calles", id: "bk-songwat", t: "Song Wat Road", s: "Calle de cafés, tiendas y bares al atardecer junto a Chinatown" },
-      { g: "Mercados y calles", id: "bk-khaosan", t: "Khao San Road", s: "La calle de noche más conocida" },
+      { g: "Mercados y calles", id: "bk-khaosan", t: "Khao San Road y Rambuttri", s: "La calle de fiesta mochilera: bares con música en la calle, baldes y comida hasta tarde · a ~10 min en Grab del estadio de Muay Thai", mas: "Rambuttri, la calle de al lado, es más tranquila para comer y tomar algo." },
       { g: "Mercados y calles", id: "bk-iconsiam", t: "ICONSIAM", s: "El mejor mall · 10:00–22:00 · de ahí salen los cruceros · luces de Navidad" },
       { g: "Mercados y calles", id: "bk-asiatique", t: "Asiatique", s: "Mercado nocturno junto al río · barco gratis desde el muelle Sathorn" },
       { g: "Mercados y calles", id: "bk-talingchan", t: "Mercado flotante Taling Chan", s: "Sáb y dom, cerca del hotel" },
@@ -3078,7 +3079,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261217-160850";
+  const ESTA = "20261217-161526";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
