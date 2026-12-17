@@ -1191,15 +1191,17 @@ const DAYS = [
     ["~21:00", "taxi", "Grab al Cubic", "~15–20 min. Esta dirección va en el Grab.", null, null, "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Rd, Ratchathewi, Bangkok 10400"]],
     ojo: "<b>El templo va primero:</b> la mayoría de las guías dice que cierra a las 17:00 (otras, 18:00). Erawan está abierto hasta la noche. <b>Lleven:</b> ropa que cubra hombros y rodillas y la de entrenar en la mochila. <b>Aether</b> (opcional, piso 44 de Dusit Central Park, ฿600): pasaporte físico y sin chalas." },
   { f: "2026-12-18", c: "bkk", t: "Cambio al Zenniq, tiro y Muay Thai", items: [
-    ["12:00", "bed", "Entregan la pieza", "Cubic Pratunam · antes de las 12:00 · con todas las maletas", "Cubic Pratunam"],
-    ["12:30", "taxi", "Grab al Zenniq", "~30–45 min · dejan las maletas y almuerzan cerca", "Zenniq"],
-    ["14:00", "bed", "Les pasan la llave del Zenniq", "Suben las maletas y se cambian · lleven pasaporte para el tiro"],
-    ["15:15", "taxi", "Grab al tiro", "~40 min desde el Zenniq"],
-    ["16:00", "target", "Bangkok Shooting Range", "Con el amigo · el último turno es a las 16:30 · cierra 17:00", "Bangkok Shooting Range"],
-    ["17:00", "taxi", "Grab directo al estadio", "~25–30 min · coman algo cerca del estadio"],
-    ["18:00", "music", "Muay Thai en Rajadamnern", "Hasta las 21:30 · tercera clase, sección 11 · muestren el QR de cada uno (en Docs)", "Muay Thai en Rajadamnern"],
-    ["21:30", "taxi", "Grab al Zenniq", "~20–25 min"]],
-    ojo: "Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo. El amigo le paga a Fran su entrada (฿1,000)." },
+    ["09:00", "food", "Desayuno en el Cubic", "Incluido. Después armen las maletas.", null, null, "Cubic Pratunam, 21/1 Soi Somprasong 2 (Phetchaburi 13), Phetchaburi Rd, Ratchathewi, Bangkok 10400"],
+    ["12:00", "bed", "Entregan la pieza", "Antes de las 12:00, con todas las maletas.", "Cubic Pratunam"],
+    ["12:15", "taxi", "Grab al Zenniq", "~30–45 min. Esta dirección va en el Grab.", "Zenniq", null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"],
+    ["13:00", "food", "Dejan las maletas y almuerzan cerca", "La llave es desde las 14:00."],
+    ["14:00", "bed", "Les pasan la llave", "Se paga el hotel (฿10,958, tarjeta). Suben las maletas. Para el tiro: pasaporte físico y efectivo."],
+    ["15:15", "taxi", "Grab al tiro", "~40 min. Viernes: puede haber tráfico.", null, null, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai, Bangkok 10400"],
+    ["16:00", "target", "Bangkok Shooting Range", "Con el amigo. Último turno 16:30, cierra 17:00. Solo efectivo, desde ฿1,800 c/u.", "Bangkok Shooting Range", null, "Bangkok Shooting Range, 1019/3 Phahonyothin Rd, Phaya Thai, Bangkok 10400"],
+    ["17:00", "taxi", "Grab al estadio", "~25–45 min. Coman algo cerca antes de entrar.", null, null, "Rajadamnern Stadium, Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100"],
+    ["18:00", "music", "Muay Thai en Rajadamnern", "Hasta las 21:30. Sección 11. Cada uno muestra su QR (en Docs). El amigo le paga ฿1,000 a Fran.", "Muay Thai en Rajadamnern", null, "Rajadamnern Stadium, Ratchadamnoen Nok Rd, Pom Prap Sattru Phai, Bangkok 10100"],
+    ["21:30", "taxi", "Grab al Zenniq", "~20–25 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico y ~฿2,000 c/u en efectivo para el tiro. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
   { f: "2026-12-19", c: "bkk", items: [], ojo: "Hasta las 17:00 hay ceremonias: no ir a Rattanakosin." },
   { f: "2026-12-20", c: "bkk", items: [] },
   { f: "2026-12-21", c: "bkk", items: [] },
@@ -3063,7 +3065,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261217-080450";
+  const ESTA = "20261217-153353";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
