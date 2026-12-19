@@ -1206,13 +1206,14 @@ const DAYS = [
     ["Al final", "taxi", "Grab al Zenniq", "Desde Chinatown son ~15 min; desde Silom o RCA, ~30.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico (tiro y discos) y ~฿2,000 c/u en efectivo para el tiro. Para la noche, ropa smart casual y zapatos cerrados si van a Aether o RCA. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
   { f: "2026-12-19", c: "bkk", t: "Wat Pho y Wat Arun, tranquilos", items: [
-    ["12:45", "taxi", "Grab a Tha Tien", "Salen entre 12:30 y 13:00. ~20–25 min. Lleguen antes de las 14:00: después cierran calles del casco antiguo.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien pier Bangkok" }],
-    ["~13:15", "temple", "Wat Pho", "El Buda reclinado de 46 m. Entrada ~฿300 con agua. ~1 h 30. Opcional: masaje en la escuela del templo.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "watpho", p: "bk-watpho" }],
-    ["~14:45", "food", "Almuerzo en Tha Tien", "A pie, junto al muelle (calle Maha Rat). Ej.: Supanniga Eating Room.", null, null, "Supanniga Eating Room Tha Tien, Maha Rat Rd, Bangkok 10200", { q: "Supanniga Eating Room Tha Tien" }],
-    ["~15:45", "boat", "Ferry a Wat Arun", "Desde el muelle Tha Tien, 5 min, unos baht. Cruza el río.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien Wat Arun cross river ferry" }],
-    ["~16:00", "temple", "Wat Arun", "Entrada ~฿200. Suban a la torre de porcelana. Cierra ~18:00. Quédense al atardecer (~17:50) en la orilla.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { f: "watarun", p: "bk-watarun" }],
-    ["~18:00", "taxi", "Grab al Zenniq desde Wat Arun", "~15 min. Por este lado del río no hay calles cerradas.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
-    ojo: "<b>Coman algo antes de salir:</b> el almuerzo es después de Wat Pho. <b>Ropa:</b> hombros y rodillas cubiertos (en los dos templos). <b>Hoy cierran calles</b> del casco antiguo de 14:00 a 21:00 (último día de la cremación real): lleguen antes de las 14:00 y vuelvan desde el lado de Wat Arun. <b>El Gran Palacio está cerrado hasta el dom 20:</b> vayan desde el lun 21." },
+    ["14:00", "food", "Almuerzo al lado del hotel", "~45 min."],
+    ["14:45", "taxi", "Grab al muelle de Wat Arun", "~15 min. Por este lado del río no hay calles cerradas.", null, null, "Wat Arun Pier, Arun Amarin Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { q: "Wat Arun pier ferry Bangkok" }],
+    ["15:05", "boat", "Ferry a Tha Tien", "Cruza el río en 5 min. ~฿5–7. Pasa cada 5–10 min.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien Wat Arun cross river ferry" }],
+    ["15:15", "temple", "Wat Pho", "A 2 min a pie del muelle. El Buda reclinado de 46 m. Entrada ~฿200–300. ~1 h 30. Cierra 18:30.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "watpho", p: "bk-watpho" }],
+    ["16:50", "boat", "Ferry de vuelta a Wat Arun", "Mismo muelle. El ferry deja de pasar ~18:00: no lo dejen para tarde.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200"],
+    ["17:00", "temple", "Wat Arun al atardecer", "Entrada ~฿200. Último ingreso 17:30, cierra 18:00. Atardecer ~17:50.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { f: "watarun", p: "bk-watarun" }],
+    ["18:00", "taxi", "Grab al Zenniq", "~15 min, por el mismo lado del río.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ojo: "<b>Por qué en este orden:</b> hoy cierran calles del casco antiguo de 14:00 a 21:00. Entrando y saliendo por el lado de Wat Arun, en ferry, no les afecta. <b>Ropa:</b> hombros y rodillas cubiertos. <b>Gran Palacio:</b> cerrado hasta el dom 20; desde el lun 21." },
   { f: "2026-12-20", c: "bkk", items: [] },
   { f: "2026-12-21", c: "bkk", items: [] },
   { f: "2026-12-22", c: "bkk", items: [] },
@@ -3095,7 +3096,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261219-044235";
+  const ESTA = "20261219-064144";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
