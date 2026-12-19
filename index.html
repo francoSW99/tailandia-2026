@@ -258,6 +258,8 @@ details[open] > summary .chev { transform: rotate(180deg); }
 .tl .what b { font-weight: 700; }
 .tl .what p { font-size: 0.92rem; color: var(--muted); overflow-wrap: anywhere; }
 .tl .what .badge { justify-self: start; margin-top: 4px; }
+.tl-img { display: block; margin: 6px 0 4px; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.tl-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tl-dir { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
 .tl-dir > span { flex: 1; min-width: 0; }
 .tl-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
@@ -1204,11 +1206,11 @@ const DAYS = [
     ["Al final", "taxi", "Grab al Zenniq", "Desde Chinatown son ~15 min; desde Silom o RCA, ~30.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico (tiro y discos) y ~฿2,000 c/u en efectivo para el tiro. Para la noche, ropa smart casual y zapatos cerrados si van a Aether o RCA. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
   { f: "2026-12-19", c: "bkk", t: "Wat Pho y Wat Arun, tranquilos", items: [
-    ["12:45", "taxi", "Grab a Tha Tien", "Salen entre 12:30 y 13:00. ~20–25 min. Lleguen antes de las 14:00: después cierran calles del casco antiguo.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200"],
-    ["~13:15", "temple", "Wat Pho", "El Buda reclinado de 46 m. Entrada ~฿300 con agua. ~1 h 30. Opcional: masaje en la escuela del templo.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200"],
-    ["~14:45", "food", "Almuerzo en Tha Tien", "A pie, junto al muelle (calle Maha Rat). Ej.: Supanniga Eating Room.", null, null, "Supanniga Eating Room Tha Tien, Maha Rat Rd, Bangkok 10200"],
-    ["~15:45", "boat", "Ferry a Wat Arun", "Desde el muelle Tha Tien, 5 min, unos baht. Cruza el río."],
-    ["~16:00", "temple", "Wat Arun", "Entrada ~฿200. Suban a la torre de porcelana. Cierra ~18:00. Quédense al atardecer (~17:50) en la orilla.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600"],
+    ["12:45", "taxi", "Grab a Tha Tien", "Salen entre 12:30 y 13:00. ~20–25 min. Lleguen antes de las 14:00: después cierran calles del casco antiguo.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien pier Bangkok" }],
+    ["~13:15", "temple", "Wat Pho", "El Buda reclinado de 46 m. Entrada ~฿300 con agua. ~1 h 30. Opcional: masaje en la escuela del templo.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "watpho", p: "bk-watpho" }],
+    ["~14:45", "food", "Almuerzo en Tha Tien", "A pie, junto al muelle (calle Maha Rat). Ej.: Supanniga Eating Room.", null, null, "Supanniga Eating Room Tha Tien, Maha Rat Rd, Bangkok 10200", { q: "Supanniga Eating Room Tha Tien" }],
+    ["~15:45", "boat", "Ferry a Wat Arun", "Desde el muelle Tha Tien, 5 min, unos baht. Cruza el río.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien Wat Arun cross river ferry" }],
+    ["~16:00", "temple", "Wat Arun", "Entrada ~฿200. Suban a la torre de porcelana. Cierra ~18:00. Quédense al atardecer (~17:50) en la orilla.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { f: "watarun", p: "bk-watarun" }],
     ["~18:00", "taxi", "Grab al Zenniq desde Wat Arun", "~15 min. Por este lado del río no hay calles cerradas.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Coman algo antes de salir:</b> el almuerzo es después de Wat Pho. <b>Ropa:</b> hombros y rodillas cubiertos (en los dos templos). <b>Hoy cierran calles</b> del casco antiguo de 14:00 a 21:00 (último día de la cremación real): lleguen antes de las 14:00 y vuelvan desde el lado de Wat Arun. <b>El Gran Palacio está cerrado hasta el dom 20:</b> vayan desde el lun 21." },
   { f: "2026-12-20", c: "bkk", items: [] },
@@ -1623,8 +1625,16 @@ function timeline(d) {
   // 6.º elemento opcional: links del paso [[texto, url, ícono]] (mapa, ruta, llamar) · 7.º: dirección para copiar y abrir en Maps
   const links = lk => `<span class="tl-links">${lk.map(([l, u, ico]) => `<a class="ml" href="${esc(u)}"${u.startsWith("tel:") ? "" : ' target="_blank" rel="noopener"'}>${ic(ico || "out", "ic sm")}${l}</a>`).join("")}</span>`;
   const dirRow = dir => `<span class="tl-dir"><span>${esc(dir)}</span>${copyBtn(dir, "dirección")}</span>`;
-  const items = d.items.map(([h, i, t, det, ref, lk, dir]) =>
-    `<li><time${/^\d/.test(h) ? "" : ' class="pal"'}>${h}</time><span class="dot">${ic(i)}</span><span class="what"><b>${t}</b>${det ? `<p>${det}</p>` : ""}${dir ? dirRow(dir) : ""}${lk || dir ? links((lk || []).concat(dir ? [["Google Maps", GMAP(dir), "pin"]] : [])) : ""}${ref ? refLink(ref) : ""}</span></li>`).join("");
+  // 8.º elemento: referencia visual { f: foto de FOTOS, p: panorama (su video), q: búsqueda de fotos y videos }
+  const refVis = (m, t) => {
+    const x = m.p && panOf(m.p), md = x ? mediaOf(x) : null, q = encodeURIComponent(m.q || t + " Bangkok");
+    const foto = m.f && FOTOS[m.f] ? img(m.f, t) : md && md.foto ? `<img src="${md.foto}" alt="" loading="lazy" decoding="async">` : "";
+    return { foto: foto ? `<span class="tl-img">${foto}</span>` : "",
+      links: [["Video", md && md.video || `https://www.youtube.com/results?search_query=${q}`, "play"], ["Fotos", `https://www.google.com/search?tbm=isch&q=${q}`, "out"]] };
+  };
+  const items = d.items.map(([h, i, t, det, ref, lk, dir, vis]) =>
+    { const v = vis ? refVis(vis, t) : null;
+    return `<li><time${/^\d/.test(h) ? "" : ' class="pal"'}>${h}</time><span class="dot">${ic(i)}</span><span class="what"><b>${t}</b>${v ? v.foto : ""}${det ? `<p>${det}</p>` : ""}${dir ? dirRow(dir) : ""}${lk || dir || v ? links((lk || []).concat(dir ? [["Google Maps", GMAP(dir), "pin"]] : [], v ? v.links : [])) : ""}${ref ? refLink(ref) : ""}</span></li>`; }).join("");
   return `<ol class="tl" style="--c:${cv(d.c)}">${items}</ol>`;
 }
 function sleepLine(d) {
@@ -3085,7 +3095,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261219-043839";
+  const ESTA = "20261219-044235";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
