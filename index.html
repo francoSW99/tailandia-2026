@@ -1207,13 +1207,14 @@ const DAYS = [
     ojo: "<b>Hoy, antes de dormir:</b> reservar el tiro en bangkokshootingrange.com (mínimo 2 h antes) y avisar al amigo: tiro 16:00, estadio 18:00. <b>Lleven:</b> pasaporte físico (tiro y discos) y ~฿2,000 c/u en efectivo para el tiro. Para la noche, ropa smart casual y zapatos cerrados si van a Aether o RCA. Hasta el sáb 19 hay ceremonias reales cerca del estadio: salgan con tiempo." },
   { f: "2026-12-19", c: "bkk", t: "Wat Pho y Wat Arun, tranquilos", items: [
     ["14:00", "food", "Almuerzo al lado del hotel", "Listo ✓"],
-    ["15:25", "taxi", "Grab al muelle de Wat Arun", "~15 min. Grab, no BTS: el BTS no llega a los templos. Por este lado del río no hay calles cerradas.", null, null, "Wat Arun Pier, Arun Amarin Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { q: "Wat Arun pier ferry Bangkok" }],
-    ["15:40", "boat", "Ferry a Tha Tien", "Cruza el río en 5 min. ~฿5–7. Pasa cada 5–10 min.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien Wat Arun cross river ferry" }],
-    ["15:50", "temple", "Wat Pho", "A 2 min a pie del muelle. ~1 h: primero el Buda reclinado de 46 m, después los 4 chedis de colores. Entrada ~฿200–300.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "watpho", p: "bk-watpho" }],
-    ["16:55", "boat", "Ferry de vuelta a Wat Arun", "Mismo muelle. A más tardar 17:15: Wat Arun recibe hasta las 17:30.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200"],
-    ["17:05", "temple", "Wat Arun al atardecer", "Entrada ~฿200. Último ingreso 17:30, cierra 18:00. Atardecer ~17:50.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { f: "watarun", p: "bk-watarun" }],
+    ["15:25", "walk", "A pie al BTS Wongwian Yai", "~10–15 min desde el Zenniq.", null, null, "BTS Wongwian Yai Station, Krung Thon Buri Rd, Thon Buri, Bangkok 10600", { q: "BTS Wongwian Yai station" }],
+    ["15:40", "train", "BTS línea Silom → Bang Wa", "4 paradas, dirección Bang Wa."],
+    ["~15:55", "train", "Cambio al MRT Azul → Sanam Chai", "En Bang Wa, misma estación. 3 paradas: Tha Phra, Itsaraphap, Sanam Chai.", null, null, "MRT Sanam Chai Station, Sanam Chai Rd, Phra Nakhon, Bangkok 10200", { q: "MRT Sanam Chai station Bangkok" }],
+    ["~16:10", "temple", "Wat Pho", "~5 min a pie desde la estación. ~50 min: primero el Buda reclinado de 46 m, después los 4 chedis de colores. Entrada ~฿200–300.", null, null, "Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "watpho", p: "bk-watpho" }],
+    ["17:00", "boat", "Ferry a Wat Arun", "Desde el muelle Tha Tien, al lado de Wat Pho. 5 min, ~฿5–7. A más tardar 17:15: Wat Arun recibe hasta las 17:30.", null, null, "Tha Tien Pier, Maha Rat Rd, Phra Nakhon, Bangkok 10200", { q: "Tha Tien Wat Arun cross river ferry" }],
+    ["17:10", "temple", "Wat Arun al atardecer", "Entrada ~฿200. Último ingreso 17:30, cierra 18:00. Atardecer ~17:50.", null, null, "Wat Arun, 158 Wang Doem Rd, Wat Arun, Bangkok Yai, Bangkok 10600", { f: "watarun", p: "bk-watarun" }],
     ["18:00", "taxi", "Grab al Zenniq", "~15 min, por el mismo lado del río.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
-    ojo: "<b>Por qué en este orden:</b> hoy cierran calles del casco antiguo de 14:00 a 21:00. Entrando y saliendo por el lado de Wat Arun, en ferry, no les afecta. <b>Ropa:</b> hombros y rodillas cubiertos. <b>Gran Palacio:</b> cerrado hasta el dom 20; desde el lun 21." },
+    ojo: "<b>Hoy cierran calles</b> del casco antiguo de 14:00 a 21:00: el metro y el ferry no se ven afectados; si una salida de Sanam Chai está cerrada, usen otra. La vuelta es en Grab desde Wat Arun, por el otro lado del río. <b>Ropa:</b> hombros y rodillas cubiertos. <b>Gran Palacio:</b> cerrado hasta el dom 20; desde el lun 21." },
   { f: "2026-12-20", c: "bkk", items: [] },
   { f: "2026-12-21", c: "bkk", items: [] },
   { f: "2026-12-22", c: "bkk", items: [] },
@@ -3096,7 +3097,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261219-081816";
+  const ESTA = "20261219-082253";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
