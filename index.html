@@ -1227,8 +1227,29 @@ const DAYS = [
     ["18:30", "food", "Cena en Hidden Bangkok Bistro", "Listo ✓ Al otro lado del canal, con vista al Buda iluminado.", null, null, "Hidden Bangkok Bistro, Phasi Charoen, Bangkok 10160", { q: "Hidden Bangkok Bistro Wat Paknam" }],
     ["Al final", "taxi", "Grab al Zenniq", "Listo ✓", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Ropa:</b> hombros y rodillas cubiertos en todos los templos. <b>Comida:</b> no almorzaron: compren algo en la calle antes del MRT. <b>Wat Paknam:</b> si llegan justo al cierre, el Buda gigante se ve igual desde afuera. <b>Mañana, lun 21:</b> el Gran Palacio reabre (desde las 8:30, ฿500, pantalón o falda larga) y queda a ~2 km de la Montaña Dorada, que se puede dejar para el atardecer." },
-  { f: "2026-12-21", c: "bkk", items: [] },
-  { f: "2026-12-22", c: "bkk", items: [] },
+  { f: "2026-12-21", c: "bkk", t: "Gran Palacio y la Montaña Dorada", items: [
+    ["12:30", "taxi", "Grab al Gran Palacio", "~20 min. Más barato pero más lento: BTS Wongwian Yai → Bang Wa y MRT → Sanam Chai (~45 min) y 10 min a pie.", null, null, "Grand Palace, Na Phra Lan Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200"],
+    ["13:00", "temple", "Gran Palacio y Buda Esmeralda", "Reabrió hoy. ฿500. Venden entradas hasta las 15:30. ~2 h. Pantalón o falda larga y hombros cubiertos (un pareo encima no sirve).", null, null, "Grand Palace, Na Phra Lan Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "palace", p: "bk-palace" }],
+    ["15:00", "food", "Almuerzo cerca del muelle Tha Chang", "A ~5 min a pie de la salida. Puestos y restaurantes baratos, ~฿100–200 c/u."],
+    ["15:45", "taxi", "Grab o tuk-tuk a Wat Suthat", "~10 min, 1.3 km. A pie son ~20 min.", null, null, "Wat Suthat Thepwararam, Bamrung Mueang Rd, Phra Nakhon, Bangkok 10200"],
+    ["16:00", "temple", "Wat Suthat y el Columpio Gigante", "Entrada ~฿100; puede cerrar a las 17:00. El columpio rojo se ve gratis desde la plaza. ~30 min.", null, null, "Wat Suthat Thepwararam, Bamrung Mueang Rd, Phra Nakhon, Bangkok 10200", { p: "bk-suthat" }],
+    ["16:40", "walk", "A pie a la Montaña Dorada", "~12 min, pasando frente a Loha Prasat.", null, null, "Wat Saket (Golden Mount), Chakkraphatdi Phong Rd, Pom Prap Sattru Phai, Bangkok 10100"],
+    ["16:55", "temple", "Montaña Dorada (Wat Saket) al atardecer", "~300 escalones en espiral, suaves y con sombra: 10–15 min. Entrada ~฿100. Atardecer ~17:50. Cierra 19:00.", null, null, "Wat Saket (Golden Mount), Chakkraphatdi Phong Rd, Pom Prap Sattru Phai, Bangkok 10100", { p: "bk-saket" }],
+    ["18:15", "star", "Noche: rooftop, si les quedan ganas", "Tichuca (lun hasta 23:30, ~฿400 el trago, ir temprano por la fila) o Aether (dom a jue ฿600 con 1 trago, desde las 17:00). Detalles en Panoramas."],
+    ["Al final", "taxi", "Grab al Zenniq", "~20 min desde la Montaña Dorada.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ojo: "<b>Hoy no:</b> After the Rain cierra los lunes; las tres cosas del post van mañana. <b>Ropa:</b> para el Gran Palacio, pantalón o falda larga y hombros cubiertos. <b>Efectivo:</b> ~฿1,000 c/u (palacio, templos, comida y Grab). <b>Para el rooftop:</b> pasaporte original y nada de chalas." },
+  { f: "2026-12-22", c: "bkk", t: "After the Rain, Templo del Dragón y Cueva Naga", items: [
+    ["07:15", "walk", "A pie al BTS Wongwian Yai", "~10–15 min desde el Zenniq.", null, null, "BTS Wongwian Yai Station, Krung Thon Buri Rd, Thon Buri, Bangkok 10600", { q: "BTS Wongwian Yai station" }],
+    ["07:30", "train", "BTS → Bang Wa y MRT Azul → Lak Song", "BTS 4 paradas hasta Bang Wa; ahí cambian al MRT, 4 paradas más: Phetkasem 48, Phasi Charoen, Bang Khae y Lak Song.", null, null, "MRT Lak Song Station, Phetkasem Rd, Bang Khae, Bangkok 10160", { q: "MRT Lak Song station" }],
+    ["08:00", "taxi", "Grab a After the Rain", "~30 min. Desde Lak Song sale más barato que desde el hotel.", null, null, "After the Rain Coffee & Gallery, 45 Song Khanong, Sam Phran, Nakhon Pathom 73210"],
+    ["08:30", "food", "After the Rain Coffee & Gallery", "Abre 8:30: lleguen temprano, que las barcas se llenan. Café o desayuno ~฿100–250 c/u, y con eso la barca a remo entre palmeras es gratis. ~1 h 15.", null, null, "After the Rain Coffee & Gallery, 45 Song Khanong, Sam Phran, Nakhon Pathom 73210", { p: "bk-afterrain" }],
+    ["09:50", "taxi", "Grab al Templo del Dragón", "~10 min, 5 km.", null, null, "Wat Samphran, Sam Phran, Nakhon Pathom 73110"],
+    ["10:00", "temple", "Wat Samphran, el Templo del Dragón", "La torre roja de 17 pisos: se sube caminando por dentro del dragón hasta la azotea. Donación ~฿20–80. Recorran también el parque de elefantes y estatuas. ~1 h 30.", null, null, "Wat Samphran, Sam Phran, Nakhon Pathom 73110", { p: "bk-dragon" }],
+    ["11:30", "food", "Almuerzo cerca del templo", "Puestos en la zona, ~฿60–150 c/u."],
+    ["12:15", "taxi", "Grab a la Cueva Naga", "~1 h, 55 km al norte, cerca de Don Mueang. Es el Grab más caro del día.", null, null, "Wat Weluwanaram, Don Mueang, Bangkok 10210"],
+    ["13:15", "temple", "Wat Weluwanaram, la Cueva Naga", "La cueva iluminada de las serpientes Naga. Gratis. Hay que sacarse los zapatos. ~1 h.", null, null, "Wat Weluwanaram, Don Mueang, Bangkok 10210", { p: "bk-naga" }],
+    ["Al final", "taxi", "Grab al Zenniq", "~45 min–1 h.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ojo: "<b>La Cueva Naga:</b> varias fuentes dicen que abre solo sábados, domingos, días santos y feriados (otras, todos los días). Revisen el horario en Google Maps la noche antes: si dice cerrado un martes, sáltenla y vuelvan desde el Templo del Dragón (Grab ~45 min), y dejen la cueva para el jue 24, que es día santo. <b>Efectivo:</b> ~฿1,200 c/u (Grabs, café, donación y comida). <b>Ropa:</b> hombros y rodillas cubiertos." },
   { f: "2026-12-23", c: "bkk", items: [] },
   { f: "2026-12-24", c: "bkk", tags: ["nochebuena", "wanphra"], items: [] },
   { f: "2026-12-25", c: "bkk", tags: ["navidad"], items: [] },
@@ -1448,7 +1469,7 @@ const CITIES = [
       { g: "Elefantes éticos · día completo", id: "bk-ele-kuiburi", t: "Kui Buri · elefantes salvajes", s: "Parque nacional: elefantes libres en su hábitat, vistos desde una camioneta con guardaparque · se ven casi siempre (95–99 %) · entrada ฿200 c/u + camioneta ~฿1,200 por grupo", mas: "Mejor en la tarde. Queda ~4 h al sur de Bangkok (1 h de Hua Hin): ideal con una noche en Hua Hin. Tours desde Hua Hin ~US$83 c/u.", ojo: "Desde Bangkok en el día son ~8 h de auto: mejor juntarlo con WFFT y dormir en Hua Hin.", url: "https://www.thainationalparks.com/kui-buri-national-park" },
       { g: "Elefantes éticos · día completo", id: "bk-ele-world", t: "ElephantsWorld (Kanchanaburi)", s: "Elefantes viejos y rescatados · sin montar · se les prepara comida y se los acompaña al río · ฿2,500 c/u con almuerzo · 9:30–15:00", mas: "Taxi desde Bangkok ida y vuelta ~฿3,500 (hasta 4 personas, ~2 h 30 por lado). Total los dos ~฿8,500. Se reserva con un formulario en su web y se paga allá.", ojo: "Incluye bañarse con los elefantes: los refugios más estrictos (como WFFT) ya no lo hacen.", url: "https://www.elephantsworld.org/day-program/" },
       { g: "Elefantes éticos · día completo", id: "bk-ele-haven", t: "Elephant Haven (Kanchanaburi)", s: "Sin montar · solo en tours con traslado privado: ~US$172–223 c/u (~฿5,800–7,500) con almuerzo · recogen 06:30, vuelven ~18:00", ojo: "Su web oficial no abrió: no pude confirmar precio ni reglas. Reserven solo con cancelación gratis.", url: "https://www.pelago.com/en/activity/poltbqfu7-private-tour-to-kanchanaburi-death-railway-and-elephant-haven-bangkok" },
-      { g: "Templos", id: "bk-palace", t: "Gran Palacio y Buda Esmeralda", s: "Abre 8:30 · ฿500 · llegar temprano · pantalón o falda larga (un pareo encima no sirve)", ojo: "Cerrado del 12 al 20 dic por la cremación real: vayan desde el lun 21. Confirmen en royalgrandpalace.th." },
+      { g: "Templos", id: "bk-palace", t: "Gran Palacio y Buda Esmeralda", s: "Abre 8:30 · ฿500 · llegar temprano · pantalón o falda larga (un pareo encima no sirve)", ojo: "Estuvo cerrado del 12 al 20 dic por la cremación real; reabrió el lun 21." },
       { g: "Templos", id: "bk-watpho", t: "Wat Pho y su masaje", s: "A 10 min a pie del Gran Palacio · el Buda reclinado de 46 m · ฿300" },
       { g: "Templos", id: "bk-watarun", t: "Wat Arun", s: "Ferry de 5 min desde el muelle de Wat Pho (~฿16) · ฿200 · subir a las torres de porcelana" },
       { g: "Templos", id: "bk-paknam", t: "Wat Paknam", s: "El Buda dorado gigante (~70 m) · gratis · en Thonburi, ~20 min del hotel", mas: "Enfrente: Hidden Bangkok Bistro, café con vista al Buda." },
@@ -1456,6 +1477,8 @@ const CITIES = [
       { g: "Templos", id: "bk-loha", t: "Loha Prasat (Wat Ratchanatdaram)", s: "El castillo de 37 agujas de metal · ~฿20 · cierra 17:00 · al lado de la Montaña Dorada" },
       { g: "Templos", id: "bk-suthat", t: "Wat Suthat y el Columpio Gigante", s: "Templo ~฿100, puede cerrar a las 17:00 · el columpio rojo se ve gratis desde la plaza · MRT Sam Yot, ~10 min a pie" },
       { g: "Fuera de Bangkok", id: "bk-maeklong", t: "Mercado flotante y tren de Maeklong", s: "Día completo en Grab: Damnoen Saduak temprano (balsa compartida ~฿400 c/u) y después Maeklong, a 20 min", mas: "El tren cruza el mercado ~8:30, 9:00, 11:10, 11:30, 14:30 y 15:30. Otra forma: tren desde Wongwian Yai, cerca del hotel.", ojo: "Estafa: choferes «baratos» que después cobran ฿3,000 por la balsa." },
+      { g: "Fuera de Bangkok", id: "bk-afterrain", t: "After the Rain Coffee & Gallery", s: "Café con barca a remo entre palmeras · gratis con lo que consuman (~฿100–250) · 8:30–18:00 · cierra los lunes · Sam Phran, a 10 min del Templo del Dragón" },
+      { g: "Fuera de Bangkok", id: "bk-naga", t: "Cueva Naga (Wat Weluwanaram)", s: "Cueva iluminada de las serpientes Naga · gratis · descalzos · Don Mueang, al norte", ojo: "Varias fuentes dicen que abre solo fines de semana, días santos y feriados: revisen el horario en Google Maps antes de ir." },
       { g: "Fuera de Bangkok", id: "bk-dragon", t: "Templo del Dragón (Wat Samphran)", s: "Un dragón enroscado en una torre · gratis (donación ฿80–100) · 8:00–17:00 · ~1 h al oeste" },
       { g: "Fuera de Bangkok", id: "bk-erawan", t: "Museo Erawan", s: "El elefante gigante de tres cabezas · ฿400–500 · 9:00–18:00 · Samut Prakan, más fácil de llegar que el del Dragón" },
       { g: "Fuera de Bangkok", id: "bk-ayutthaya", t: "Ayutthaya", s: "Ruinas de la antigua capital · tren de 1–1 h 30" },
@@ -2365,7 +2388,9 @@ const DIA_ESP = {
   "2026-12-14": [700, "Día de traslado"],
   "2026-12-17": [2400, "Compras en Platinum y Lumphini"], // entrada ฿600 + 2 tragos ~฿1,000 + compras en Pratunam
   "2026-12-18": [3500, "Día del tiro y el Muay Thai"], // tiro desde ฿1,800 + Muay Thai ฿1,000 (comprado) + comida
-  "2026-12-20": [800, "Templos y el Buda gigante"], // entradas ~฿220 + ferry y MRT + mitad de los Grab + comida
+  "2026-12-20": [800, "Templos y el Buda gigante"],
+  "2026-12-21": [1500, "Gran Palacio y la Montaña Dorada"], // palacio ฿500 + templos ฿200 + Grab + comida (+ rooftop si van)
+  "2026-12-22": [1300, "After the Rain, Templo del Dragón y Cueva Naga"], // metro + mitad de ~4 Grabs + café + donación + comida // entradas ~฿220 + ferry y MRT + mitad de los Grab + comida
 };
 const pesoDia = f => DIA_ESP[f] ? DIA_ESP[f][0] : DIA_TIPO[(DAYS.find(d => d.f === f) || {}).c] || 1300;
 // Lo apartado de los AUD 2,000 para los traslados que faltan pagar (estimado de «Plata apartada» + su colchón), la mitad para cada uno.
@@ -3116,7 +3141,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261221-050718";
+  const ESTA = "20261221-051733";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
