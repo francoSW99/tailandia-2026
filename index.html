@@ -1221,13 +1221,11 @@ const DAYS = [
     ["15:20", "boat", "Ferry a Tha Tien", "Listo ✓ Desde Wat Arun Pier, ~฿5."],
     ["15:50", "train", "MRT Sanam Chai → Sam Yot", "Listo ✓"],
     ["16:15", "walk", "A pie a Loha Prasat", "Pasan junto a Wat Suthat: hoy no paran. El Columpio Gigante se ve gratis desde la calle."],
-    ["16:25", "temple", "Loha Prasat (Wat Ratchanatdaram)", "El castillo de 37 agujas de metal. Entrada ~฿20. Cierra 17:00: ~25 min.", null, null, "Wat Ratchanatdaram (Loha Prasat), Maha Chai Rd, Phra Nakhon, Bangkok 10200", { q: "Loha Prasat Wat Ratchanatdaram Bangkok" }],
-    ["16:50", "walk", "A pie al MRT Sam Yot", "~12 min. En el camino compren algo para comer: no han almorzado.", null, null, "MRT Sam Yot Station, Charoen Krung Rd, Phra Nakhon, Bangkok 10200", { q: "MRT Sam Yot station Bangkok" }],
-    ["17:05", "train", "MRT Azul → Bang Phai", "4 paradas: Sanam Chai, Itsaraphap, Tha Phra y Bang Phai. ~฿25 c/u. Andén con dirección Lak Song.", null, null, "MRT Bang Phai Station, Phetkasem Rd, Phasi Charoen, Bangkok 10160", { q: "MRT Bang Phai station Bangkok" }],
-    ["17:20", "walk", "A pie a Wat Paknam", "~10–15 min desde la estación. En Google Maps: «Wat Paknam Phasi Charoen».", null, null, "Wat Paknam Phasi Charoen, Phasi Charoen, Bangkok 10160"],
-    ["17:30", "temple", "Wat Paknam y el Buda gigante", "El Buda dorado de ~70 m, gratis. Se ve desde abajo: no hay que subir escaleras. Abre hasta ~18:00; la estupa de vidrio verde, dentro de la torre blanca, puede cerrar antes.", null, null, "Wat Paknam Phasi Charoen, Phasi Charoen, Bangkok 10160", { p: "bk-paknam" }],
-    ["18:15", "food", "Comida cerca de Wat Paknam", "Puestos alrededor del templo (~฿50–80 el plato) o, enfrente, Hidden Bangkok Bistro, con vista al Buda."],
-    ["Al final", "taxi", "Grab al Zenniq", "~15 min desde Wat Paknam: el Grab más barato del día.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
+    ["16:25", "temple", "Loha Prasat (Wat Ratchanatdaram)", "Listo ✓ El castillo de 37 agujas de metal. Entrada ~฿20. Cierra 17:00: ~25 min.", null, null, "Wat Ratchanatdaram (Loha Prasat), Maha Chai Rd, Phra Nakhon, Bangkok 10200", { p: "bk-loha" }],
+    ["17:00", "taxi", "Grab a Wat Paknam", "Listo ✓", null, null, "Wat Paknam Phasi Charoen, Phasi Charoen, Bangkok 10160"],
+    ["17:45", "temple", "Wat Paknam y el Buda gigante", "Listo ✓ El Buda dorado de ~70 m, gratis.", null, null, "Wat Paknam Phasi Charoen, Phasi Charoen, Bangkok 10160", { p: "bk-paknam" }],
+    ["18:30", "food", "Cena en Hidden Bangkok Bistro", "Listo ✓ Al otro lado del canal, con vista al Buda iluminado.", null, null, "Hidden Bangkok Bistro, Phasi Charoen, Bangkok 10160", { q: "Hidden Bangkok Bistro Wat Paknam" }],
+    ["Al final", "taxi", "Grab al Zenniq", "Listo ✓", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Ropa:</b> hombros y rodillas cubiertos en todos los templos. <b>Comida:</b> no almorzaron: compren algo en la calle antes del MRT. <b>Wat Paknam:</b> si llegan justo al cierre, el Buda gigante se ve igual desde afuera. <b>Mañana, lun 21:</b> el Gran Palacio reabre (desde las 8:30, ฿500, pantalón o falda larga) y queda a ~2 km de la Montaña Dorada, que se puede dejar para el atardecer." },
   { f: "2026-12-21", c: "bkk", items: [] },
   { f: "2026-12-22", c: "bkk", items: [] },
@@ -1455,6 +1453,8 @@ const CITIES = [
       { g: "Templos", id: "bk-watarun", t: "Wat Arun", s: "Ferry de 5 min desde el muelle de Wat Pho (~฿16) · ฿200 · subir a las torres de porcelana" },
       { g: "Templos", id: "bk-paknam", t: "Wat Paknam", s: "El Buda dorado gigante (~70 m) · gratis · en Thonburi, ~20 min del hotel", mas: "Enfrente: Hidden Bangkok Bistro, café con vista al Buda." },
       { g: "Templos", id: "bk-saket", t: "Montaña Dorada (Wat Saket)", s: "Más de 300 escalones · ฿100 · ideal al atardecer · cierra 19:00" },
+      { g: "Templos", id: "bk-loha", t: "Loha Prasat (Wat Ratchanatdaram)", s: "El castillo de 37 agujas de metal · ~฿20 · cierra 17:00 · al lado de la Montaña Dorada" },
+      { g: "Templos", id: "bk-suthat", t: "Wat Suthat y el Columpio Gigante", s: "Templo ~฿100, puede cerrar a las 17:00 · el columpio rojo se ve gratis desde la plaza · MRT Sam Yot, ~10 min a pie" },
       { g: "Fuera de Bangkok", id: "bk-maeklong", t: "Mercado flotante y tren de Maeklong", s: "Día completo en Grab: Damnoen Saduak temprano (balsa compartida ~฿400 c/u) y después Maeklong, a 20 min", mas: "El tren cruza el mercado ~8:30, 9:00, 11:10, 11:30, 14:30 y 15:30. Otra forma: tren desde Wongwian Yai, cerca del hotel.", ojo: "Estafa: choferes «baratos» que después cobran ฿3,000 por la balsa." },
       { g: "Fuera de Bangkok", id: "bk-dragon", t: "Templo del Dragón (Wat Samphran)", s: "Un dragón enroscado en una torre · gratis (donación ฿80–100) · 8:00–17:00 · ~1 h al oeste" },
       { g: "Fuera de Bangkok", id: "bk-erawan", t: "Museo Erawan", s: "El elefante gigante de tres cabezas · ฿400–500 · 9:00–18:00 · Samut Prakan, más fácil de llegar que el del Dragón" },
@@ -2803,6 +2803,11 @@ const SHARE_URL = SHARE ? `${SHARE.url.replace(/\/$/, "")}/t26/${SHARE.key}.json
 let PEND = {};
 try { PEND = JSON.parse(localStorage.getItem("tl26-pend")) || {}; } catch (e) {}
 const savePend = () => { try { localStorage.setItem("tl26-pend", JSON.stringify(PEND)); } catch (e) {} };
+// Hechos marcados desde el plan, una sola vez: su ts es fijo, así lo que marquen o desmarquen después en el teléfono manda.
+const HECHOS_TS = Date.UTC(2026, 11, 21, 5, 0); // lun 21, 12:00 en Bangkok
+const HECHOS = ["bk-watpho", "bk-watarun", "bk-loha", "bk-paknam"]; // sáb 19: Wat Pho · dom 20: Wat Arun, Loha Prasat y Wat Paknam
+HECHOS.forEach(id => { const x = PLAN[id] || {}; if ((x.ts || 0) >= HECHOS_TS) return; PLAN[id] = { ...x, ok: true, ts: HECHOS_TS }; PEND["plan/" + id] = 1; });
+savePlan(); savePend();
 let shareState = "ok", shareBusy = false, shareAgain = false, shareRetry = null, shareEs = null, sharePullT = null, shareLater = false;
 const KINDS = ["plan", "ideas", "gastos", "presu", "cambios"];
 const storeOf = kind => ({ plan: PLAN, ideas: IDEAS, gastos: GASTOS, presu: PRESU, cambios: CAMBIOS })[kind];
@@ -3111,7 +3116,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261220-091900";
+  const ESTA = "20261221-050718";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
