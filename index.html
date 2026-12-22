@@ -1236,7 +1236,7 @@ const DAYS = [
     ["20:00", "glass", "Tichuca Rooftop", "Listo ✓ ฿1,080 entre los dos. Piso 46, el del árbol de luces. No reserva: se hace fila. ~฿400 el trago: calculen ~฿1,000 c/u. Hoy abre hasta ~23:30. Lleven el pasaporte original (mayores de 20).", null, null, "Tichuca Rooftop Bar, T-One Building 46F, 8 Sukhumvit 40, Phra Khanong, Khlong Toei, Bangkok 10110", { p: "bk-tichuca" }],
     ["Al final", "taxi", "Grab al Zenniq", "~30–40 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Hoy sin Gran Palacio:</b> pasa al mié 23. <b>Plata de hoy:</b> ~฿1,600 c/u: Tichuca ~฿1,000, mall y comida ~฿300, Grabs ~฿300." },
-  { f: "2026-12-22", c: "bkk", t: "After the Rain y el Templo del Dragón", items: [
+  { f: "2026-12-22", c: "bkk", t: "After the Rain y la vuelta", items: [
     ["12:00", "walk", "A pie al BTS Wongwian Yai", "~10–15 min desde el Zenniq.", null, null, "BTS Wongwian Yai Station, Krung Thon Buri Rd, Thon Buri, Bangkok 10600", { q: "BTS Wongwian Yai station" }],
     ["12:15", "train", "BTS → Bang Wa y MRT Azul → Lak Song", "BTS hasta Bang Wa; ahí cambian al MRT Azul, dirección Lak Song, y se bajan en la última estación.", null, null, "MRT Lak Song Station, Phetkasem Rd, Bang Khae, Bangkok 10160", { q: "MRT Lak Song station" }],
     ["13:00", "cash", "Cambiar AUD en SuperRich 1965", "The Mall Bangkae, piso 2, unido al MRT Lak Song por pasarela. Abre ~10:30–20:30. Lleven el pasaporte original y billetes en buen estado.", null, null, "The Mall Lifestore Bangkae, 518 Phetkasem Rd, Bang Khae, Bangkok 10160", { q: "SuperRich 1965 The Mall Bangkae" }],
@@ -3196,7 +3196,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261222-082544";
+  const ESTA = "20261222-082649";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
