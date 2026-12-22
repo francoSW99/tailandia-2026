@@ -1247,7 +1247,7 @@ const DAYS = [
     ["16:30", "taxi", "Grab a MRT Lak Song", "~30–40 min. Si no aparece un Grab, prueben con Bolt.", null, null, "MRT Lak Song Station, Phetkasem Rd, Bang Khae, Bangkok 10160"],
     ["17:15", "train", "MRT → Bang Wa y BTS → Wongwian Yai", "~45 min hasta el hotel, contando la caminata.", null, null, "BTS Wongwian Yai Station, Krung Thon Buri Rd, Thon Buri, Bangkok 10600"],
     ["Noche", "moon", "Descanso", "Mañana el Gran Palacio es temprano: Grab a las 08:15."]],
-    ojo: "<b>La Cueva Naga pasa al jue 24:</b> la mayoría de las fuentes dice que abre solo fines de semana y días santos, y hoy es martes. <b>Plata:</b> ~฿800 c/u: metro, 3 Grabs a medias, almuerzo y donación. <b>Cambien AUD en Lak Song:</b> mañana solo el Gran Palacio son ฿500 c/u. <b>Ropa:</b> hombros y rodillas cubiertos para el templo." },
+    ojo: "<b>La Cueva Naga pasa al jue 24:</b> la mayoría de las fuentes dice que abre solo fines de semana y días santos, y hoy es martes. <b>Plata:</b> ~฿800 c/u: metro, 3 Grabs a medias, almuerzo y donación. <b>Hasta el cambio:</b> Fran sale con ฿100 y Romina con ฿4,300: que pague Romina. <b>Cambien AUD en Lak Song:</b> mañana solo el Gran Palacio son ฿500 c/u. <b>Ropa:</b> hombros y rodillas cubiertos para el templo." },
   { f: "2026-12-23", c: "bkk", t: "Gran Palacio, Montaña Dorada y Baan Suan", items: [
     ["08:15", "taxi", "Grab al Gran Palacio", "~20 min. Más barato: BTS Wongwian Yai → Bang Wa y MRT → Sanam Chai (~45 min) y 10 min a pie.", null, null, "Grand Palace, Na Phra Lan Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200"],
     ["08:30", "temple", "Gran Palacio y Buda Esmeralda", "Abre 8:30: temprano hay menos gente y menos calor. ฿500. ~2 h. Pantalón o falda larga y hombros cubiertos (un pareo encima no sirve).", null, null, "Grand Palace, Na Phra Lan Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200", { f: "palace", p: "bk-palace" }],
@@ -2879,6 +2879,16 @@ if (!GASTOS["g-tichuca21"] && !Object.values(GASTOS).some(g => !g.del && g.f >= 
   PEND["gastos/g-tichuca21"] = 1; saveJSON("tl26-gastos", GASTOS);
 }
 ["bk-tichuca", "bk-iconsiam"].forEach(id => { const x = PLAN[id] || {}; if ((x.ts || 0) >= TICHUCA_TS) return; PLAN[id] = { ...x, ok: true, ts: TICHUCA_TS }; PEND["plan/" + id] = 1; });
+// Conteo de efectivo del mar 22 al salir del hotel: Fran ฿100, Romina ฿4,300. Los AUD quedan como estaban en la app.
+// Su ts es fijo: un conteo más nuevo hecho en el teléfono manda. En un teléfono sin datos de plata todavía, no se toca.
+const CONTEO_TS = Date.UTC(2026, 11, 22, 4, 57); // mar 22, 11:57 en Bangkok
+[["f", 100], ["r", 4300]].forEach(([q, thb]) => {
+  const k = conteoDe(q), cs = cambiosReales().filter(c => c.q === q);
+  if ((!k && !cs.length) || (k && k.ts >= CONTEO_TS)) return;
+  const aud = k ? Math.max(0, k.aud - cs.filter(c => c.ts > k.ts && c.ts <= CONTEO_TS).reduce((t, c) => t + c.aud, 0)) : 0;
+  CAMBIOS["k-" + q] = { t: "conteo", f: "2026-12-22", thb, aud, q, ts: CONTEO_TS };
+  PEND["cambios/k-" + q] = 1; saveJSON("tl26-cambios", CAMBIOS);
+});
 savePlan(); savePend();
 let shareState = "ok", shareBusy = false, shareAgain = false, shareRetry = null, shareEs = null, sharePullT = null, shareLater = false;
 const KINDS = ["plan", "ideas", "gastos", "presu", "cambios"];
@@ -3188,7 +3198,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261222-043602";
+  const ESTA = "20261222-045746";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
