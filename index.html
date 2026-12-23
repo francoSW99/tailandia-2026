@@ -2895,6 +2895,12 @@ if (((conteoDe("f") || {}).ts || 0) < CONTEO23_TS) {
   CAMBIOS["k-f"] = { t: "conteo", f: "2026-12-23", thb: 2780, aud: 100, q: "f", ts: CONTEO23_TS };
   PEND["cambios/k-f"] = 1; saveJSON("tl26-cambios", CAMBIOS);
 }
+// Conteo de Romina del mié 23: ฿3,040 y AUD 250 sin cambiar. Un conteo más nuevo del teléfono manda.
+const CONTEO23R_TS = Date.UTC(2026, 11, 23, 5, 33);
+if (((conteoDe("r") || {}).ts || 0) < CONTEO23R_TS) {
+  CAMBIOS["k-r"] = { t: "conteo", f: "2026-12-23", thb: 3040, aud: 250, q: "r", ts: CONTEO23R_TS };
+  PEND["cambios/k-r"] = 1; saveJSON("tl26-cambios", CAMBIOS);
+}
 savePlan(); savePend();
 let shareState = "ok", shareBusy = false, shareAgain = false, shareRetry = null, shareEs = null, sharePullT = null, shareLater = false;
 const KINDS = ["plan", "ideas", "gastos", "presu", "cambios"];
@@ -3204,7 +3210,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261223-053122";
+  const ESTA = "20261223-053351";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
