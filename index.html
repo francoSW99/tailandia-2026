@@ -1255,15 +1255,18 @@ const DAYS = [
     ["18:00", "food", "Cena callejera en Chinatown", "Yaowarat, ~10–15 min a pie. Los puestos se arman desde las 18:00. ~฿200 c/u.", null, null, "Yaowarat Road, Samphanthawong, Bangkok 10100", { p: "bk-yaowarat" }],
     ["Al final", "taxi", "Grab al Zenniq", "~20 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Plata:</b> ~฿500 c/u en total, con el tuk-tuk incluido. <b>Lumphini:</b> queda pendiente; los botes pato funcionan de ~9:00 a 18:00." },
-  { f: "2026-12-24", c: "bkk", tags: ["nochebuena", "wanphra"], t: "Nochebuena: cena en barco por el río", items: [
-    ["10:00", "taxi", "Grab a la Cueva Naga", "~45 min–1 h. Antes de salir, miren en Google Maps que esté abierta.", null, null, "Wat Weluwanaram, Don Mueang, Bangkok 10210"],
-    ["11:00", "temple", "Wat Weluwanaram, la Cueva Naga", "Hoy es día santo: debería abrir. Gratis y descalzos. ~1 h.", null, null, "Wat Weluwanaram, Don Mueang, Bangkok 10210", { p: "bk-naga" }],
-    ["12:15", "taxi", "Grab al Zenniq", "~45 min–1 h. Almuerzo cerca del hotel y tarde de descanso antes de la cena.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"],
+  { f: "2026-12-24", c: "bkk", tags: ["nochebuena", "wanphra"], t: "Katsu Midori y Nochebuena en barco", items: [
+    ["10:30", "train", "BTS Wongwian Yai → Siam", "Directo, ~20 min. De ahí, ~10 min por la pasarela a CentralWorld.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
+    ["11:10", "ticket", "Sacar número en Katsu Midori", "Piso 3 de CentralWorld. El número se saca con la app QueQ, estando cerca del local. La espera puede ir de 20 min a 2–3 h.", null, null, "Katsu Midori, centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330"],
+    ["12:00", "star", "Nieve adentro de CentralWorld", "Mientras esperan el número. Gratis; se repite a las 14:00."],
+    ["12:30", "food", "Almuerzo en Katsu Midori", "Sushi giratorio, platos desde ~฿40 + 10 %. El postre que se mueve es el Neko Pudding (~฿80–90): se pide en la tablet y lo traen bailando. ~฿400–550 c/u.", null, null, "Katsu Midori, centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330", { q: "Katsu Midori Bangkok Neko Pudding" }],
+    ["14:15", "boat", "Lumphini Park en bote pato, si alcanzan", "BTS Siam → Sala Daeng, 2 estaciones, de camino al hotel. Si salen de almorzar después de las 15:00, sáltenselo.", null, null, "Lumphini Park, Rama IV Rd, Pathum Wan, Bangkok 10330", { p: "bk-lumphini" }],
+    ["16:00", "train", "BTS Sala Daeng → Wongwian Yai", "Directo, 6 estaciones, ~15 min. Descanso, ducha y cambio de ropa.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"],
     ["18:15", "taxi", "Grab a ICONSIAM", "~10 min. Lleven el ticket de papel.", null, null, "ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600"],
     ["18:30", "glass", "Check-in en el muelle 1 de ICONSIAM", "Entre 18:30 y 19:00. Smile Riverside Cruise (A-Marine).", "Cena navideña en barco", null, "ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600"],
     ["19:15", "glass", "Cena navideña en barco por el río", "Sale 19:15, vuelve 21:15 al muelle 2. Upper deck. Ya pagada: ฿999 c/u.", "Cena navideña en barco", null, null, { p: "bk-nochebuena" }],
     ["Al final", "taxi", "Grab al Zenniq", "~10 min desde ICONSIAM.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
-    ojo: "<b>Ropa:</b> smart casual: nada de chalas ni ropa deportiva. <b>Día santo:</b> puede haber restricciones para vender alcohol." },
+    ojo: "<b>Ropa:</b> smart casual: nada de chalas ni ropa deportiva. <b>Hora límite:</b> estén en el hotel a las 17:00. <b>Cueva Naga:</b> hoy no cabe con el almuerzo." },
   { f: "2026-12-25", c: "bkk", tags: ["navidad"], t: "Mercado flotante, nieve en CentralWorld y Aether", items: [
     ["Mañana", "bed", "Dormir y desayunar con calma", "La cena en barco fue anoche."],
     ["11:00", "taxi", "Grab a Khlong Bang Luang", "~15–20 min. Pidan que los deje en The Artist's House (Baan Silapin). En metro: MRT Bang Phai y ~10 min a pie.", null, null, "Baan Silapin (Artist's House), Khlong Bang Luang, Phasi Charoen, Bangkok 10160", { q: "Baan Silapin Artist House Khlong Bang Luang" }],
@@ -2426,7 +2429,7 @@ const DIA_ESP = {
   "2026-12-21": [1600, "ICONSIAM y Tichuca"], // Tichuca ~฿1,000 + mall y comida ~฿300 + mitad de 4 Grabs ~฿300
   "2026-12-22": [900, "After the Rain y el Templo del Dragón"], // metro + mitad de 3 Grabs + almuerzo + donación
   "2026-12-23": [600, "Song Wat y Chinatown"], // tuk-tuk ฿100 + café + cena + mitad del Grab
-  "2026-12-24": [1200, "Cueva Naga y Nochebuena"],
+  "2026-12-24": [1000, "Katsu Midori y Nochebuena"],
   "2026-12-25": [1700, "CentralWorld y Aether"], // mercado y almuerzo ~฿250 + BTS + cena + Aether ฿600 y un trago más + Grab
 };
 const pesoDia = f => DIA_ESP[f] ? DIA_ESP[f][0] : DIA_TIPO[(DAYS.find(d => d.f === f) || {}).c] || 1300;
@@ -3217,7 +3220,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261223-074755";
+  const ESTA = "20261224-031202";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
