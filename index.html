@@ -1256,12 +1256,10 @@ const DAYS = [
     ["Al final", "taxi", "Grab al Zenniq", "~20 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Plata:</b> ~฿500 c/u en total, con el tuk-tuk incluido. <b>Lumphini:</b> queda pendiente; los botes pato funcionan de ~9:00 a 18:00." },
   { f: "2026-12-24", c: "bkk", tags: ["nochebuena", "wanphra"], t: "Katsu Midori, cena en barco y Asiatique", items: [
-    ["11:00", "train", "BTS Wongwian Yai → Siam", "Directo, ~20 min. De ahí, ~10 min por la pasarela a CentralWorld.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
-    ["11:40", "ticket", "Sacar número en Katsu Midori", "Piso 3 de CentralWorld. El número se saca con la app QueQ, estando cerca del local. Pregunten cuánto falta: si es menos de 1 h 30, almuercen primero y dejen el café para después.", null, null, "Katsu Midori, centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330"],
-    ["12:00", "train", "BTS Siam → Ari", "5 estaciones, ~10 min.", null, null, "BTS Ari Station, Phahonyothin Rd, Phaya Thai, Bangkok 10400"],
-    ["12:20", "food", "Café Amazon Experience", "La tienda insignia de la cadena, en Ari. ~7:00–20:00. Miren en QueQ cómo avanza el número.", null, null, "Café Amazon Experience, Ari, Phaya Thai, Bangkok 10400", { q: "Cafe Amazon Experience Ari Bangkok" }],
-    ["13:00", "train", "BTS Ari → Siam", "~10 min, más ~10 min a pie a CentralWorld.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
-    ["13:30", "food", "Almuerzo en Katsu Midori", "Sushi giratorio, platos desde ~฿40 + 10 %. El postre que se mueve es el Neko Pudding (~฿80–90): se pide en la tablet y lo traen bailando. ~฿400–550 c/u.", null, null, "Katsu Midori, centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330", { q: "Katsu Midori Bangkok Neko Pudding" }],
+    ["11:15", "train", "BTS Wongwian Yai → Ari", "Cambio en Siam a la línea Sukhumvit, dirección Khu Khot. ~40 min en total.", null, null, "BTS Ari Station, Phahonyothin Rd, Phaya Thai, Bangkok 10400"],
+    ["12:00", "food", "Café Amazon Experience", "La tienda insignia de la cadena, en Ari. ~7:00–20:00.", null, null, "Café Amazon Experience, Ari, Phaya Thai, Bangkok 10400", { q: "Cafe Amazon Experience Ari Bangkok" }],
+    ["12:50", "train", "BTS Ari → Siam", "5 estaciones, ~10 min, más ~10 min a pie a CentralWorld.", null, null, "BTS Siam Station, Rama I Rd, Pathum Wan, Bangkok 10330"],
+    ["13:20", "food", "Almuerzo en Katsu Midori", "Piso 3 de CentralWorld. Saquen número en QueQ apenas lleguen; la espera varía mucho. Sushi giratorio, platos desde ~฿40 + 10 %. El postre que se mueve es el Neko Pudding (~฿80–90): se pide en la tablet y lo traen bailando. ~฿400–550 c/u.", null, null, "Katsu Midori, centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330", { q: "Katsu Midori Bangkok Neko Pudding" }],
     ["15:45", "train", "BTS Siam → Wongwian Yai", "Directo, ~20 min. Salgan a más tardar a las 16:30. Descanso, ducha y cambio de ropa.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"],
     ["18:15", "taxi", "Grab a ICONSIAM", "~10 min. Lleven el ticket de papel.", null, null, "ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600"],
     ["18:30", "glass", "Check-in en el muelle 1 de ICONSIAM", "Entre 18:30 y 19:00. Smile Riverside Cruise (A-Marine).", "Cena navideña en barco", null, "ICONSIAM, 299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San, Bangkok 10600"],
@@ -3223,7 +3221,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261224-031437";
+  const ESTA = "20261224-040427";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
