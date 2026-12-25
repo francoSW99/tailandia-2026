@@ -1269,8 +1269,8 @@ const DAYS = [
     ["Al final", "taxi", "Grab al Zenniq", "~20 min.", null, null, "Zenniq, 25/2 Somdet Phrachao Taksin Soi 6, Bang Yi Ruea, Thon Buri, Bangkok 10600"]],
     ojo: "<b>Ropa:</b> smart casual: nada de chalas ni ropa deportiva. <b>Hora límite:</b> estén en el hotel a las 17:00. <b>Cueva Naga:</b> hoy no cabe con el almuerzo." },
   { f: "2026-12-25", c: "bkk", tags: ["navidad"], t: "Mercado flotante, nieve en CentralWorld y Aether", items: [
-    ["12:10", "taxi", "Grab a Khlong Bang Luang", "~15–20 min. Pidan que los deje en The Artist's House (Baan Silapin). Ropa cómoda: al hotel vuelven recién en la noche.", null, null, "Baan Silapin (Artist's House), Khlong Bang Luang, Phasi Charoen, Bangkok 10160", { q: "Baan Silapin Artist House Khlong Bang Luang" }],
-    ["12:30", "boat", "Mercado flotante y almuerzo junto al canal", "Se recorre a pie, entre casas de madera, tiendas chicas y puestos. Entrada gratis. Almuerzo ~฿80–200 c/u.", null, null, "Baan Silapin (Artist's House), Khlong Bang Luang, Phasi Charoen, Bangkok 10160", { p: "bk-artist" }],
+    ["12:30", "taxi", "Grab a Khlong Bang Luang", "~15–20 min. Pidan que los deje en The Artist's House (Baan Silapin): บ้านศิลปิน คลองบางหลวง. Ropa cómoda: al hotel vuelven recién en la noche.", null, null, "Baan Silapin (Artist's House), Khlong Bang Luang, Phasi Charoen, Bangkok 10160", { q: "Baan Silapin Artist House Khlong Bang Luang" }],
+    ["12:50", "boat", "Mercado flotante y almuerzo junto al canal", "Se recorre a pie, entre casas de madera, tiendas chicas y puestos. Entrada gratis. Almuerzo ~฿80–200 c/u.", null, null, "Baan Silapin (Artist's House), Khlong Bang Luang, Phasi Charoen, Bangkok 10160", { p: "bk-artist" }],
     ["14:30", "train", "Directo a CentralWorld", "~10 min a pie al MRT Bang Phai, una estación hasta Bang Wa y ahí el BTS directo a Siam. De Siam, ~10 min por la pasarela. ~1 h 10 en total.", null, null, "MRT Bang Phai Station, Phetkasem Rd, Phasi Charoen, Bangkok 10160", { q: "MRT Bang Phai station" }],
     ["16:00", "star", "CentralWorld: show de Disney y nieve adentro", "Show de Frozen y princesas, solo de viernes a domingo: 14:00, 16:00, 18:00 y 20:00, según una web no oficial. Gratis.", null, null, "centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330", { p: "bk-navidadctw" }],
     ["16:45", "food", "Cena temprana en CentralWorld", "Coman aquí: después no hay tiempo y en Aether casi no hay comida. ~฿200 c/u.", null, null, "centralwOrld, Ratchadamri Rd, Pathum Wan, Bangkok 10330"],
@@ -3221,7 +3221,7 @@ $("#version").textContent = `Versión del ${GEN}.`;
 // Actualización sola: al volver a la app (o al abrirla) se compara la versión publicada con la que está en pantalla.
 // Si cambió, se recarga. Si en ese momento hay un documento o la hoja de panoramas abiertos, o se está escribiendo, solo se avisa.
 (() => {
-  const ESTA = "20261225-050501";
+  const ESTA = "20261225-053238";
   const aviso = document.getElementById("upd");
   document.getElementById("upd-go").addEventListener("click", () => location.reload());
   async function revisar() {
